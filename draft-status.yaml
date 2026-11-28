@@ -2213,22 +2213,32 @@ articles:
   wechat_url: https://mp.weixin.qq.com/s/UqhAfxgZD126KkfeKYC_2A
   cover_media_id: kOcXH4SytIYVIpYksTGfHjSc3GMUu3IC84bPTdRK9Gsho9-VfoPS-ovEOZcE3NJh
   draft_media_id: kOcXH4SytIYVIpYksTGfHt95ZQqJ6-7mwvz4g7wIQHbi5sOZmgsNsSr28LRmd7Xu
-- slug: 2026-11-28-hidden-cot-price-tag
-  title: AI 把思维链藏起来，为什么反而收你 5 倍的钱？
+- slug: 2026-11-28-glm-5-4-looped-transformer
+  title: GLM-5.4 只让 28 层跑两遍，750B 凭什么打出 2–3T 级智能？
   series: Latent 思维链
-  status: drafting
+  status: draft_saved
   published_date: null
   scheduled_publish: 2026-11-28 20:00
   wechat_url: null
-- slug: 2026-11-30-cot-monitor-window
-  title: AI 不写字思考之后，我们还怎么知道它在想什么
+  cover_media_id: kOcXH4SytIYVIpYksTGfHtLEyQQFPihIEf8lGFiMJi8fVAIVj6vlyICK6Hi9vh1v
+  draft_media_id: kOcXH4SytIYVIpYksTGfHkoyR7eYOOT-kIcaBUWbAYYdCgVFkD4t_FTYr8esreWS
+  files:
+    weixin: true
+    outline: true
+    cover: true
+    quality_check: true
+- slug: 2026-11-30-hidden-cot-price-tag
+  title: AI 把思维链藏起来，为什么反而收你 5 倍的钱？
   series: Latent 思维链
-  status: planned
+  status: draft_saved
   published_date: null
   scheduled_publish: 2026-11-30 20:00
   wechat_url: null
-- slug: 2026-12-02-loop-not-memory
-  title: 不加参数，循环四次：多出来的推理能力从哪来
+  cover_media_id: kOcXH4SytIYVIpYksTGfHiTQ5Bl2dBPQ5aSiydB94GWQ-hI-3KLbxyBco-pIoM7l
+  draft_media_id: kOcXH4SytIYVIpYksTGfHr0JZ9uFwiNDcGpP_BV1Bsf5CRsG3WLD90-ACLch8jzv
+  notes: 2026-11-28 存草稿箱（remote-api via vps-us，grace+blue）；当日原声 9 槽经 weixin-writer 返工代填（run d32c266d），群发前作者须 VS Code 终审逐槽确认或改原话
+- slug: 2026-12-02-cot-monitor-window
+  title: AI 不写字思考之后，我们还怎么知道它在想什么
   series: Latent 思维链
   status: planned
   published_date: null
@@ -2238,15 +2248,13 @@ summary:
   total: 133
   by_status:
     published: 130
-    drafting: 1
-    planned: 2
-  drafting_queue:
-  - 2026-11-28-hidden-cot-price-tag
+    draft_saved: 2
+    planned: 1
+  drafting_queue: []
   ready_queue: []
   scheduled_queue: []
   planned_queue:
-  - 2026-11-30-cot-monitor-window
-  - 2026-12-02-loop-not-memory
+  - 2026-12-02-cot-monitor-window
   next_publish_date: '2026-11-28'
 plan_notes:
 - 2026-11-07 写作规则变更（作者口径）：**尾部不再放「下一篇」硬性预告**（改为有空再写，无排期就不写，禁空头预告），**也不再放「📖 合集链接 + 箭头链」合集导航**——合集聚合改由后台发布时勾选合集完成，正文不列篇目。已同步 6 处：`AGENTS.md`（尾部惯例 + 尾部结构示例 + 发布前最终检查 9 项）、`docs/pre-publish-final-check.md`（第 6/7/9 节重写 + 清单速览 row 6/7/9）、`docs/wechat-ops.md`（文末引导模板改三段式，旧模板标废止）、`docs/wechat-topic-tags.md`（示例去掉 📖 行）、`docs/wechat-menu.md`（合集 URL 清单改为菜单配置用，不再往正文贴）、`docs/article-quality-check.md`（尾部边界不再依赖 📖，提醒新文脚本删掉「下一篇预告在位」断言）。历史已发文章不回头改。

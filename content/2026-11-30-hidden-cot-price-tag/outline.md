@@ -1,7 +1,7 @@
 # 大纲：AI 把思维链藏起来，为什么反而收你 5 倍的钱
 
-> 目录：`content/2026-11-28-hidden-cot-price-tag/`（发布日期变更时按规则重命名）
-> 素材：`.grill/2026-11-28-hidden-cot-price-tag.md`（grill 日志）、`.grill/2026-11-28-hidden-cot-price-tag-research.md`（调研 brief 两轮，**单一事实源**）、`docs/series-plan-2026-11-latent-reasoning.md` §3.2/§6
+> 目录：`content/2026-11-30-hidden-cot-price-tag/`（发布日期变更时按规则重命名）
+> 素材：`.grill/2026-11-30-hidden-cot-price-tag.md`（grill 日志）、`.grill/2026-11-30-hidden-cot-price-tag-research.md`（调研 brief 两轮，**单一事实源**）、`docs/series-plan-2026-11-latent-reasoning.md` §3.2/§6
 > vault：`concepts/大模型原理/LatentReasoning-潜在推理研究全景.md` §9.6 厂商栈 / §9.7 五障碍 / §10.1 商业账 / §10.6 四因
 > 系列：挂靠「Latent 思维链」，本篇为系列第 2 篇（共 4 篇）；**开头零系列导航**，系列互链走文末
 
