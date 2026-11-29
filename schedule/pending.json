@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-11-29T15:19:22",
+  "updated": "2026-11-29T15:34:14",
   "articles": [
     {
       "slug": "2026-11-30-hidden-cot-price-tag",
@@ -11,8 +11,9 @@
       "published_date": null,
       "wechat_url": null,
       "scheduled_publish": "2026-11-30 20:00",
-      "cover_media_id": "kOcXH4SytIYVIpYksTGfHiTQ5Bl2dBPQ5aSiydB94GWQ-hI-3KLbxyBco-pIoM7l",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHr0JZ9uFwiNDcGpP_BV1Bsf5CRsG3WLD90-ACLch8jzv"
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHsHgAIvdGuDHzbP505-EwgoBteuiWOyw-MmLxz-V37Qa",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHq6V8p_VUNKxODQ1e0BBt2ZnwJbe9lkQDG7WQ1GBXaPt",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHr0JZ9uFwiNDcGpP_BV1Bsf5CRsG3WLD90-ACLch8jzv"
     },
     {
       "slug": "2026-12-02-cot-monitor-window",

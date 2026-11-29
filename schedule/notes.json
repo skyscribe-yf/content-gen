@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/notes_file",
   "schema_version": 1,
-  "updated": "2026-11-29T15:18:33",
+  "updated": "2026-11-29T15:34:14",
   "notes": {
     "2026-07-21-MLA": "已发布。",
     "2026-08-02-rlvr": "已发布 2026-08-02。训练回路收尾篇。RLVR 用数学题/代码测试的可验证奖励替代主观偏好。",
@@ -112,7 +112,7 @@
     "2026-11-12-self-iteration-panorama": "2026-11-15 补登台账：该篇成稿时漏登（与 11-07 self-play-curriculum 同类事故）。frontmatter wechatUrl 由并行会话回填后，URL 经 verify_published_urls 直取 mp 页面核验：msg_title 与 frontmatter 逐字一致、未删除、ct=1794484800（≈2026-11-12）。无 draft.md（未走手写/素材直出流程），quality_check.json 在场但无本地 quality_check.py。",
     "2026-11-08-jl-random-projection": "2026-11-15 补登台账：该篇成稿于 11-07、11-08 22:00 档发布，但从未登记进台账（与 11-07 self-play-curriculum、11-12 panorama 同类漏登事故）。frontmatter wechatUrl 由作者供链回填后经 verify_published_urls 核验：og:title 与 frontmatter 逐字一致、页面未删除未违规、ct=1794139200（2026-11-08 20:00 CST）。审计源 docs/wechat-data-audit-log.json 仅覆盖到 11-04，故该篇无审计数据；shipinhao-data-log.json 有同名成片记录。",
     "2026-11-22-latent-reasoning-four-routes": "2026-11-18 存草稿箱（remote-api vps-us，grace+blue）：media_id kOcXH4SytIYVIpYksTGfHr89qM6A-kZlEICe7h016jZh_Y54bPhz98xfJWhHROBd；终检 PASS（原声 7/7 逐字在场、正文 2076 字、封面 23.1%、8 链全溯源）；作者已终审（槽4 改自己的措辞，其余 6 槽确认保留）；修复作者改稿误删的 1 处链接首字母 h（ttps→https，同 URL 在参考资料节有正确副本，非内容改动）。标题用无「思维链」关键词版（作者审阅后保留）。\n2026-11-21 作者大幅改写后复审并重存草稿（remote-api vps-us，grace+blue）：media_id kOcXH4SytIYVIpYksTGfHjt8e9HZqT4wL4gk-rGQiW5YUdPgvMROo41dtt6yXRmo（旧稿 11-18 版 kOcXH4SytIYVIpYksTGfHr89qM6A-kZlEICe7h016jZh_Y54bPhz98xfJWhHROBd 仍在箱内，需作者后台手动删）。事实核对：主论文 Table 1/负面结果原话/Opus 4.5 隐藏约束/WeLM(48作者,n=4,九基准,余弦0.987→0.637)/Coconut/CODI(3.1×)/Ouro 7.7T/四家定价(OpenAI+Anthropic 5×、DeepSeek峰时3–4×、Gemini 3.5 Flash 实价$1.50/$9.00=6×)/o1引文/The Information+Pachocki原话 全部联网核实。修正：Gemini价格($0.30/$5→$1.50/$9.00)、论文标题补全、Pachocki引文误标(larger core×few iterations→limited the extent...)、WeLM探针(线性分类器→直接读隐状态)、WeLM作者47→48、今年年初→2024–2025年；错字/病句/中英文边界约60处；参考资料补8组URL。两处授权改写：投毒段改按已核实机制(thinking signature+ANTI_DISTILLATION_CC假工具注入)、Astra信源归准(更短CoT归9月系统卡、recurrent depth归The Information)。终检10项未过(原声2/7、3个长节缺H3、19处超60字长句、缺自报口径限定句、篇幅3058/3438超口径)均由作者改写产生，作者2026-11-21拍板『不修改，就这样』，按规则未过项由作者担责后存草稿。",
-    "2026-11-30-hidden-cot-price-tag": "2026-11-28 存草稿箱（remote-api via vps-us，grace+blue）；当日原声 9 槽经 weixin-writer 返工代填（run d32c266d），群发前作者须 VS Code 终审逐槽确认或改原话",
+    "2026-11-30-hidden-cot-price-tag": "2026-11-28 存草稿箱（remote-api via vps-us，grace+blue）；当日原声 9 槽经 weixin-writer 返工代填（run d32c266d），群发前作者须 VS Code 终审逐槽确认或改原话\n2026-11-29 重存草稿箱：11-28 09:52 的「41 位作者联署」事实修正晚于当日 07:58 的首次存稿，后台草稿仍是旧文案（「四十机构」）；已删旧稿（…ch8jzv）并按修正后 weixin.md 重存（remote-api vps-us, grace+blue, mdnice），删前终检复跑 PASS（原声 9/9、正文 1896/2462、封面、链接溯源）。新 draft_media_id …GBXaPt / cover_media_id …V37Qa；旧稿 id 留档 old_media_id。",
     "2026-11-28-glm-5-4-looped-transformer": "2026-11-29 复存草稿箱：原 draft_media_id(…8esreWS) 已不在后台箱内（batchget total=4 无此 id），web 检索无本篇公众号链接、台账无 wechat_url，判定未群发，按作者指示重存（remote-api vps-us, grace+blue, mdnice）；新 draft_media_id …jvNIbV / cover_media_id …DaKyMl；终检 PASS（原声 7/7、正文 2280/2477、封面、链接溯源）。11-28 20:00 档期已过，需作者重排。\n2026-11-29 作者确认 11-28 20:00 已群发（后台发表记录，作者提供 URL）。已回填 wechat_url 并将 status 置 published；当日误存的重复草稿 …jvNIbV 已从后台删除（errcode=0）；原群发草稿 …8esreWS 留档 old_media_id。"
   },
   "plan_notes": [
