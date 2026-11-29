@@ -1,0 +1,124 @@
+{
+  "arxiv": "arXiv:2503.11926",
+  "title_checks": [
+    {
+      "text": "不写字",
+      "label": "标题核心意象「不写字（思考）」在 title 字段"
+    },
+    {
+      "text": "它在想什么",
+      "label": "标题问句「怎么知道它在想什么」= 监督主线在 title 字段"
+    }
+  ],
+  "body_checks": [
+    {
+      "text": "hiding their intent within the CoT",
+      "label": "Baker 论文 obfuscated reward hacking 原话在场"
+    },
+    {
+      "text": "monitorability tax",
+      "label": "论文术语：保住可监控性的代价（结尾「更陡更贵」的学术锚）"
+    },
+    {
+      "text": "recall",
+      "label": "承重证据：GPT-4o 读 CoT 当 monitor 的召回口径"
+    },
+    {
+      "text": "frontier models already perform consequential computation",
+      "label": "2607.22925 结论原话：无可解释痕迹的计算已在发生"
+    },
+    {
+      "text": "telling models that their reasoning will be monitored",
+      "label": "FACE-Eval 关键句：告知被监控也弥合不了差距（替代路线风险）"
+    },
+    {
+      "text": "fairly, but not perfectly",
+      "label": "2512.18311 缓冲锚：不夸大「监督之死」"
+    },
+    {
+      "text": "因为读入了一些废弃的代码",
+      "label": "原声槽 1 逐字在场（DeepSeek 事件）"
+    },
+    {
+      "text": "很多次的试探",
+      "label": "原声槽 2 逐字在场（留扇窗立场）"
+    }
+  ],
+  "numbers": [
+    "2503.11926",
+    "2607.22925",
+    "2305.04388",
+    "2608.29464",
+    "2512.18311",
+    "2607.08186",
+    "2507.11473",
+    "36"
+  ],
+  "terms": [
+    "监督",
+    "监控",
+    "思维链",
+    "reward hacking",
+    "obfuscated",
+    "monitorability tax",
+    "faithfulness",
+    "latent reasoning"
+  ],
+  "extra_terms": [
+    "Pachocki",
+    "Baker",
+    "Turpin",
+    "OpenAI",
+    "DeepSeek",
+    "WeLM",
+    "METR",
+    "GPT-4o",
+    "o3-mini",
+    "Astra"
+  ],
+  "links": [
+    {
+      "id": "kwnvH_nhchJjZdESQPlP9g",
+      "label": "内链 L1 光谱篇（§1/§3 光谱指回，必须）"
+    },
+    {
+      "id": "_7aP6jaNXZU0NSQ1UcfMWA",
+      "label": "内链 11-04 补测试篇（§2 规格验证向，必须）"
+    },
+    {
+      "id": "boIPBlmyX2ahoFYnEVLjxw",
+      "label": "内链 09-14 奖励函数篇（§2 reward hacking 源头，必须）"
+    }
+  ],
+  "banned": [
+    "上一篇",
+    "下一篇",
+    "上篇",
+    "接下来三篇",
+    "后续还会",
+    "所有模型一训就瞒",
+    "官方确认",
+    "集体",
+    "全部厂商",
+    "所有厂商",
+    "vault 口径",
+    "行文带限定",
+    "据 brief",
+    "首次提出",
+    "全网首发",
+    "学会不写字"
+  ],
+  "exempt": [],
+  "body_max": 2300,
+  "all_max": 2500,
+  "min_images": 2,
+  "slots": [
+    "用 Deepseek 写代码的时候，我发现它因为读入了一些废弃的代码，而对继续下去的设计思路发生了怀疑，继而误入歧途。当时是盯着思维链发现的——我用了新的 steering 提示词让它拉回来。好在我当时及时介入纠偏，如果不介入，耗费几个小时做出来的东西就全是废品了。",
+    "改一些复杂难缠的任务，往往需要很多次的试探，这时候能看到它如何推理是至关重要的。",
+    "是不是这就意味着思维链就完全应该被扔进垃圾堆里了？其实不是，这并不是说思维链完全没用。",
+    "这种还停在研究阶段的东西，我一般先看方法路数靠不靠谱。真要放进日常调试里，还得等接口和用法稳定下来。",
+    "日常干活时，我其实也会顺手看它实际调了哪些工具、改了哪些文件，不光盯着那几行思路。发现路线走偏了，补几句提示往回拽，拉不回来的话就直接另开一个会话重来。",
+    "你有没有靠读思维链救回过一次任务？当时你在它想什么里看到了什么？"
+  ],
+  "slots_note": "2026-11-28：槽 1/2 为作者 grill 逐字原话（「Deepseek」大小写以作者 VS Code 编辑版为准）；槽 3 为作者本人在 VS Code 自行填入；槽 4/5 为作者指示后由 weixin-writer 代填 lane 产出（延续 L1/L2 一次性豁免：暂停禁代填红线，只锚作者有据可查的真实工作流——盯工具调用/文件、补提示拉回、不行另开会话；对研究阶段国产进展先看论文等稳定接口；禁编漏判等未经历事件），作者终审须逐槽确认或改成自己原话；槽 6 为作者认可互动问。共 6 处 ≥5。 2026-11-28 三审轮：槽 4/5 经词汇 lane  W11 润色（「偏研究探索阶段」→「还停在研究阶段」、「形态稳下来」→「用法稳定下来」、「思考字」→「思路」，槽 4 并在「真要」前拆两句），润色后文本已同步本 slots；作者终审仍须逐槽确认或改成自己原话。"
+}

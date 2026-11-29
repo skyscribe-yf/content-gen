@@ -7,7 +7,7 @@ series: "Latent 思维链"
 digest: "循环 Transformer 把深度变成可复用计算资产，扩展的是知识操纵而非存储；拆解 GLM-5.4 的 28 层 ×2 与 2–3T 官方宣称。"
 cover: "00-cover.png"
 keywords: "GLM-5.4, Loop Transformer, 循环深度, latent reasoning, 推理算力"
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/-HsyBLaeVzpJF2Woawd7xA"
 ---
 
 2026 年 11 月 23 日，智谱发布 GLM-5.4。750B 底座，中间 28 层循环两遍，官方称智能水平达到 2–3T 级。三天前（11 月 20 日），Thinking Machines 的 Inkling 2 Mini 也上场了。它让 24 层跑出 48 次层应用，用约 1/5 有效激活追平阿里 Qwen3.8-27B 总分。同一周两款循环架构模型接连亮相，把一个老问题推到台前：不堆参数，只让同一组层多跑几遍，多出来的智能到底从哪来？

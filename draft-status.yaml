@@ -2216,17 +2216,20 @@ articles:
 - slug: 2026-11-28-glm-5-4-looped-transformer
   title: GLM-5.4 只让 28 层跑两遍，750B 凭什么打出 2–3T 级智能？
   series: Latent 思维链
-  status: draft_saved
-  published_date: null
+  status: published
+  published_date: '2026-11-28'
   scheduled_publish: 2026-11-28 20:00
-  wechat_url: null
+  wechat_url: https://mp.weixin.qq.com/s/-HsyBLaeVzpJF2Woawd7xA
   cover_media_id: kOcXH4SytIYVIpYksTGfHtLEyQQFPihIEf8lGFiMJi8fVAIVj6vlyICK6Hi9vh1v
-  draft_media_id: kOcXH4SytIYVIpYksTGfHkoyR7eYOOT-kIcaBUWbAYYdCgVFkD4t_FTYr8esreWS
+  old_media_id: kOcXH4SytIYVIpYksTGfHkoyR7eYOOT-kIcaBUWbAYYdCgVFkD4t_FTYr8esreWS
   files:
     weixin: true
     outline: true
     cover: true
     quality_check: true
+  notes: '2026-11-29 复存草稿箱：原 draft_media_id(…8esreWS) 已不在后台箱内（batchget total=4 无此 id），web 检索无本篇公众号链接、台账无 wechat_url，判定未群发，按作者指示重存（remote-api vps-us, grace+blue, mdnice）；新 draft_media_id …jvNIbV / cover_media_id …DaKyMl；终检 PASS（原声 7/7、正文 2280/2477、封面、链接溯源）。11-28 20:00 档期已过，需作者重排。
+
+    2026-11-29 作者确认 11-28 20:00 已群发（后台发表记录，作者提供 URL）。已回填 wechat_url 并将 status 置 published；当日误存的重复草稿 …jvNIbV 已从后台删除（errcode=0）；原群发草稿 …8esreWS 留档 old_media_id。'
 - slug: 2026-11-30-hidden-cot-price-tag
   title: AI 把思维链藏起来，为什么反而收你 5 倍的钱？
   series: Latent 思维链
@@ -2240,22 +2243,28 @@ articles:
 - slug: 2026-12-02-cot-monitor-window
   title: AI 不写字思考之后，我们还怎么知道它在想什么
   series: Latent 思维链
-  status: planned
+  status: draft_saved
   published_date: null
   scheduled_publish: 2026-12-02 20:00
   wechat_url: null
+  draft_media_id: kOcXH4SytIYVIpYksTGfHrhACUGZ5aVpwcKYHP0hRb5WQwu0ch-Xwbi14NJk3XFI
+- slug: 2026-12-04-three-agent-harness
+  title: 同一个模型，换个 harness 为什么就差 30 分？
+  series: AI Agent 工程
+  status: draft_saved
+  published_date: null
+  wechat_url: null
+  draft_media_id: kOcXH4SytIYVIpYksTGfHs7Ys0bXsDDxSuyzaldDpXXqYCz9DUVeb_DYYYreZTTo
 summary:
-  total: 133
+  total: 134
   by_status:
-    published: 130
-    draft_saved: 2
-    planned: 1
+    published: 131
+    draft_saved: 3
   drafting_queue: []
   ready_queue: []
   scheduled_queue: []
-  planned_queue:
-  - 2026-12-02-cot-monitor-window
-  next_publish_date: '2026-11-28'
+  planned_queue: []
+  next_publish_date: '2026-11-30'
 plan_notes:
 - 2026-11-07 写作规则变更（作者口径）：**尾部不再放「下一篇」硬性预告**（改为有空再写，无排期就不写，禁空头预告），**也不再放「📖 合集链接 + 箭头链」合集导航**——合集聚合改由后台发布时勾选合集完成，正文不列篇目。已同步 6 处：`AGENTS.md`（尾部惯例 + 尾部结构示例 + 发布前最终检查 9 项）、`docs/pre-publish-final-check.md`（第 6/7/9 节重写 + 清单速览 row 6/7/9）、`docs/wechat-ops.md`（文末引导模板改三段式，旧模板标废止）、`docs/wechat-topic-tags.md`（示例去掉 📖 行）、`docs/wechat-menu.md`（合集 URL 清单改为菜单配置用，不再往正文贴）、`docs/article-quality-check.md`（尾部边界不再依赖 📖，提醒新文脚本删掉「下一篇预告在位」断言）。历史已发文章不回头改。
 - 2026-11-07 对账（作者一次供链 3 篇）：① **2026-11-04-intent-formalization**（《让 AI 补测试，它为什么把 bug 当成标准答案？》，后台发布版标题）https://mp.weixin.qq.com/s/_7aP6jaNXZU0NSQ1UcfMWA —— status draft_saved→published、published_date 2026-11-04、wechat_url + frontmatter wechatUrl 三处同步；标题按后台 msg_title 把「写成」改「当成」（台账 + frontmatter 两处，outline/.grill 等历史规划物不动）。② **2026-11-05-self-play-curriculum**（《AI 自己出题自己考：零人类数据，为什么反而更强？》）https://mp.weixin.qq.com/s/ZiQlEtB-vL5nzJo7ye4RvA —— 本篇此前**从未入台账**（成稿会话未建条），本次补建条目并回填 frontmatter wechatUrl（原缺该字段）；media_id / cover_media_id 取 outline.md 存箱记录，目录无 quality_check.py 故 files.quality_check=false。③ 2026-11-02-cpp26-contracts-vote 供链与台账既有 wechat_url 逐字一致，无需改动。程序化核验：verify_published_urls.py 单篇三条全部抓到 msg_title——self-play / contracts 与台账逐字一致，intent-formalization 为唯一漂移（已修正）；og:description / ct 核验欠账（脚本只比标题）。summary 重算 total 119→120 / published 118→120 / draft_saved 1→0，ready_queue 与 scheduled_queue 仍为空、next_publish_date 保持 null。④ **三篇逐个发布后回拉**（作者要求「草稿箱里的微调也要覆盖回来」）：mp 页面 `js_content` → 块级 diff（文本块 + 段落边界），把作者线上改稿全部回写到各篇 weixin.md，带内链的改写用台账短链回插（AlphaGo 420EHN、机械臂 boIPBl、信息熵 BkGWzK、10-31 post-training HG2yIC）——三篇 mp 链接全溯源（cpp26 7 条 / intent 10 条 / self-play 9 条）；回拉后块级 diff 仅剩「图片占位 + 热门榜硬换行 + 参考资料逐条拆分」三类渲染格式差异，正文 0 差异。原声槽按线上重录（cpp26 槽 6、intent 槽 1/4/7，intent norm 增加「内链降为纯文字」以兼容作者后加锚点）；两篇 quality_check 残留项均为作者改稿造成（cpp26：长句 1 + 作者删掉「下一篇」预告；intent：合并段 1），均属成稿期门禁，发布后不追。⚠️ self-play 线上「解题方法会」（原「解题方秒会」）疑为作者笔误，已按原样回写待作者定夺。

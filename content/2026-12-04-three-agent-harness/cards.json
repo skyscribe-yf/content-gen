@@ -1,0 +1,28 @@
+{
+  "output_dir": "content/2026-12-04-three-agent-harness",
+  "size": "16:9",
+  "quality": "high",
+  "cards": [
+    {
+      "title": "01 same brain",
+      "filename": "01-same-brain.png",
+      "prompt": "A single identical glowing human brain floating at the center, connected on the left to a minimal set of eyes and one precise mechanical hand, and on the right to a dense, intricate cluster of many eyes and many mechanical hands; the brain itself is exactly the same on both sides, only the interfaces change. Sober professional editorial illustration, bright but serious, restrained muted palette of warm gray, desaturated teal and muted amber, low saturation, light neutral background, clean composition, clear contrast, soft even daylight, filling the entire frame with visual content, layered depth, main subjects centered avoiding the very top and bottom edges, no text, no letters, no numbers, no logos, no rainbow, no neon, no candy colors, no flowers, no festive decorations, no fantasy landscape, no crowds, no blown-out white highlights, no pure white light, no small isolated bright spots"
+    },
+    {
+      "title": "02 session truth",
+      "filename": "02-session-truth.png",
+      "prompt": "An abstract translucent ledger-like memory path glowing on a light neutral background: one clean, recorded path runs straight and bright, while a second path of actual events branches away behind it and disappears into shadow; a visible empty gap marks where the recorded path fails to capture the actual branch. Sober professional editorial illustration, bright but serious, restrained muted palette of warm gray, desaturated teal and muted amber, low saturation, clean composition, clear contrast, soft even daylight, filling the entire frame with visual content, layered depth, main subjects centered avoiding the very top and bottom edges, no text, no letters, no numbers, no logos, no rainbow, no neon, no candy colors, no flowers, no crowds, no blown-out white highlights, no pure white light, no small isolated bright spots"
+    },
+    {
+      "title": "03 tool surface",
+      "filename": "03-tool-surface.png",
+      "prompt": "A single calm mechanical hand on the left holding a few simple, well-chosen tools, facing a vast but orderly wall of hundreds of small tools on the right; the few tools feel precise and deliberate, the wall feels dense and overwhelming but muted. Sober professional editorial illustration, bright but serious, restrained muted palette of warm gray, desaturated teal and muted amber, low saturation, light neutral background, clean composition, clear contrast, soft even daylight, filling the entire frame with visual content, layered depth, main subjects centered avoiding the very top and bottom edges, no text, no letters, no numbers, no logos, no rainbow, no neon, no candy colors, no flowers, no festive decorations, no crowds, no blown-out white highlights, no pure white light, no small isolated bright spots"
+    },
+    {
+      "title": "00 cover raw",
+      "filename": "00-cover-raw.png",
+      "size": "16:9",
+      "prompt": "A single human brain at the center of a wide cinematic composition, split into two visual halves: the left half connects to a clean, minimal set of eyes and one precise mechanical hand; the right half connects to a dense, intricate cluster of many eyes and many mechanical hands. The brain is identical in both halves; only the surrounding interfaces differ, creating a clear visual contrast between simple and complex. Sober professional editorial illustration, bright but serious, restrained muted palette of warm gray, desaturated teal and muted amber, low saturation, light neutral background, clean composition, clear contrast, soft even daylight, filling the entire frame with visual content, layered depth, main subjects centered avoiding the very top and bottom edges, no text, no letters, no numbers, no logos, no rainbow, no neon, no candy colors, no flowers, no festive decorations, no fantasy landscape, no crowds, no blown-out white highlights, no pure white light, no small isolated bright spots"
+    }
+  ]
+}
