@@ -55,7 +55,7 @@ OpenAI 的推理模型 o1 发布时，官方文章就写明了权衡过程。用
 
 ### 五道坎分两拨：拦可见性的和拦 latent 的
 
-第一道坎是 **CoT 监控的安全刚需**。OpenAI 的 Pachocki 在 2026-09-02 发了条 X（原 Twitter）帖。TNW 四天后逐字转述了它。核心句是防止一场「race into unmonitorability」。更早的 2025-07 四十机构立场论文（`arXiv:2507.11473`）称思维链可监控性是「新的且脆弱的机会」。
+第一道坎是 **CoT 监控的安全刚需**。OpenAI 的 Pachocki 在 2026-09-02 发了条 X（原 Twitter）帖。TNW 四天后逐字转述了它。核心句是防止一场「race into unmonitorability」。2025-07 的立场论文（`arXiv:2507.11473`）由 41 位作者联署。它称思维链可监控性是「新的且脆弱的机会」。
 
 一旦思维链藏起来或变成隐式向量，安全审计和对齐检查就没处下手了。这跟[《机械臂蹭一下桶盖，成功率高10%：奖励函数才是AI钻空子的源头》](https://mp.weixin.qq.com/s/boIPBlmyX2ahoFYnEVLjxw)里那个钻空子的风险，在监控这边正好对上。
 
@@ -107,7 +107,7 @@ latent 这边已经有实证威胁——ICLR 2026 有研究触及输出对齐与
 5. **OpenAI o1 发布说明（Learning to Reason with LLMs）**（`https://openai.com/index/learning-to-reason-with-llms`，检索日期：2026-11-22）：载明权衡用户体验、竞争优势与思维链监控选项后决定不向用户展示原始思维链。
 6. **Anthropic Thinking 官方文档与定价页**（`https://platform.claude.com/docs/en/build-with-claude/thinking`、`https://www.anthropic.com/pricing`，检索日期：2026-11-22）：载明「No display setting returns the raw chain of thought」及 5.x 默认 `omitted`、4.6 及更早默认 `summarized`；Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 均为 5 倍输出。
 7. **Google Gemini API Thinking 官方文档与定价页**（`https://ai.google.dev/gemini-api/docs/thinking`、`https://ai.google.dev/gemini-api/docs/pricing`，检索日期：2026-11-22）：载明默认只返回最终输出，`Output price (including thinking tokens)` 及处理计费规则，并含 2026-12-01 与 2027-01-01 调价时间点。
-8. **arXiv:2507.11473 立场论文**（`https://arxiv.org/abs/2507.11473`，检索日期：2026-11-22）：2025-07 四十机构立场论文称思维链可监控性为「a new and fragile opportunity」。
+8. **arXiv:2507.11473 立场论文**（`https://arxiv.org/abs/2507.11473`，检索日期：2026-11-22）：2025-07 41 位作者联署的立场论文称思维链可监控性为「a new and fragile opportunity」。
 9. **TNW 对 Pachocki X 帖的报道**（2026-09-04，URL 未存档）：逐字转述「I want to prevent a race into unmonitorability kicked off by confused reporting.」。
 10. **Sebastian Raschka《GPT-6 Astra, Looped Transformers, and Hidden Reasoning》**（`https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and`，2026-09；转录自 2026-11-22 篇已核参考资料）：分析 Astra 提升主要来自训练而非循环结构。
 11. **ICLR 2026 latent 对齐相关研究**（据作者 latent reasoning 研究笔记归纳，二手，未核到具体论文条目，检索日期：2026-11-22）：输出对齐与 latent 携带不对齐风险的出处。
