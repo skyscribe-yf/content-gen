@@ -103,7 +103,7 @@ draft.md 冻结不动；成稿写 `weixin.md`（唯一发布基准）。
 
 ### 阶段 6 · 封面
 
-1. AI 出无字深色底图（prompt 写明 no text，`docs/image-generation.md`）→ `cover_spec.json`（两行 `lines`，总字数 ≤12）→ `python3 scripts/make_cover.py <目录>`（裁 21:9 + PIL 叠金色发光字）。
+1. AI 出无字深色底图（prompt 写明 no text，`docs/image-generation.md`）→ `cover_spec.json`（两行 `lines`，总字数 ≤20）→ `python3 scripts/make_cover.py <目录>`（裁 21:9 + PIL 叠金色发光字）。
 2. 验收必跑 `python3 scripts/check_cover.py <目录>`（21:9 + 文字块高 ≤25% + 每行字高 ≥8%），并放大文字区逐字看底部笔画。
 
 ### 阶段 7 · 作者编辑门禁 + 存草稿箱

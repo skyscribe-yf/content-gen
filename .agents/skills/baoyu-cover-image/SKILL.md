@@ -93,7 +93,7 @@ Auto-selection rules: [references/auto-selection.md](references/auto-selection.m
 - **对比度**：主体/背景层次清晰；封面文字必须强对比可读
 - **饱和度**：低饱和（暖灰 / 去饱和青 / 哑光金），禁 `vivid` / `neon` / `macaron` 高糖配色
 - **俏皮度**：可有一点，禁装饰元素堆砌（花卉、节日、人群、热气球）
-- ⚠️ **本项目文章封面最终必须走 `make_cover.py` 脚本叠字管线**：AI 只出无字底图，文字由 PIL 叠加（Noto Sans CJK Bold，白→暖金渐变+辉光），封面文字总字数 ≤12 且须是一句完整的话；本 skill 的 AI 直出文字仅作底图构图参考，禁用于成品。底图 spec：`band_dim: 0.58, out_dim: 0.78`。详规 `docs/image-generation.md`
+- ⚠️ **本项目文章封面最终必须走 `make_cover.py` 脚本叠字管线**：AI 只出无字底图，文字由 PIL 叠加（Noto Sans CJK Bold，白→暖金渐变+辉光），封面文字总字数 ≤20 且须是一句完整的话；本 skill 的 AI 直出文字仅作底图构图参考，禁用于成品。底图 spec：`band_dim: 0.58, out_dim: 0.78`。详规 `docs/image-generation.md`
 
 ## Galleries
 

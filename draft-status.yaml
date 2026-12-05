@@ -2273,12 +2273,21 @@ articles:
   cover_media_id: kOcXH4SytIYVIpYksTGfHtF5TqNjuumLHWen8GWsKXMMyS9Hfqnh9qtW7yak7RKe
   draft_media_id: kOcXH4SytIYVIpYksTGfHl-JH1FRxwcj0s_HMgQJ-Rcqw_m7eJdDCDMHwl1YAXo_
   old_media_id: kOcXH4SytIYVIpYksTGfHiO3pQQbcDgo7L3MUJOS3_mphxEkOrhquo86spXC_HtW
+- slug: 2026-12-08-multiagent-handoff-preregistration
+  title: 拆给多个 Agent 的活儿，为什么各自合规、合并就翻车
+  series: null
+  status: drafting
+  published_date: null
+  scheduled_publish: 2026-12-08 20:00
+  wechat_url: null
 summary:
-  total: 135
+  total: 136
   by_status:
     published: 134
     draft_saved: 1
-  drafting_queue: []
+    drafting: 1
+  drafting_queue:
+  - 2026-12-08-multiagent-handoff-preregistration
   ready_queue: []
   scheduled_queue: []
   planned_queue: []
