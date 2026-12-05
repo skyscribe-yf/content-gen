@@ -52,3 +52,15 @@ content/**/new.tar.gz
 .tmp/
 # 封面配色轮换的状态文件（本机历史，不该入库）
 scripts/.cover_palette_state.json
+
+# 生成物：排期台账的兼容视图，主源是 schedule/*.json，`schedule.py rebuild` 可逐字节重建
+draft-status.yaml
+draft-status.yaml.bak-*
+
+# 预渲染 HTML（AGENTS.md 禁止预渲染再发布；发布入口只交 weixin.md 走 mdnice 管线）
+# 贴图轨的 0X.html 是自绘渲染源（旁边 .png 由它生成），不在此列
+content/**/weixin.html
+content/**/weixin.zhihu.html
+content/**/zhihu.html
+content/**/zhihu-paste.html
+content/**/draft.html
