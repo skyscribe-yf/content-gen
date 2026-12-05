@@ -1,8 +1,10 @@
 # 成稿后：AI 味并行审查与自动改写循环（2026-11-15 起）
 
+> ⚠️ **2026-12-05 起，grill-draft 主流程不跑本循环**：`raw.md` 是作者改过的稿，风格/AI 味由作者在 annotation 轮人工处理。本循环仅用于旧自动成稿、手写稿直出、素材直出三个分支。
+
 ## 为什么有这一阶段
 
-首版 `weixin.md`（无论哪支路）AI 味太重是当前最大痛点：讲师腔、塑料翻译腔、句长匀速、中英混杂，`article-reviewer` 的第 15/18 项只是终线复核、修一轮就进作者门禁，压不干净。本阶段是**去 AI 味第一线**：`weixin.md` 初版落盘后、派 `article-reviewer` 之前，跑一个**审查 → 改写 → 复检的循环**，直到 findings 收敛（或达到轮次上限交作者）。
+首版 `weixin.md`（旧自动成稿/手写/素材三支路）AI 味太重是当前最大痛点：讲师腔、塑料翻译腔、句长匀速、中英混杂，`article-reviewer` 的第 15/18 项只是终线复核、修一轮就进作者门禁，压不干净。本阶段是**去 AI 味第一线**：`weixin.md` 初版落盘后、派 `article-reviewer` 之前，跑一个**审查 → 改写 → 复检的循环**，直到 findings 收敛（或达到轮次上限交作者）。
 
 ## 边界：治什么，不治什么
 
@@ -15,9 +17,9 @@
 
 **原声红线**：`【作者填入】` 占位符、`quality_check.json` 的 `slots`、`draft.md` 全文（手写稿分支）——审查 lane 只标不改，改写 lane 逐字保留，机械门禁兜底核。去 AI 味是去掉讲师腔，**不是把稿子改成另一个人**（`style-features.md` 红线）。
 
-## 触发时机（三支路统一）
+## 触发时机（旧自动成稿/手写/素材分支）
 
-`weixin.md` 初版落盘 + `hot_articles.py` 替换 `<!-- HOT_ARTICLES -->` 占位行 + `quality_check.json` 写好之后，**派 `article-reviewer` 之前**。手写稿分支 = 阶段 1 完成处；自动成稿 = 大纲成稿回传落盘后；素材直出 = `structure.md` 获批出初版后。
+`weixin.md` 初版落盘 + `hot_articles.py` 替换 `<!-- HOT_ARTICLES -->` 占位行 + `quality_check.json` 写好之后，**派 `article-reviewer` 之前**。手写稿分支 = 阶段 1 完成处；自动成稿 = 大纲成稿回传落盘后；素材直出 = `structure.md` 获批出初版后。**grill-draft 主流程不触发本循环**（作者在 annotation 轮人工处理风格）。
 
 ## 循环状态机（orchestrator = main agent 视角）
 
@@ -113,6 +115,7 @@ python3 scripts/ai_flavor_gate.py .grill/<slug>-weixin-pre-aiflavor-rN.md conten
 
 - 本阶段过后才派 `article-reviewer`：其第 15 项（说人话/去 AI 味）、第 18 项（段落衔接）此时应已干净，退化为复核残留。
 - 阶段 2/3（事实核查、补公式配图）若之后大改文本 → 大改后由 main agent 复跑一轮**只派 `ai-flavor-rhythm` + `ai-flavor-lexicon` 两 lane** 的快检（新表述最容易带进翻译腔和匀速感），有 FAIL 再走一轮迷你循环。
+- **主流程（grill-draft）不跑本循环**：`raw.md` 是作者改过的稿，风格由作者在 annotation 轮人工处理；`article-reviewer` 标出的 AI 味问题只记录、不自动改写。
 - 作者编辑门禁两轮质检、原声门禁、存草稿箱流程不变。
 
 ## 常见错误（禁止）

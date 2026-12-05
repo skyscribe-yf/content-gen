@@ -30,6 +30,7 @@
 ## 4. 无「待发布」残留
 
 - 全文搜索 `（待发布）`、`待发布` 字样，必须为零
+- 主流程另搜 `<!-- my annotation`：必须为零（`scripts/annotations.py check` 与 `quality_check.py` 双重把关）
 - 系列中已发布的文章，全部替换为真实微信链接（`https://mp.weixin.qq.com/s/...`），链接来自各篇 frontmatter 的 `wechatUrl` 字段
 - 确实未发布的后续篇目：不列链接（2026-11-07 起尾部也不再写合集导航，见第 6 项）
 
@@ -161,3 +162,4 @@
 | 10 | 长句拆分 | 单句 ≤60 汉字，超长句已拆分（豁免：digest/参考资料/合集导航） |
 | 11 | 发布入口 | 交 `weixin.md`（走 mdnice），禁预渲染 HTML；mdnice 管线内已含手机可读性规则 |
 | 12 | 发布后回填三处 | frontmatter `wechatUrl` + 台账 `schedule.py set --status published` + branding index 首行；存箱时翻 `draft_saved` + media_id |
+| 13 | 主流程原稿冻结/annotation 清零 | `raw.md` 存在且 md5 与 `quality_check.json` 的 `raw_md5` 一致（`raw_stage.py verify`）；全文无 `<!-- my annotation` 残留（`annotations.py check` + `quality_check.py`） |

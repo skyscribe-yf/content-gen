@@ -1,5 +1,6 @@
 {
   "lines": ["同一个模型", "差出30分"],
+  "palette": "plum",
   "band_dim": 0.58,
   "out_dim": 0.78
 }

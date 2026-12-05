@@ -9,7 +9,8 @@ orchestrator 在每轮 `ai-flavor-rewriter` 回传落盘后跑本脚本，比对
   python3 scripts/ai_flavor_gate.py <pre.md> <post.md> [--dir <文章目录>] [--max-delta 0.15]
 
 --dir：给文章目录时，从 quality_check.json 读 slots 核原声逐字在场；目录有
-       draft.md（手写稿分支）时逐段核作者原稿未被改写。
+       draft.md（手写稿分支）时逐段核作者原稿未被改写。若手动在主流程目录跑，
+       带 raw_md5 的 raw.md 也可作为作者基线（主流程默认不跑本门禁）。
 --max-delta：CJK 字数变化上限（默认 0.15）。
 
 退出码 0 = 全部通过；1 = 有 FAIL（明细见输出末尾「门禁 FAIL」节，可直抄进下一轮 findings）。
@@ -186,29 +187,38 @@ def main():
 
     # 7 原声未被改写破坏
     # slots：绝对阈值（与 quality_check.py 终检口径一致，≥0.9）
-    # draft.md 段落：相对阈值（post 不得比 pre 更差 >5%）——历史篇成稿匹配度本就
-    # 不满 0.85，绝对阈值会误报；本门禁管的是「本轮改写没进一步破坏原声」。
+    # raw.md（主流程，带 raw_md5）/ draft.md（手写稿分支）段落：相对阈值（post 不得
+    # 比 pre 更差 >5%）——历史篇成稿匹配度本就不满 0.85，绝对阈值会误报；本门禁
+    # 管的是「本轮改写没进一步破坏原声」。
     slots, voice_fails = [], []
+    cfg = {}
     if art_dir:
         cfg_p = art_dir / "quality_check.json"
         if cfg_p.exists():
-            slots = json.loads(cfg_p.read_text(encoding="utf-8")).get("slots", [])
+            cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
+            slots = cfg.get("slots", [])
         for i, s in enumerate(slots, 1):
             sc = slot_score(s, post)
             if sc < 0.9:
                 voice_fails.append(f"slot {i}（相似度 {sc:.0%}）")
-        draft_p = art_dir / "draft.md"
-        if draft_p.exists():
+        # 只有主流程冻结过 raw.md（quality_check.json 带 raw_md5）才拿 raw.md 当作者基线；
+        # 素材直出的 raw.md 是原始素材，不是逐字成稿基线，不能套这条相对阈值。
+        voice_p = None
+        if cfg.get("raw_md5") and (art_dir / "raw.md").exists():
+            voice_p = art_dir / "raw.md"
+        elif (art_dir / "draft.md").exists():
+            voice_p = art_dir / "draft.md"
+        if voice_p:
             pre_paras = paragraphs_of(pre)
             post_paras = paragraphs_of(post)
-            for p in paragraphs_of(draft_p.read_text(encoding="utf-8")):
+            for p in paragraphs_of(voice_p.read_text(encoding="utf-8")):
                 if cjk(p) < 40 or "【" in p:
                     continue
                 b_post = best_match(p, post_paras)
                 b_pre = best_match(p, pre_paras)
                 if b_post < b_pre - 0.05:
-                    voice_fails.append(f"draft 段（{b_pre:.0%}→{b_post:.0%}）：{p[:36]}…")
-    chk(not voice_fails, "原声未被改写破坏（slots ≥0.9；draft 段不降 >5%）",
+                    voice_fails.append(f"原稿段（{b_pre:.0%}→{b_post:.0%}）：{p[:36]}…")
+    chk(not voice_fails, "原声未被改写破坏（slots ≥0.9；原稿段不降 >5%）",
         "；".join(voice_fails[:6]) if voice_fails else "",
         "按原稿逐字恢复被进一步改写的原声句")
 

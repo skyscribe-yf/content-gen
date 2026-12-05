@@ -47,3 +47,8 @@ content/**/new.tar.gz
 # 本地虚拟环境与本机权限配置，不入库
 .venv/
 .qoder/settings.local.json
+
+# 本地产物：agent 中间转储 / 备份快照（2026-12-06 作者要求 ignore）
+.tmp/
+# 封面配色轮换的状态文件（本机历史，不该入库）
+scripts/.cover_palette_state.json

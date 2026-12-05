@@ -97,6 +97,11 @@ ALL_MODELS = [DEFAULT_MODEL, "gpt-image-2", *FALLBACK_MODELS]
 # 不传旧的 response_format；grok 必须带 response_format=b64_json。
 GPT25_MODELS = {"gpt-image-2.5-sunburst", "gpt-image-2.5-flare"}
 OUTPUT_FORMATS = ["png", "jpeg", "webp"]
+# 上游中继对 size 参数报 400「Argument not supported: size」（2026-11-29 实测
+# gpt-image-2.5-sunburst / flare / gpt-image-2 均如此）。传 size 会触发 400 并被迫
+# 沿 fallback 链降到 grok（方形 1024x1024 输出、需重度裁切）。故默认不传 size，
+# 让 2.5 系列直接以其原生尺寸出图；上游恢复支持 size 后可改回 True。
+SEND_SIZE = False
 # grok 模型：不支持 size 参数、要求 b64_json、输出固定 1024x1024 JPEG
 GROK_OUTPUT_SIZE = "1024x1024"
 
@@ -157,8 +162,8 @@ def generate(
         else:
             # grok：Zero Data Retention team 只能用 b64_json，不支持 size
             p["response_format"] = "b64_json"
-        # size：2.5 系列与旧 gpt-image-2 都传；grok 不支持 size 参数
-        if m in GPT25_MODELS or m == "gpt-image-2":
+        # size：默认不传（上游报 400，见 SEND_SIZE）；grok 本身也不支持 size。
+        if SEND_SIZE and (m in GPT25_MODELS or m == "gpt-image-2"):
             p["size"] = size
         return p
 

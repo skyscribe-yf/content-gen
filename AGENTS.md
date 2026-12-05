@@ -6,15 +6,16 @@
 
 | 要做什么 | 必读 |
 |---|---|
-| 新文章选题/大纲 | `docs/writing-flow.md` + `.agents/skills/grill-me/SKILL.md` + `docs/viral-article-playbook.md`（调研 lane：派命名 agent `article-researcher`，定义 `.agents/agents/article-researcher.md`；`content-matrix.md`/`note-material-source.md` 归它读，main 按 brief 指向按需取） |
+| 新文章选题/大纲（主流程：grill → AI 起草 → 作者改 raw.md → annotation 微调 → 存草稿） | **先读 `.agents/skills/grill-draft-to-wechat/SKILL.md`**；选题/大纲细则 `docs/writing-flow.md` + `.agents/skills/grill-me/SKILL.md` + `docs/viral-article-playbook.md`（调研 lane：派命名 agent `article-researcher`，定义 `.agents/agents/article-researcher.md`；`content-matrix.md`/`note-material-source.md` 归它读，main 按 brief 指向按需取） |
 | 作者扔素材直出 | `.agents/skills/raw-material-to-wechat-draft/SKILL.md` |
 | 作者手写 draft.md 直出（建稿+静默等「好了」+润色/查事实/补公式/配图/事实裁决/质检/封面/存草稿） | `.agents/skills/handwritten-draft-to-wechat/SKILL.md`（建稿：`scripts/new-handwritten-topic.sh`） |
-| 写正式 `weixin.md` 初版（三支路通用） | 派命名 agent `weixin-writer`（`.agents/agents/weixin-writer.md`，Gemini Web auto / thinking medium，**零工具纯文本 lane：材料全内联进 task，回传代码块，main 落盘**）；main 复核 + 替换热门文章占位行 + 补 `quality_check.json`，分支细则见对应 skill |
-| weixin.md 初版 AI 味审查/改写（循环至收敛） | `docs/ai-flavor-review.md`：4 个并行只读 lane（`ai-flavor-structure`/`ai-flavor-lexicon`/`ai-flavor-rhythm`/`ai-flavor-language`）+ `ai-flavor-rewriter` 自动改写 + `scripts/style_profile.py` 作者风格基准 + `scripts/ai_flavor_gate.py` 机械门禁；**orchestrator 只协调，禁自己改正文** |
+| 写 `draft.md` / `weixin.md` 初版（各分支通用） | 派命名 agent `weixin-writer`（`.agents/agents/weixin-writer.md`，Gemini Web auto / thinking medium，**零工具纯文本 lane：材料全内联进 task，回传代码块，main 落盘**）；main 复核 + 替换热门文章占位行 + 补 `quality_check.json`，分支细则见对应 skill（主流程：`grill-draft` / `grill-raw`） |
+| 主流程 raw.md 冻结 / annotation 微调 | `scripts/raw_stage.py`（snapshot/verify）+ `scripts/annotations.py`（list/check）+ `scripts/open_in_vscode.sh`；阶段细则见 `.agents/skills/grill-draft-to-wechat/SKILL.md` |
+| weixin.md 初版 AI 味审查/改写（循环至收敛；**旧自动成稿/手写/素材分支用，主流程 grill-draft 不跑**） | `docs/ai-flavor-review.md`：4 个并行只读 lane（`ai-flavor-structure`/`ai-flavor-lexicon`/`ai-flavor-rhythm`/`ai-flavor-language`）+ `ai-flavor-rewriter` 自动改写 + `scripts/style_profile.py` 作者风格基准 + `scripts/ai_flavor_gate.py` 机械门禁；**orchestrator 只协调，禁自己改正文** |
 | 起标题/封面字 | `docs/article-title-seo.md` |
 | 配图/封面 | `docs/image-generation.md` |
 | 贴图（图文消息） | `docs/tietu-viral-playbook.md` + `docs/tietu-infographic-flow.md` |
-| 成稿质量核查 | 派命名 agent `article-reviewer`（`.agents/agents/article-reviewer.md`）+ `docs/article-quality-check.md` |
+| 成稿质量核查 | 派命名 agent `article-reviewer`（`.agents/agents/article-reviewer.md`）+ `docs/article-quality-check.md`（主流程 annotation 应用后需再复审一次） |
 | 发布前最终检查 | `docs/pre-publish-final-check.md` |
 | 存草稿箱/发布 | `.agents/skills/baoyu-post-to-wechat/SKILL.md`（grace + blue） |
 | 知乎 | `.agents/skills/post-zhihu/SKILL.md` + `docs/zhihu-promotion.md` |
@@ -28,8 +29,9 @@
 ## 1. 写作流程硬门禁
 
 - 起草大纲前**必须先调 grill-me skill** 与作者讨论；禁止 AI 单方面生成 `.grill/<slug>.md`
-- 自动成稿：大纲末尾列作者原声槽（**进稿 ≥5 处**），全部占位符，**作者在 VS Code 自行填入**（AI 不等填直接动笔，weixin.md 槽位留 `【作者填入】`）；AI 禁代拟、禁代填、禁追问催稿；原声门禁在**发布前终检**把关（第一轮质检 `--skip-voice` 不管原声；终检 ≥5 逐字在场 + 占位符清零才准存草稿箱）
-- 成稿必派 subagent：正式 `weixin.md` **初版**一律由命名 agent **`weixin-writer`** 生成（Gemini Web auto / thinking medium，**零工具：材料全部内联进 task，agent 只回文本、不碰文件**），main agent 禁自己从零写正文；回传后 main 把代码块全文落盘成 `weixin.md`、跑 `scripts/hot_articles.py --md --cited` 替换 `<!-- HOT_ARTICLES -->` 占位行，再复核 frontmatter/篇幅/占位符/图片名，补 `quality_check.json`；**随后必须跑 AI 味并行审查+自动改写循环**（`docs/ai-flavor-review.md`：4 lane 并行审结构/词汇/节奏/表达 → `ai-flavor-rewriter` 改写 → 机械门禁，循环至收敛或 3 轮上限；orchestrator 只协调派发汇总，禁自己写改正文），收敛后才派 `article-reviewer`
+- **主流程（2026-12-05 起）**：grill → 派 `weixin-writer`（`grill-draft`）起草 `draft.md` → 作者 VS Code 改稿 → `scripts/raw_stage.py snapshot` 冻结 `raw.md`（正文 <500 字驳回；已存在禁覆盖；`raw_md5` 写入 `quality_check.json`）→ 派 `weixin-writer`（`grill-raw`）基于 raw.md 出 `weixin.md`（raw.md 逐字保留，AI 新增正文段落默认禁止，仅开头钩子一句/公式图前后一句人话/硬断点一句三种例外）→ 事实核查（疑点交作者裁决）→ 公式/配图/封面 → `article-reviewer` → 第一轮全量质检 → 打开 VS Code 让作者插 `<!-- my annotation: ... -->` → `scripts/annotations.py list` 逐条应用并删注释 → annotation 后复审 + `annotations.py check` 清零 + `raw_stage.py verify` + `precheck_and_open.sh --no-open` 终检 → 存草稿箱。`slots` 从 `raw.md` 抽。**本分支不跑 AI 味自动改写循环**：raw.md 是作者改过的稿，风格/AI 味由作者在 annotation 轮人工处理；reviewer 标出的 AI 味问题只记录、不自动改写。
+- **旧自动成稿原声槽**（仅存量文章）：大纲末尾列槽（进稿 ≥5），作者在 VS Code 填 `【作者填入】`；原声门禁在发布前终检把关。新稿不走此口径，详见 `docs/writing-flow.md`「旧自动成稿口径」。
+- 成稿必派 subagent：主流程 `draft.md` 初版（`grill-draft`）和 `weixin.md` 初版（`grill-raw`）一律由命名 agent **`weixin-writer`** 生成（Gemini Web auto / thinking medium，**零工具：材料全部内联进 task，agent 只回文本、不碰文件**），main agent 禁自己从零写正文；回传后 main 把代码块全文落盘、跑 `scripts/hot_articles.py --md --cited` 替换 `<!-- HOT_ARTICLES -->` 占位行，再复核 frontmatter/篇幅/占位符/图片名，补 `quality_check.json`；**旧自动成稿/手写/素材分支随后必须跑 AI 味并行审查+自动改写循环**（`docs/ai-flavor-review.md`：4 lane 并行审结构/词汇/节奏/表达 → `ai-flavor-rewriter` 改写 → 机械门禁，循环至收敛或 3 轮上限；orchestrator 只协调派发汇总，禁自己写改正文），收敛后才派 `article-reviewer`；**主流程 grill-draft 不跑此循环**，风格由作者 annotation 轮人工处理
 - 排版硬规则：① 原声句禁加 ★ 前缀、禁套 blockquote，按正文段落直排；② 正文第一段禁标题开场（禁 `##` 起首、禁把标题抄成第一行）
 - 正文 **~2000 字**（含尾部 ≤2500），紧凑优先不拉长
 - 动笔前必读爆款经验 `docs/viral-article-playbook.md`，标题/开头/结构逐项对照
@@ -47,9 +49,13 @@
 
 ## 3. 发布硬门禁（顺序不可乱；只存草稿箱，禁止直接发布）
 
-`weixin.md` 写完先后台派命名 agent **`article-reviewer`**，main agent 按回传 findings 修完再进下列四步：
+`weixin.md` 写完先后台派命名 agent **`article-reviewer`**，main agent 按回传 findings 修完再进下列门禁。
 
-1. **第一轮机器质检**：`bash scripts/precheck_and_open.sh content/<日期>-<slug> --skip-voice`（quality_check + check_cover + 微信链接溯源；`--skip-voice`=不管原声，作者正在 VS Code 填）
+**主流程（grill-draft）**：第一轮**全量**机器质检（不带 `--skip-voice`）→ `scripts/open_in_vscode.sh` 打开 VS Code + 预览等作者插 `<!-- my annotation -->` → `scripts/annotations.py list` 逐条应用并删注释 → annotation 后复审 + `scripts/annotations.py check` 清零 + `scripts/raw_stage.py verify` + `precheck_and_open.sh --no-open` 终检 → 存箱。
+
+**旧自动成稿/手写/素材分支**：
+
+1. **第一轮机器质检**：旧自动成稿 `bash scripts/precheck_and_open.sh content/<日期>-<slug> --skip-voice`（`--skip-voice`=不管原声，作者正在 VS Code 填）；手写/素材分支无占位符，不带 `--skip-voice`
 2. **VS Code 等作者改**（自动打开 content-gen 工作区定位 weixin.md），AI 停在这里等
 3. **终检** `--no-open`（全量含原声门禁：≥5 逐字在场 + 占位符清零；终检前 AI 把 outline 已填原声同步进 quality_check.json 的 slots）；FAIL 若由作者改稿产生，作者拍板，AI 禁擅自改回
 4. **才存草稿箱**：`baoyu-post-to-wechat`（grace + blue，remote-api）
@@ -97,8 +103,12 @@
 
 | 脚本 | 用途 |
 |---|---|
-| `scripts/precheck_and_open.sh` | 机器质检 + 打开作者工作区（第一轮 `--skip-voice` 不管原声；`--no-open` 终检；`--published` 发布后回拉模式） |
-| `scripts/quality_check.py` | 质量门禁通用版；每篇定制项（原声/承重数字/术语/内链/豁免）外置到 `content/<篇>/quality_check.json`；`--published` 跳过成稿期门禁只查发布不变量 |
+| `scripts/precheck_and_open.sh` | 机器质检 + 打开作者工作区（第一轮 `--skip-voice` 不管原声；`--no-open` 终检；`--published` 发布后回拉模式；含 `raw.md` md5 与 `my annotation` 残留门禁） |
+| `scripts/quality_check.py` | 质量门禁通用版；每篇定制项（原声/承重数字/术语/内链/豁免/`raw_md5`）外置到 `content/<篇>/quality_check.json`；`--published` 跳过成稿期门禁只查发布不变量；annotation 残留与 raw.md 漂移始终 FAIL |
+| `scripts/new-grill-draft-topic.sh` | 主流程建话题目录（**目录名 = 计划发布日**）+ 登记台账（`drafting`）+ 设 `scheduled_publish` |
+| `scripts/open_in_vscode.sh` | 打开 content-gen 工作区 + 指定 markdown + MPE 自动预览 |
+| `scripts/raw_stage.py` | 主流程 `raw.md` 冻结：`snapshot`（draft.md → raw.md + 写 `raw_md5`）/ `verify`（md5 未漂移） |
+| `scripts/annotations.py` | 作者 `<!-- my annotation -->` 解析：`list`（位置 + 指令 + 上下文）/ `check`（终检清零） |
 | `scripts/schedule.py` | 排期台账唯一入口（主源 `schedule/*.json` + `schema.json`）：`summary`/`list`/`get <slug>` 查询，`add`/`set --status ...` 登记与状态回填，`validate` 校验；`draft-status.yaml` 是生成视图勿手改 |
 | `scripts/check_cover.py` | 封面 21:9 / 文字块高 / 每行字高门禁 |
 | `scripts/hot_articles.py` | 尾部热门文章生成（`--self-check` 验榜单漂移） |

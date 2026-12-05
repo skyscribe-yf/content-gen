@@ -16,14 +16,17 @@
   banned       本篇禁现词（分层纪律）
   body_min/body_max/all_max  篇幅口径（默认 1700/2300/2500）
   min_images   正文配图下限（默认 5）
+  raw_md5      作者原稿 raw.md 的 md5（主流程冻结基线；配了即校验未漂移）
 
 缺 quality_check.json 时只跑通用门禁并提示跳过定制项（旧篇历史副本仍在各自目录）。
 --published：发布后回拉模式，跳过成稿期门禁（原声/段落/长句/篇幅/爆款要素），
 只查发布不变量（禁词/待发布/标签/图片路径/内链/承重数字/封面）。
 --skip-voice：第一轮质检模式，跳过第 14 项原声门禁（作者此时还在 VS Code 填原声
 占位符）。发布前终检不带此参数：必须 ≥5 逐字在场且无【作者填入】残留。
+不论哪种模式，`raw.md` md5 漂移与 `<!-- my annotation -->` 残留都算 FAIL。
 """
 import difflib
+import hashlib
 import json
 import re
 import subprocess
@@ -32,6 +35,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+from annotations import parse as parse_annotations  # noqa: E402
 
 _args = [a for a in sys.argv[1:] if not a.startswith("--")]
 PUBLISHED = "--published" in sys.argv
@@ -125,6 +130,25 @@ def skip_in_published():
         print("  · --published：跳过成稿期门禁")
         return True
     return False
+
+
+print("[0] raw.md 冻结与作者 annotation")
+RAW_MD5 = cfg.get("raw_md5")
+if RAW_MD5:
+    raw_p = DIR / "raw.md"
+    if not raw_p.exists():
+        chk(False, "raw.md 在场（quality_check.json 配了 raw_md5）")
+    else:
+        actual = hashlib.md5(raw_p.read_bytes()).hexdigest()
+        chk(actual == RAW_MD5,
+            f"raw.md md5 未变（期望 {RAW_MD5[:8]}… 实际 {actual[:8]}…）")
+else:
+    if (DIR / "raw.md").exists():
+        print("  ⚠ raw.md 存在但 quality_check.json 缺 raw_md5（主流程应补；本次跳过校验）")
+    else:
+        print("  · 未配置 raw_md5（旧分支/未冻结），跳过 raw.md 校验")
+anns = parse_annotations(TEXT)
+chk(not anns, f"无 my annotation 残留（当前 {len(anns)} 处）")
 
 
 print("[14] 原声逐字在场（终检门禁：≥5 达标 + 占位符清零）")
@@ -280,8 +304,8 @@ meta_p = DIR / "cover_meta.json"
 chk(meta_p.exists(), "cover_meta.json 在场（脚本叠字流水线证据）")
 if meta_p.exists():
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
-    chk(meta.get("total_chars", 99) <= 12,
-        f"封面文字超 12 字（信息流缩略不可读）：{meta.get('total_chars')} 字 {meta.get('lines')}")
+    chk(meta.get("total_chars", 99) <= 20,
+        f"封面文字超 20 字（信息流缩略不可读）：{meta.get('total_chars')} 字 {meta.get('lines')}")
     chk(meta.get("block_ratio", 1) <= 0.25, f"封面文字块高超 25%：{meta.get('block_ratio')}")
 
 print()

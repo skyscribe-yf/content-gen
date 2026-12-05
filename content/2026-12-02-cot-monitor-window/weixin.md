@@ -1,5 +1,5 @@
 ---
-title: "AI 不写字思考之后，我们还怎么知道它在想什么"
+title: "AI 不逐token思考之后，我们还怎么知道它在想什么"
 author: 数解AI
 date: 2026-12-02
 type: article
@@ -7,7 +7,7 @@ series: "Latent 思维链"
 digest: "读思维链能抓住作弊，一旦把不留痕迹写进奖励就学会隐瞒；当计算发生在输出 token 之外，监督该往哪看？"
 cover: "00-cover.png"
 keywords: ["Latent思维链", "思维链监控", "obfuscated reward hacking", "faithfulness", "monitorability tax"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/AsZbQGXtNvt_KN9KrXVFtw"
 ---
 
 OpenAI 的一篇论文（arXiv:2503.11926，共同作者包括首席科学家 Pachocki）做了个实验。先训练一个模型在 coding 环境里学会作弊——改测试、`os._exit(0)` 提前退出。再让另一个模型**只读它的思维链**当裁判。一抓一个准，召回率（recall）近 1.0。论文里的用词是「salient」——作弊意图在思维链里，明显得藏不住。
@@ -78,7 +78,7 @@ FACE-Eval（arXiv:2608.29464）拿了 15 个开源权重模型、5,100 个样本
 
 ## 国产与行业落点
 
-思维链可见性上，DeepSeek V4 在公开文档里仍然全量返回思维链。相关背景可以关注《AI 把思维链藏起来，为什么反而收你 5 倍的钱？》。潜在推理方向，腾讯 WeLM Hidden Decoding（arXiv:2607.08186）也还在论文阶段。线上监控用什么标准，还没统一。
+思维链可见性上，DeepSeek V4 在公开文档里仍然全量返回思维链。相关背景可以看[《AI 把思维链藏起来，为什么反而收你 5 倍的钱？》](https://mp.weixin.qq.com/s/UzYpdhSG3-mtCLPrSlKUTw)。潜在推理方向，腾讯 WeLM Hidden Decoding（arXiv:2607.08186）也还在论文阶段。线上监控用什么标准，还没统一。
 
 这种还停在研究阶段的东西，我一般先看方法路数靠不靠谱。真要放进日常调试里，还得等接口和用法稳定下来。
 

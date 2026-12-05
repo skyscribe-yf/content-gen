@@ -7,7 +7,7 @@ series: "AI Agent 工程"
 digest: "同一个模型，换个 harness 名次就反转；会话真相、工具面、耐久性，三条轴决定 agent 翻不翻车。"
 cover: "00-cover.png"
 keywords: ["harness", "会话真相", "coding agent", "工具面", "耐久性"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/v2pt9-kNw0OcjA0evbbWxA"
 ---
 
 同一个 Claude，在开源 coding agent 平台 OpenHands 里领先 GPT 7.94 分。换到 Pi 里，落后 30.16 分。数字出自 arXiv:2610.00917（2026-10-01）：66 种配置、6,204 条轨迹。5 个模型里，4 个换个榜单就换个最佳 harness。口径先钉住：这是拿 OpenHands 跟 Pi 比。不是把 Pi、OpenCode、DeepSeekHarness 三家摆一块儿横评。30 分只证明 harness——模型外面那层调度——足以把名次反转，不证明谁最强，漂的是名次，不是模型。

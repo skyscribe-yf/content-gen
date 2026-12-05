@@ -19,7 +19,7 @@
 
 硬规格（AGENTS.md「封面标题显眼度规格」）：金色/暖白发光 · 两行居中 ·
 每行字高约画面高 1/9–1/8 · 整块文字高 ≤ 画面高 1/4 · 除标题外无任何文字 ·
-背景压暗退后。封面文字总字数 ≤12（信息流缩略可读下限）。
+背景压暗退后。封面文字总字数 ≤20（2026-12-06 作者改口径，原 ≤12）。
 ⚠️ 上游忽略 size 参数（实测返回约 1536x1024），故强制中心裁切到 21:9。
 """
 import json
@@ -42,7 +42,7 @@ if not _spec_path.exists():
     sys.exit(f"❌ 缺 {_spec_path}——封面文字（lines）必须外置到 cover_spec.json")
 _spec = json.loads(_spec_path.read_text(encoding="utf-8"))
 if not _spec.get("lines"):
-    sys.exit(f"❌ {_spec_path} 缺 lines（两行短标题，合计 ≤12 字）")
+    sys.exit(f"❌ {_spec_path} 缺 lines（两行短标题，合计 ≤20 字）")
 
 LINES = _spec["lines"]
 GOLD_TOP = tuple(_spec.get("gold_top", (255, 255, 255)))
@@ -176,19 +176,36 @@ if __name__ == "__main__":
         sys.exit(f"❌ 缺 {raw}——先放 AI 无字底图（00-cover-raw.png）")
     if "--no-crop" not in sys.argv:
         crop_21_9(raw, fixed)
+    # 染色（2026-12-06 起默认关闭）：作者口径——颜色/风格由 prompt 轮换决定，
+    # 脚本不再默认改色。cover_spec.json 的 "grade" 三档：
+    #   none（默认，保留模型生成的本色）/ natural（只提饱和对比）/ legacy（旧单色强拉）
+    palette_key = _spec.get("palette", "")
+    if palette_key:
+        sys.path.insert(0, str(HERE))
+        from cover_palettes import grade_image, grade_natural
+        mode = _spec.get("grade", "none")
+        if mode == "natural":
+            grade_natural(Image.open(fixed).convert("RGB"), palette_key).save(fixed, "PNG")
+            print(f"  🎨 本色增强（palette「{palette_key}」）：只提饱和/对比，不动色相")
+        elif mode == "legacy":
+            grade_image(Image.open(fixed).convert("RGB"), palette_key).save(fixed, "PNG")
+            print(f"  🎨 已按 palette「{palette_key}」单色强拉（旧口径）")
+        else:
+            print("  🎨 跳过染色（grade=none，保留 prompt 生成的本色）")
     p, sz, fs, bh, ratio = make_cover(fixed, D / "00-cover.png")
     total_chars = sum(len(t) for t in LINES)
     meta = {
         "lines": LINES,
+        "palette": palette_key,
         "total_chars": total_chars,
         "font_size_px": fs,
         "block_height_px": bh,
         "block_ratio": round(ratio, 4),
         "canvas": list(sz),
-        "rule": "封面文字必须脚本叠加（PIL），禁止 AI 生图直接写中文；总字数 ≤12；文字块高 ≤25% 画面高",
+        "rule": "封面文字必须脚本叠加（PIL），禁止 AI 生图直接写中文；总字数 ≤20；文字块高 ≤25% 画面高",
     }
     (D / "cover_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
     print(f"封面已生成: {p}  尺寸 {sz}  字号 {fs}")
     print(f"  两行文字块高 {bh}px = 画面高 {ratio:.1%}（硬上限 25%）")
-    print(f"  封面文字: {' / '.join(LINES)}  共 {total_chars} 字（硬上限 12）")
+    print(f"  封面文字: {' / '.join(LINES)}  共 {total_chars} 字（硬上限 20）")
     print("  cover_meta.json 已写入（quality_check.py 自动读取核验）")

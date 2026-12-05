@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-11-29T15:34:14",
+  "updated": "2026-12-05T10:33:09",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -1940,6 +1940,42 @@
       "cover_media_id": "kOcXH4SytIYVIpYksTGfHtLEyQQFPihIEf8lGFiMJi8fVAIVj6vlyICK6Hi9vh1v",
       "draft_media_id": "",
       "old_media_id": "kOcXH4SytIYVIpYksTGfHkoyR7eYOOT-kIcaBUWbAYYdCgVFkD4t_FTYr8esreWS"
+    },
+    {
+      "slug": "2026-11-30-hidden-cot-price-tag",
+      "title": "AI 把思维链藏起来，为什么反而收你 5 倍的钱？",
+      "series": "Latent 思维链",
+      "status": "published",
+      "published_date": "2026-11-30",
+      "wechat_url": "https://mp.weixin.qq.com/s/UzYpdhSG3-mtCLPrSlKUTw",
+      "scheduled_publish": "2026-11-30 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHo03rXVJZ_CSyoj7RhRKpt1SMmzbBBOqqsIL_qL0rPe_",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHvA-USYnNrzOtkWp4w7QUnM2j4GFGlP5eOhBknSoYDja",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHq6V8p_VUNKxODQ1e0BBt2ZnwJbe9lkQDG7WQ1GBXaPt"
+    },
+    {
+      "slug": "2026-12-02-cot-monitor-window",
+      "title": "AI 不逐token思考之后，我们还怎么知道它在想什么",
+      "series": "Latent 思维链",
+      "status": "published",
+      "published_date": "2026-12-02",
+      "wechat_url": "https://mp.weixin.qq.com/s/AsZbQGXtNvt_KN9KrXVFtw",
+      "scheduled_publish": "2026-12-02 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHr2GfDAdwksgkDwhFYtcTi5DCV1iLE7ZiLhVBdsE2VZ1",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHrHtDlHl6csVFOFsL05IqLpOfvoXQbtXZ1Fqe6cZ__sG",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHrhACUGZ5aVpwcKYHP0hRb5WQwu0ch-Xwbi14NJk3XFI"
+    },
+    {
+      "slug": "2026-12-04-three-agent-harness",
+      "title": "同一个模型，换个 harness 为什么就差 30 分？",
+      "series": "AI Agent 工程",
+      "status": "published",
+      "published_date": "2026-12-04",
+      "wechat_url": "https://mp.weixin.qq.com/s/v2pt9-kNw0OcjA0evbbWxA",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHkWPSf4RkzfcwOWj9ucf6DpxcsvVJ0W7-qBtfJBiYk2H",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHstAMCfg96T6wb3gIHyTI62kEl9GEjWWFxVcdraVBAwy",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHs7Ys0bXsDDxSuyzaldDpXXqYCz9DUVeb_DYYYreZTTo",
+      "scheduled_publish": "2026-12-04 20:00"
     }
   ]
 }

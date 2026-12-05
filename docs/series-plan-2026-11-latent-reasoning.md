@@ -34,8 +34,8 @@
 | # | 篇 | 主落点（已有素材） | 钩子（草） | 状态 |
 |---|---|---|---|---|
 | L1 | 机制：AI 不写字也能做题 | 四条路线对比表 + 各自 arXiv 编号与训练成本 | 塞 100 个废话 token，算术 +10.7pp（2607.22925，13 模型） | ✅ 已发布 2026-11-22（`2026-11-22-latent-reasoning-four-routes`） |
-| L2 | 生产：唯一敢给你看思维链全文的 | 厂商栈对比表 + DeepSeek V4「四家唯一」+ 五障碍 | 隐藏思维链是加价项：输出单价 3–5 倍，难 query 烧 1 万+ token | 📦 已成稿 `2026-11-30-hidden-cot-price-tag` · 顺延 **11-30**（原 11-28，让位 GLM-5.4 篇） |
-| L3 | 监控：思维链消失之后 | 光谱 ①–⑧、可监控性窗口关闭、faithfulness 概念消失 | 「隐藏」里本来就有 latent 成分（invisible reasoning） | 📦 已成稿 `2026-12-02-cot-monitor-window` · 排期 **12-02** |
+| L2 | 生产：唯一敢给你看思维链全文的 | 厂商栈对比表 + DeepSeek V4「四家唯一」+ 五障碍 | 隐藏思维链是加价项：输出单价 3–5 倍，难 query 烧 1 万+ token | ✅ **已发布 2026-11-30** `2026-11-30-hidden-cot-price-tag`（URL `https://mp.weixin.qq.com/s/UzYpdhSG3-mtCLPrSlKUTw`） |
+| L3 | 监控：思维链消失之后 | 光谱 ①–⑧、可监控性窗口关闭、faithfulness 概念消失 | 「隐藏」里本来就有 latent 成分（invisible reasoning） | ✅ **已发布 2026-12-02** `2026-12-02-cot-monitor-window`（后台标题《AI 不逐token思考之后，我们还怎么知道它在想什么》，URL `https://mp.weixin.qq.com/s/AsZbQGXtNvt_KN9KrXVFtw`） |
 | L4 | 深挖：循环扩展的不是存储 | Ouro Capo 结论 + Inkling 2 Mini 算力账 + GLM-5.4 28 层循环两遍/门控/KV 复用 | 750B 打出 2–3T，多出来的是「操纵知识」不是「存知识」 | ✅ **已发布 2026-11-28** `2026-11-28-glm-5-4-looped-transformer`（URL `https://mp.weixin.qq.com/s/-HsyBLaeVzpJF2Woawd7xA`；GLM-5.4 事件前移，吸收原 L4） |
 
 **篇目顺序建议**：正常顺序 L1 → L2 → L3 → L4；**2026-11-26 因 GLM-5.4 事件，实际发布顺序改为 L1 → L4 → L2 → L3**（只锁下一篇，后篇角度各自 grill 重确认）。

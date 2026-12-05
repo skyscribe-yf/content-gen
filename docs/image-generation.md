@@ -133,42 +133,67 @@ im.save("00-cover.png")
 **一句话：严肃主题风格，略微偏明亮，对比清晰，可有一点点俏皮，但不花里胡哨。**
 （作者原话：「颜色虽然要求不能太暗了，但是也不适合太艳丽了，还是需要保持一种偏严肃的风格」「对比度要好」；2026-11-15 前多篇暗黑/艳丽封面因此返工）
 
+> **2026-11-29 作者反馈（配色轮换制，覆盖上面写死的同一套暖灰）**：近月封面因 prompt
+> 每次照抄同一套「暖灰 #F8F6F1 + 去饱和青 + 哑光金、低饱和」，集体「灰灰的一个样」
+> （实测饱和度 0.08–0.19、主色相清一色暖橙）。作者要求：**暖色系、变化大一点、不要
+> 同一套模板来回生成**。落地见下方「配色轮换」——配色与构图都从库里轮换，且用后处理
+> 染色兜底（groks 颜色指令不稳定）。「明快严肃」红线不变，只是不再钉死同一套颜色。
+
 ### 四条硬指标
 
 | 维度 | 要求 | 落地 |
 |---|---|---|
-| **亮度** | 略微偏明亮，不暗沉也不惨白 | 浅色中性底：暖灰 `#F8F6F1` / 米白 / 浅灰；禁 moody、cinematic dark、深色底 |
+| **亮度** | 略微偏明亮，不暗沉也不惨白 | 浅色中性底（各 palette 自有浅色底，如米白/浅砂/浅 blush）；禁 moody、cinematic dark、深色底 |
 | **对比度** | 主体与背景层次清晰分明 | 主体用深色描边/明确投影；文字带靠 `band_dim` 压暗保白字对比；发虚灰蒙的图重绘 |
-| **饱和度** | 低饱和、严肃 | 三色封顶：暖灰 / 去饱和青（desaturated teal）/ 哑光金（muted amber）；禁霓虹、彩虹、高糖糖果色 |
+| **饱和度** | 中低饱和、严肃、**每篇换暖色相** | 配色从 `scripts/cover_palettes.py` 暖色池轮换（陶土/珊瑚/玫瑰/暖梅/铜锈），`grade_image()` 后处理把色相/饱和拉到目标暖色；禁霓虹、彩虹、高糖糖果色 |
 | **俏皮度** | 可有一点点，不堆砌 | 允许一个小表情/一个拟物小细节；禁花卉、节日、人群、热气球等装饰元素扎堆 |
+
+### 配色轮换（2026-11-29 起，封面底图必走）
+
+封面底图颜色**不再手写**，一律从 `scripts/cover_palettes.py` 取，保证每篇不一样：
+
+```bash
+# 选一套暖色 + 一种构图（都避开最近 2 篇，带随机性），并拼出完整 prompt
+python3 scripts/cover_palettes.py pick <slug> --subject "<主体动势英文描述>"
+# 产物：palette 名 + 构图变体 + 一整段可喂给 yairouter_img.py --prompt 的文本
+```
+
+- **暖色池**（默认轮换，色相拉开）：`terracotta` 陶土砖红 / `coral` 珊瑚 / `rose` 玫瑰 / `plum` 暖梅 / `rust` 铜锈；冷色 `mist-blue`/`teal-slate`/`graphite` 仅 `--force` 按主题点用。
+- **构图变体**同步轮换，避免「同一个模板换色」。
+- 选中的 palette 写进该篇 `cover_spec.json` 的 `"palette"` 键；`make_cover.py` 见键即用 `grade_image()` 把底图**色相强拉 + 饱和提升**到目标暖色（groks 对 prompt 颜色指令不稳定，实测能把「暖梅」画成青色，靠这步兜底），保留明度结构（构图/细节不动）。
 
 ### prompt 模板
 
-**封面底图**（AI 只出无字底图，文字走 `make_cover.py`）：
+**封面底图颜色/构图一律走 `scripts/cover_palettes.py pick`**（见上「配色轮换」），AI 只负责写 `<主体动势描述>`，颜色子句、构图子句、负面约束都由脚本拼好。手写 prompt 时按下面结构（颜色子句从 palette 取，**别再写死暖灰那套**）：
 
 ```
-<主体动势描述>，sober professional editorial illustration，bright but serious，
-restrained muted palette of warm gray / desaturated teal / muted amber，low saturation，
-light neutral background，clean composition，clear contrast，soft even daylight，
-filling the entire frame with visual content，layered depth，
-main subjects centered avoiding the very top and bottom edges，
+<主体动势描述>，
+sober professional editorial illustration, bright but serious, clear contrast, soft even daylight,
+<palette.clause 颜色子句，如 a warm palette of pale sand with a rich brick-terracotta accent>,
+<构图变体，如 single focal subject centered with a strong diagonal flow>,
+composed for a wide 21:9 banner, keep every key element inside the central horizontal band,
 no rainbow, no neon, no candy colors, no flowers, no festive decorations,
-no fantasy landscape, no crowds,
-no text, no letters, no numbers,
+no fantasy landscape, no crowds, no text, no letters, no numbers,
 no blown-out white highlights, no pure white light, no small isolated bright spots
 ```
 
-**内联配图**：同上，去掉 21:9 裁切相关两句；size 按原图比例（脚本图另走 matplotlib 浅色主题：`BG=#F8F6F1, FG=#26292F, GOLD=#B87C0E, TEAL=#0E7A6E, RED=#C24A28, GRID=#DCD8CE`）。
+> ⚠️ 上游实况（2026-11-29）：`gpt-image-2.5-sunburst/flare` 对该中继返回 **404（不可用）**，
+> 实际落到 **grok** 出图；grok 忽略 size、输出尺寸不定（本次 1568×672 ≈21:9，省裁切）。
+> 脚本 `yairouter_img.py` 已默认不传 size（`SEND_SIZE=False`），故颜色/尺寸都不可靠——
+> 颜色靠 `grade_image()` 兜底，尺寸靠 `make_cover.py` 中心裁 21:9 兜底。
+
+**内联配图**：颜色子句同样从 palette 取（内联图可复用该篇封面的 palette，也可另选）；size 按原图比例（脚本图另走 matplotlib 浅色主题：`BG=#F8F6F1, FG=#26292F, GOLD=#B87C0E, TEAL=#0E7A6E, RED=#C24A28, GRID=#DCD8CE`）。
 
 ### make_cover.py spec 键（明快底专用）
 
 ```json
-{"lines": ["两行短标题"], "band_dim": 0.58, "out_dim": 0.78}
+{"lines": ["两行短标题"], "palette": "terracotta", "band_dim": 0.58, "out_dim": 0.78}
 ```
 
+- `palette`（2026-11-29 新增）——`cover_palettes.py pick` 选中的 palette 名写到这里；`make_cover.py` 见键即用 `grade_image()` 把底图染色到该 palette。老篇无此键 → 不染色，行为完全不变
 - `out_dim: 0.78`——带外压到 78%（255→199，低于 checker 阈值 205，保住明亮）；暗底老篇不传该键，维持 0.40
 - `band_dim: 0.58`——文字带压暗保白字对比；暗底老篇维持 0.75
-- 已参数化于 `scripts/make_cover.py`（2026-11-15），默认值不变，老篇复检不受影响
+- 已参数化于 `scripts/make_cover.py`，默认值不变，老篇复检不受影响
 
 ### 反例（2026-11-15 实踩，全部因艳丽/暗沉被退回）
 
