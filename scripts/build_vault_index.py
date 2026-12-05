@@ -5,7 +5,7 @@
   schedule/published.json     文章主源（标题/系列/发布日期/微信 URL/知乎 URL/type）
   content/<slug>/weixin.md    正文 frontmatter 的 digest / keywords；正文里的微信互链
 
-产物（写到 vault 下的 公众号文章索引/，每次全量重写本脚本生成的文件）：
+产物（写到 vault 下的 AI-Chats/concepts/公众号文章索引/，每次全量重写本脚本生成的文件）：
   公众号文章索引.md            根 MOC：题材 × 系列 × 时间线 / 关键词入口 + AI 检索说明
   文章时间线.md                133 篇按发布日倒序，一行一篇
   关键词地图.md                出现 ≥2 次的关键词 → 文章
@@ -21,6 +21,7 @@ wikilink 一律 basename 形式（vault 约定，禁目录前缀），文件名�
   python3 scripts/build_vault_index.py                 # 写默认 vault
   python3 scripts/build_vault_index.py --dry-run       # 只统计不落盘
   python3 scripts/build_vault_index.py --vault ~/vaults/papers
+  python3 scripts/build_vault_index.py --parent AI-Chats/concepts   # 换上一级目录
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_NAME = "公众号文章索引"
+DEFAULT_PARENT = "AI-Chats/concepts"  # vault 内相对上一级（跟着概念笔记放，免切换）
 MANIFEST = "_generated.json"
 
 # 系列 → 题材（17 个系列 + 无系列归入独立篇）
@@ -564,6 +566,7 @@ def root_note(rows: list[dict]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--vault", default=str(Path.home() / "vaults/papers"))
+    ap.add_argument("--parent", default=DEFAULT_PARENT, help="vault 内相对上一级目录，空字符串=库根")
     ap.add_argument("--out-name", default=OUT_NAME)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -571,7 +574,7 @@ def main() -> int:
     vault = Path(args.vault).expanduser()
     if not vault.is_dir():
         raise SystemExit(f"vault 不存在: {vault}")
-    out_root = vault / args.out_name
+    out_root = vault / args.parent / args.out_name if args.parent else vault / args.out_name
 
     rows = load_articles()
     if not rows:
@@ -627,7 +630,7 @@ def main() -> int:
     for d in sorted({(out_root / rel).parent for rel in stale}, key=lambda p: -len(p.parts)):
         if d.exists() and d != out_root and not any(d.iterdir()):
             d.rmdir()
-    print(f"写入 {vault / args.out_name}：{len(files)} 个文件，清理过期 {len(stale)} 个")
+    print(f"写入 {out_root}：{len(files)} 个文件，清理过期 {len(stale)} 个")
 
     generated = {p.resolve() for p in (out_root / rel for rel in files)}
     extras = [
