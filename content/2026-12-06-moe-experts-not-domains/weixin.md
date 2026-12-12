@@ -12,7 +12,7 @@ keywords:
   - 路由几何
   - DeepSeek-V4-Pro
   - 开源大模型
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/VZ6wrHqpQfn5HfEjON7L6w"
 ---
 
 之前在[《DeepSeek 有 384 个专家，为什么不敢强迫它们平均干活？》](https://mp.weixin.qq.com/s/z6dUKGtDjcPQOK9GnxBnFA)里探讨过这个观点：自媒体科普文里面常说的，MoE是按写代码、数学、法律来给专家分工的说法，其实是一个巨大的谬误。

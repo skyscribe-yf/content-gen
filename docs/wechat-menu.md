@@ -18,6 +18,19 @@
 - 被替换的文章通过合集页和文末交叉链接仍可访问
 - 账号菜单子菜单数受限时（当前仅支持 2 个），实际配置取列表前 N 篇，文档仍维护完整前 6
 
+**2026-12-12 更新（数据截至 12-11；贴图已过滤）**
+
+| 排序 | 文章 | 链接 | 阅读量 |
+|-----|------|------|--------|
+| 1 | KV缓存存进SSD | `https://mp.weixin.qq.com/s/40BQ06eDTv4-2r8FmQ_rMA` | 3,119 |
+| 2 | 高维空间全是壳 | `https://mp.weixin.qq.com/s/Nrfr-90Fpu3mFDML9s0d1Q` | 2,231 |
+| 3 | 高斯为什么二阶就够 | `https://mp.weixin.qq.com/s/gs_3y7JXuBLlzR5w6jW6fQ` | 1,512 |
+| 4 | 微软用Go重写TypeScript | `https://mp.weixin.qq.com/s/GmPJAh8ERPkm64KzYirV2g` | 1,185 |
+| 5 | DeepSeek-V4为何不用MLA | `https://mp.weixin.qq.com/s/MQEgbY16mLs-N7g2xKW1HQ` | 1,162 |
+| 6 | Adam优化器 | `https://mp.weixin.qq.com/s/aSLVO-otvr2rxIU1kr2eAA` | 1,109 |
+
+高维空间篇长尾从 1,765 涨到 **2,231**、DeepSeek-V4 MLA 从 1,107 涨到 **1,162**，DeepSeek-V4 因此升到第 5、Adam 降到第 6。⚠️ 本轮发现热门榜长期低估长尾：快照只存近期条数时，仍在吃推荐的老文永远刷不到新值——已把快照 `content.articles` 扩为「近期 40 条 + 长尾 ≥200 读」（共 69 条）。
+
 **2026-11-07 更新（数据截至 11-06；贴图已过滤）**
 
 | 排序 | 文章 | 链接 | 阅读量 |

@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-05T10:44:04",
+  "updated": "2026-12-12T19:13:55",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -1976,6 +1976,38 @@
       "cover_media_id": "kOcXH4SytIYVIpYksTGfHstAMCfg96T6wb3gIHyTI62kEl9GEjWWFxVcdraVBAwy",
       "old_media_id": "kOcXH4SytIYVIpYksTGfHs7Ys0bXsDDxSuyzaldDpXXqYCz9DUVeb_DYYYreZTTo",
       "scheduled_publish": "2026-12-04 20:00"
+    },
+    {
+      "slug": "2026-12-06-moe-experts-not-domains",
+      "title": "删掉四分之一的专家，困惑度几乎没变差：MoE 那 384 个专家到底在学什么？",
+      "series": "开源大模型技术揭秘",
+      "status": "published",
+      "published_date": "2026-12-06",
+      "wechat_url": "https://mp.weixin.qq.com/s/VZ6wrHqpQfn5HfEjON7L6w",
+      "scheduled_publish": "2026-12-06 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHtF5TqNjuumLHWen8GWsKXMMyS9Hfqnh9qtW7yak7RKe",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHl-JH1FRxwcj0s_HMgQJ-Rcqw_m7eJdDCDMHwl1YAXo_",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHiO3pQQbcDgo7L3MUJOS3_mphxEkOrhquo86spXC_HtW"
+    },
+    {
+      "slug": "2026-12-08-multiagent-handoff-preregistration",
+      "title": "8,000 次实验之后：多 agent 分开执行，为什么一合并就翻车？",
+      "series": "AI Agent 工程",
+      "status": "published",
+      "published_date": "2026-12-08",
+      "wechat_url": "https://mp.weixin.qq.com/s/VnWY0DbI6v8FhhuPRyas6A",
+      "scheduled_publish": "2026-12-08 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHtgx3qEKIWEcNNgSy4U8OBgSBf_ooN9WTPWD3xfp12hh"
+    },
+    {
+      "slug": "2026-12-10-world-model-long-horizon",
+      "title": "狂烧 2 万多小时 H800 算力：世界模型排行榜有多坑？",
+      "series": null,
+      "status": "published",
+      "published_date": "2026-12-10",
+      "wechat_url": "https://mp.weixin.qq.com/s/-sxVcrzvk6QglaPbRCTvvQ",
+      "scheduled_publish": "2026-12-10 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHmw1tp2W_EkcxmvCF6uaq9gvxbSm_0tRqLVLLwy0F8Tr"
     }
   ]
 }

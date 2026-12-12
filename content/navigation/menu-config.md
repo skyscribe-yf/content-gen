@@ -27,11 +27,13 @@
 | 排序 | 子菜单名 | 链接 | 阅读量 |
 |-----|---------|------|--------|
 | 1 | KV缓存SSD | `https://mp.weixin.qq.com/s/40BQ06eDTv4-2r8FmQ_rMA` | 3,119 |
-| 2 | 高维空间全是壳 | `https://mp.weixin.qq.com/s/Nrfr-90Fpu3mFDML9s0d1Q` | 1,765 |
+| 2 | 高维空间全是壳 | `https://mp.weixin.qq.com/s/Nrfr-90Fpu3mFDML9s0d1Q` | 2,231 |
 | 3 | 高斯为什么二阶就够 | `https://mp.weixin.qq.com/s/gs_3y7JXuBLlzR5w6jW6fQ` | 1,512 |
-| 4 | 微软用Go重写TypeScript | `https://mp.weixin.qq.com/s/GmPJAh8ERPkm64KzYirV2g` | 1,177 |
-| 5 | Adam优化器 | `https://mp.weixin.qq.com/s/aSLVO-otvr2rxIU1kr2eAA` | 1,109 |
-| 6 | DeepSeek-V4为何不用MLA | `https://mp.weixin.qq.com/s/MQEgbY16mLs-N7g2xKW1HQ` | 1,107 |
+| 4 | 微软用Go重写TypeScript | `https://mp.weixin.qq.com/s/GmPJAh8ERPkm64KzYirV2g` | 1,185 |
+| 5 | DeepSeek-V4为何不用MLA | `https://mp.weixin.qq.com/s/MQEgbY16mLs-N7g2xKW1HQ` | 1,162 |
+| 6 | Adam优化器 | `https://mp.weixin.qq.com/s/aSLVO-otvr2rxIU1kr2eAA` | 1,109 |
+
+**2026-12-12 更新**：按最新审计快照（数据截至 12-11）重排。高维空间篇 1,765→**2,231**（+466，长尾仍在涨，本轮快照把历史长尾并入 articles 后才刷到）、微软 Go 1,177→**1,185**、DeepSeek-V4 MLA 1,107→**1,162**，因此 **DeepSeek-V4 升到第 5、Adam 降到第 6**。近 5 周无新发文章进入前 6（最高是 MoE 384 专家篇 193 读）。
 
 **2026-10-24 复核**：按 10-24 审计快照（数据截至 10-23）跨快照聚合最高阅读量重排——**前 6 名与 10-15 完全一致，无需改动**。10-21~10-23 三篇新文（pi-codemode 116 / Rust 119 / 三家收敛 79）均未进榜；微软 Go 篇 1,176 仍是新文最高。榜单由 `scripts/hot_articles.py` 生成、`--self-check` 通过。详见 `docs/wechat-data-insights.md` 0ak 节。
 

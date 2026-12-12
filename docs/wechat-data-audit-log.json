@@ -28345,6 +28345,1142 @@
         "⚠️ 关键词广告位（文中关键词广告）7 日与累计全为 0，常看列表广告、视频后贴广告、互选广告同为空（拉取 0 / 曝光 0），本轮未入库（slots 仅保留有数据的四个位）。",
         "⚠️ 收入日明细窗口 7 天（10-31~11-06）；概览页累计 109.60 与四广告位日明细合计 2.64 口径不同（概览含全广告位与历史累计），不强行对齐。"
       ]
+    },
+    {
+      "collectedAt": "2026-12-12T11:51:48+08:00",
+      "dataThrough": "2026-12-11",
+      "periods": {
+        "content": {
+          "from": "2026-11-12",
+          "to": "2026-12-11"
+        },
+        "users": {
+          "from": "2026-11-12",
+          "to": "2026-12-11"
+        },
+        "income": {
+          "from": "2026-12-05",
+          "to": "2026-12-11"
+        }
+      },
+      "content": {
+        "readers30d": 4334,
+        "daily": {
+          "date": "2026-12-11",
+          "reads": 103,
+          "shares": 3,
+          "comments": 0
+        },
+        "sources": {
+          "推荐": 85.0,
+          "公众号消息": 8.3,
+          "其它": 2.0,
+          "公众号主页": 1.8,
+          "搜一搜": 1.5,
+          "朋友圈": 1.0,
+          "聊天会话": 0.8
+        },
+        "articles": [
+          {
+            "date": "2026-12-10",
+            "title": "狂烧 2 万多小时 H800 算力：世界模型排行榜有多坑？",
+            "type": "article",
+            "reads": 33,
+            "share": 3.0
+          },
+          {
+            "date": "2026-12-08",
+            "title": "8,000 次实验之后：多 agent 分开执行，为什么一合并就翻车？",
+            "type": "article",
+            "reads": 24,
+            "share": 4.2
+          },
+          {
+            "date": "2026-12-06",
+            "title": "删掉四分之一的专家，困惑度几乎没变差：MoE 那 384 个专家到底在学什么？",
+            "type": "article",
+            "reads": 193,
+            "share": 9.3
+          },
+          {
+            "date": "2026-12-04",
+            "title": "同一个模型，换个 harness 为什么就差 30 分？",
+            "type": "article",
+            "reads": 101,
+            "share": 2.0
+          },
+          {
+            "date": "2026-12-02",
+            "title": "coding赛道没有护城河，亚马逊1.1T模型真强",
+            "type": "tietu",
+            "reads": 78,
+            "share": 0.0
+          },
+          {
+            "date": "2026-12-02",
+            "title": "AI 不逐token思考之后，我们还怎么知道它在想什么",
+            "type": "article",
+            "reads": 22,
+            "share": 4.5
+          },
+          {
+            "date": "2026-11-30",
+            "title": "AI 把思维链藏起来，为什么反而收你 5 倍的钱？",
+            "type": "article",
+            "reads": 14,
+            "share": 14.3
+          },
+          {
+            "date": "2026-11-28",
+            "title": "GLM-5.4 只让 28 层跑两遍，750B 凭什么打出 2–3T 级智能？",
+            "type": "article",
+            "reads": 32,
+            "share": 12.5
+          },
+          {
+            "date": "2026-11-26",
+            "title": "AI 写字还要逐字来？扩散模型已经整段抠了",
+            "type": "article",
+            "reads": 28,
+            "share": 7.1
+          },
+          {
+            "date": "2026-11-24",
+            "title": "一年没写过一行代码的 C++ 老手，怎么保证代码不出事",
+            "type": "article",
+            "reads": 25,
+            "share": 4.0
+          },
+          {
+            "date": "2026-11-22",
+            "title": "加入100个dummy token，算术能力飞涨10.7分：AI思维链正在悄然发生着变化",
+            "type": "article",
+            "reads": 96,
+            "share": 7.3
+          },
+          {
+            "date": "2026-11-21",
+            "title": "黎曼猜想被破译了，这次还是狼来了吗",
+            "type": "tietu",
+            "reads": 115,
+            "share": 0.9
+          },
+          {
+            "date": "2026-11-20",
+            "title": "给 Agent 多加点记忆，它们为何不再有合作精神？",
+            "type": "article",
+            "reads": 25,
+            "share": 12.0
+          },
+          {
+            "date": "2026-11-18",
+            "title": "AI 改自己的代码，两周22000$：钱到底花在思考，还是判分",
+            "type": "article",
+            "reads": 14,
+            "share": 0.0
+          },
+          {
+            "date": "2026-11-16",
+            "title": "换个更强的老师，模型训练为什么反而崩溃了",
+            "type": "article",
+            "reads": 46,
+            "share": 15.2
+          },
+          {
+            "date": "2026-11-14",
+            "title": "国产大模型真是用禁运的GB300训练的吗？",
+            "type": "article",
+            "reads": 136,
+            "share": 5.1
+          },
+          {
+            "date": "2026-11-12",
+            "title": "1,250 篇论文之后：AI 自己练自己，为什么只有两条线敢上生产？",
+            "type": "article",
+            "reads": 19,
+            "share": 0.0
+          },
+          {
+            "date": "2026-11-10",
+            "title": "给 AI 看标准答案，它为什么反而越练越差？",
+            "type": "article",
+            "reads": 19,
+            "share": 5.3
+          },
+          {
+            "date": "2026-11-08",
+            "title": "小米下一代架构选择跟进DeepSeek的CED",
+            "type": "tietu",
+            "reads": 69,
+            "share": 4.3
+          },
+          {
+            "date": "2026-11-08",
+            "title": "向量检索为什么敢随机降维？1536 维砍到 128，精度几乎不掉",
+            "type": "article",
+            "reads": 138,
+            "share": 10.9
+          },
+          {
+            "date": "2026-11-07",
+            "title": "AI 自己出题自己考：零人类数据，为什么反而更强？",
+            "type": "article",
+            "reads": 30,
+            "share": 20.0
+          },
+          {
+            "date": "2026-11-04",
+            "title": "让 AI 补测试，它为什么把 bug 当成标准答案？",
+            "type": "article",
+            "reads": 16,
+            "share": 6.2
+          },
+          {
+            "date": "2026-11-02",
+            "title": "60% 的赞成票，为什么救不了 C++26？",
+            "type": "article",
+            "reads": 120,
+            "share": 1.7
+          },
+          {
+            "date": "2026-10-31",
+            "title": "DeepSeek 只换了权重：分数涨 11 分，思考少了三成",
+            "type": "article",
+            "reads": 130,
+            "share": 2.3
+          },
+          {
+            "date": "2026-10-30",
+            "title": "pi的热度持续爆发，国内依然极其小众?",
+            "type": "tietu",
+            "reads": 36,
+            "share": 2.8
+          },
+          {
+            "date": "2026-10-29",
+            "title": "1M 上下文只算 2048 个 token，MiniMax 的稀疏为什么这次成了？",
+            "type": "article",
+            "reads": 104,
+            "share": 4.8
+          },
+          {
+            "date": "2026-10-28",
+            "title": "上下文压缩：你定的规矩，压缩后还剩几条？",
+            "type": "article",
+            "reads": 23,
+            "share": 13.0
+          },
+          {
+            "date": "2026-10-27",
+            "title": "上下文压缩省了 77% token，为什么账单反而更贵？",
+            "type": "article",
+            "reads": 65,
+            "share": 3.1
+          },
+          {
+            "date": "2026-10-25",
+            "title": "高速狂飙的OpenClaw vs 稳健的Pi高下立判",
+            "type": "tietu",
+            "reads": 222,
+            "share": 0.9
+          },
+          {
+            "date": "2026-10-25",
+            "title": "上下文压缩的极限：删掉一个 token，任务为什么可能注定失败？",
+            "type": "article",
+            "reads": 99,
+            "share": 5.1
+          },
+          {
+            "date": "2026-10-24",
+            "title": "Claude code核心技术人员的离职了",
+            "type": "tietu",
+            "reads": 92,
+            "share": 1.1
+          },
+          {
+            "date": "2026-10-24",
+            "title": "Kimi K3.1是价格，用量和能力都丝毫不值啊",
+            "type": "tietu",
+            "reads": 736,
+            "share": 0.7
+          },
+          {
+            "date": "2026-10-23",
+            "title": "pi 和 OpenAI 不约而同：MCP 工具，答案本来就应该长这样",
+            "type": "article",
+            "reads": 122,
+            "share": 9.8
+          },
+          {
+            "date": "2026-10-22",
+            "title": "Rust真的是AI agent时代的最佳语言吗？192个任务辨证看看",
+            "type": "article",
+            "reads": 348,
+            "share": 4.0
+          },
+          {
+            "date": "2026-10-21",
+            "title": "骂 MCP 最响的人，最终把 MCP 请进了核心",
+            "type": "article",
+            "reads": 124,
+            "share": 2.4
+          },
+          {
+            "date": "2026-10-20",
+            "title": "AI Native SDLC 能落地吗：成本、独立性与验收",
+            "type": "article",
+            "reads": 32,
+            "share": 3.1
+          },
+          {
+            "date": "2026-10-18",
+            "title": "写代码已经不再是瓶颈，交付依然困难重重，AI Native SDLC能解决吗",
+            "type": "article",
+            "reads": 73,
+            "share": 5.5
+          },
+          {
+            "date": "2026-10-16",
+            "title": "注意力分数高 66 倍的那列，为什么反而带来 98% 的误差？",
+            "type": "article",
+            "reads": 45,
+            "share": 13.3
+          },
+          {
+            "date": "2026-10-14",
+            "title": "2 万 token上下文，DeepSeek为什么还是把代码记错了？",
+            "type": "article",
+            "reads": 24,
+            "share": 4.2
+          },
+          {
+            "date": "2026-10-13",
+            "title": "导数公式不是人写的，除了算特征值这种",
+            "type": "article",
+            "reads": 77,
+            "share": 10.4
+          },
+          {
+            "date": "2026-10-07",
+            "title": "微软用 Go 重写 TypeScript，他一个人用 C++ 又写了一遍",
+            "type": "article",
+            "reads": 1185,
+            "share": 1.5
+          },
+          {
+            "date": "2026-09-30",
+            "title": "流形假设：15 万像素的图片，AI 凭什么只用 43 个数就认得？",
+            "type": "article",
+            "reads": 232,
+            "share": 15.1
+          },
+          {
+            "date": "2026-09-24",
+            "title": "同样 1M 上下文，KV 缓存差 15 倍：四家架构差在哪一层",
+            "type": "article",
+            "reads": 247,
+            "share": 16.6
+          },
+          {
+            "date": "2026-09-20",
+            "title": "vibe coding之下，你的SSD可能两年报废",
+            "type": "tietu",
+            "reads": 562,
+            "share": 0.4
+          },
+          {
+            "date": "2026-09-07",
+            "title": "DeepSeek为什么会死循环?OOD是死穴",
+            "type": "tietu",
+            "reads": 955,
+            "share": 0.5
+          },
+          {
+            "date": "2026-09-07",
+            "title": "c++之父锐评AI，到底谁膨胀的更厉害",
+            "type": "tietu",
+            "reads": 5035,
+            "share": 0.5
+          },
+          {
+            "date": "2026-09-07",
+            "title": "ollama的峰谷价模式叠加1/3优惠还可以的",
+            "type": "tietu",
+            "reads": 4405,
+            "share": 0.1
+          },
+          {
+            "date": "2026-09-05",
+            "title": "曾困扰人类358年的费马大定理终被AI证明",
+            "type": "tietu",
+            "reads": 4677,
+            "share": 1.1
+          },
+          {
+            "date": "2026-09-03",
+            "title": "好家伙，花期4个月的deepSWE也是要沦陷了",
+            "type": "tietu",
+            "reads": 937,
+            "share": 0.1
+          },
+          {
+            "date": "2026-09-01",
+            "title": "KV缓存压到1bit：省92%显存，凭什么不掉点？",
+            "type": "article",
+            "reads": 277,
+            "share": 8.3
+          },
+          {
+            "date": "2026-08-24",
+            "title": "Pi这波把DSH剪枝骂惨了",
+            "type": "tietu",
+            "reads": 207,
+            "share": 0.5
+          },
+          {
+            "date": "2026-08-24",
+            "title": "DeepSeek Harness社区自己人开撕：创新何在",
+            "type": "tietu",
+            "reads": 206,
+            "share": 1.0
+          },
+          {
+            "date": "2026-08-23",
+            "title": "KL散度：为什么整个AI共用一把尺子？",
+            "type": "article",
+            "reads": 266,
+            "share": 17.7
+          },
+          {
+            "date": "2026-08-21",
+            "title": "高斯为什么二阶就够？非线性去哪了",
+            "type": "article",
+            "reads": 1485,
+            "share": 11.0
+          },
+          {
+            "date": "2026-08-21",
+            "title": "协方差矩阵：1个方差怎么变9个数？拆给你看",
+            "type": "article",
+            "reads": 241,
+            "share": 16.6
+          },
+          {
+            "date": "2026-08-19",
+            "title": "随机变量为什么不是变量？它其实是个函数",
+            "type": "article",
+            "reads": 685,
+            "share": 17.7
+          },
+          {
+            "date": "2026-08-18",
+            "title": "矩阵的秩：为什么低秩在 AI 里无处不在？",
+            "type": "article",
+            "reads": 324,
+            "share": 15.7
+          },
+          {
+            "date": "2026-08-17",
+            "title": "便宜好用的Deepseek flash终究一夜烟消云散",
+            "type": "tietu",
+            "reads": 385,
+            "share": 0.8
+          },
+          {
+            "date": "2026-08-16",
+            "title": "严重过拟合的Deepseek，和魔幻的价格",
+            "type": "tietu",
+            "reads": 1336,
+            "share": 1.0
+          },
+          {
+            "date": "2026-08-12",
+            "title": "高维空间为什么全是壳？内积才是那把尺子",
+            "type": "article",
+            "reads": 2231,
+            "share": 19.1
+          },
+          {
+            "date": "2026-08-11",
+            "title": "突飞猛进的pi agent和友善的openai，你选谁",
+            "type": "tietu",
+            "reads": 1683,
+            "share": 0.6
+          },
+          {
+            "date": "2026-08-10",
+            "title": "KV缓存存进SSD：慢50倍的硬盘，为什么反而更快？",
+            "type": "article",
+            "reads": 3083,
+            "share": 14.3
+          },
+          {
+            "date": "2026-08-09",
+            "title": "即将反转！opencode go也要搞峰谷价",
+            "type": "tietu",
+            "reads": 1940,
+            "share": 0.6
+          },
+          {
+            "date": "2026-08-09",
+            "title": "FP4量化：4位数字怎么做到无损",
+            "type": "article",
+            "reads": 237,
+            "share": 12.2
+          },
+          {
+            "date": "2026-08-07",
+            "title": "QWen3.8 Max评分接近Kimi k3",
+            "type": "tietu",
+            "reads": 1559,
+            "share": 0.1
+          },
+          {
+            "date": "2026-08-07",
+            "title": "opencode这波真要杀疯了",
+            "type": "tietu",
+            "reads": 5417,
+            "share": 0.4
+          },
+          {
+            "date": "2026-08-07",
+            "title": "第三方DeepSeek0731还是有希望",
+            "type": "tietu",
+            "reads": 1070,
+            "share": 0.3
+          },
+          {
+            "date": "2026-08-04",
+            "title": "DeepSeek-V4为何不用MLA？",
+            "type": "article",
+            "reads": 1162,
+            "share": 10.2
+          },
+          {
+            "date": "2026-07-29",
+            "title": "SFT微调：1万条数据就能让模型听话？",
+            "type": "article",
+            "reads": 565,
+            "share": 14.9
+          }
+        ]
+      },
+      "users": {
+        "daily": {
+          "date": "2026-12-11",
+          "new": 1,
+          "cancelled": 0,
+          "net": 1,
+          "total": 1108
+        },
+        "channelTotal": 11,
+        "channels": {
+          "文章页关注": {
+            "count": 11,
+            "share": 100.0
+          }
+        },
+        "trend": [
+          {
+            "date": "2026-11-12",
+            "new": 1,
+            "cancelled": 0,
+            "net": 1,
+            "total": 1106
+          },
+          {
+            "date": "2026-11-13",
+            "new": 2,
+            "cancelled": 0,
+            "net": 2,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-14",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-15",
+            "new": 1,
+            "cancelled": 0,
+            "net": 1,
+            "total": 1109
+          },
+          {
+            "date": "2026-11-16",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-17",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-18",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-19",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-20",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-21",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-22",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-23",
+            "new": 1,
+            "cancelled": 0,
+            "net": 1,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-24",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-11-25",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-26",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-27",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1107
+          },
+          {
+            "date": "2026-11-28",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1106
+          },
+          {
+            "date": "2026-11-29",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1106
+          },
+          {
+            "date": "2026-11-30",
+            "new": 1,
+            "cancelled": 1,
+            "net": 0,
+            "total": 1106
+          },
+          {
+            "date": "2026-12-01",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1106
+          },
+          {
+            "date": "2026-12-02",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1106
+          },
+          {
+            "date": "2026-12-03",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1106
+          },
+          {
+            "date": "2026-12-04",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1105
+          },
+          {
+            "date": "2026-12-05",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1105
+          },
+          {
+            "date": "2026-12-06",
+            "new": 1,
+            "cancelled": 0,
+            "net": 1,
+            "total": 1106
+          },
+          {
+            "date": "2026-12-07",
+            "new": 2,
+            "cancelled": 0,
+            "net": 2,
+            "total": 1108
+          },
+          {
+            "date": "2026-12-08",
+            "new": 0,
+            "cancelled": 0,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-12-09",
+            "new": 1,
+            "cancelled": 1,
+            "net": 0,
+            "total": 1108
+          },
+          {
+            "date": "2026-12-10",
+            "new": 0,
+            "cancelled": 1,
+            "net": -1,
+            "total": 1107
+          },
+          {
+            "date": "2026-12-11",
+            "new": 1,
+            "cancelled": 0,
+            "net": 1,
+            "total": 1108
+          }
+        ]
+      },
+      "income": {
+        "overview": {
+          "cumulativeRevenue": 121.7,
+          "programmaticRevenue": 121.7,
+          "yesterdayIncrement": 0.21,
+          "mutualSelectionRevenue": 0.0,
+          "commerceRevenue": 0.0
+        },
+        "articleIncomeAvailable": true,
+        "articleIncome": {
+          "scope": "文章发布后 7 日内、不含返佣商品与互选广告",
+          "articles": [
+            {
+              "date": "2026-12-06",
+              "title": "删掉四分之一的专家，困惑度几乎没变差：MoE 那 384 个专家到底在学什么？",
+              "original": true,
+              "revenue": 0.26,
+              "slots": {}
+            },
+            {
+              "date": "2026-12-08",
+              "title": "8;000 次实验之后：多 agent 分开执行，为什么一合并就翻车？",
+              "original": true,
+              "revenue": 0.03,
+              "slots": {}
+            },
+            {
+              "date": "2026-12-10",
+              "title": "狂烧 2 万多小时 H800 算力：世界模型排行榜有多坑？",
+              "original": true,
+              "revenue": 0.1,
+              "slots": {}
+            }
+          ]
+        },
+        "slots": {
+          "inline": {
+            "summary": {
+              "pulls": 730,
+              "impressions": 395,
+              "exposureRate": 54.11,
+              "clicks": 0,
+              "ctr": 0.0,
+              "ecpm": 2.53,
+              "revenue": 1.0
+            },
+            "dailyRevenueTotal": 1.0,
+            "daily": [
+              {
+                "date": "2026-12-11",
+                "pulls": 44,
+                "impressions": 25,
+                "exposureRate": 56.82,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 3.2,
+                "revenue": 0.08
+              },
+              {
+                "date": "2026-12-10",
+                "pulls": 80,
+                "impressions": 40,
+                "exposureRate": 50.0,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.75,
+                "revenue": 0.03
+              },
+              {
+                "date": "2026-12-09",
+                "pulls": 134,
+                "impressions": 74,
+                "exposureRate": 55.22,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.68,
+                "revenue": 0.05
+              },
+              {
+                "date": "2026-12-08",
+                "pulls": 52,
+                "impressions": 32,
+                "exposureRate": 61.54,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.63,
+                "revenue": 0.02
+              },
+              {
+                "date": "2026-12-07",
+                "pulls": 174,
+                "impressions": 102,
+                "exposureRate": 58.62,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.86,
+                "revenue": 0.19
+              },
+              {
+                "date": "2026-12-06",
+                "pulls": 110,
+                "impressions": 49,
+                "exposureRate": 44.55,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.41,
+                "revenue": 0.02
+              },
+              {
+                "date": "2026-12-05",
+                "pulls": 136,
+                "impressions": 73,
+                "exposureRate": 53.68,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 8.36,
+                "revenue": 0.61
+              }
+            ]
+          },
+          "底部": {
+            "summary": {
+              "pulls": 337,
+              "impressions": 50,
+              "exposureRate": 14.84,
+              "clicks": 0,
+              "ctr": 0.0,
+              "ecpm": 0.8,
+              "revenue": 0.04
+            },
+            "dailyRevenueTotal": 0.03,
+            "daily": [
+              {
+                "date": "2026-12-11",
+                "pulls": 12,
+                "impressions": 1,
+                "exposureRate": 8.33,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.0,
+                "revenue": 0
+              },
+              {
+                "date": "2026-12-10",
+                "pulls": 31,
+                "impressions": 8,
+                "exposureRate": 25.81,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.0,
+                "revenue": 0
+              },
+              {
+                "date": "2026-12-09",
+                "pulls": 65,
+                "impressions": 8,
+                "exposureRate": 12.31,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.25,
+                "revenue": 0.01
+              },
+              {
+                "date": "2026-12-08",
+                "pulls": 28,
+                "impressions": 8,
+                "exposureRate": 28.57,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.0,
+                "revenue": 0
+              },
+              {
+                "date": "2026-12-07",
+                "pulls": 82,
+                "impressions": 15,
+                "exposureRate": 18.29,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.67,
+                "revenue": 0.01
+              },
+              {
+                "date": "2026-12-06",
+                "pulls": 51,
+                "impressions": 6,
+                "exposureRate": 11.76,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.0,
+                "revenue": 0
+              },
+              {
+                "date": "2026-12-05",
+                "pulls": 68,
+                "impressions": 4,
+                "exposureRate": 5.88,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 2.5,
+                "revenue": 0.01
+              }
+            ]
+          },
+          "留言区": {
+            "summary": {
+              "pulls": 912,
+              "impressions": 306,
+              "exposureRate": 33.55,
+              "clicks": 0,
+              "ctr": 0.0,
+              "ecpm": 1.6,
+              "revenue": 0.49
+            },
+            "dailyRevenueTotal": 0.5,
+            "daily": [
+              {
+                "date": "2026-12-11",
+                "pulls": 156,
+                "impressions": 56,
+                "exposureRate": 35.9,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.07,
+                "revenue": 0.06
+              },
+              {
+                "date": "2026-12-10",
+                "pulls": 364,
+                "impressions": 128,
+                "exposureRate": 35.16,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.17,
+                "revenue": 0.15
+              },
+              {
+                "date": "2026-12-09",
+                "pulls": 98,
+                "impressions": 35,
+                "exposureRate": 35.71,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.71,
+                "revenue": 0.06
+              },
+              {
+                "date": "2026-12-08",
+                "pulls": 68,
+                "impressions": 24,
+                "exposureRate": 35.29,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 5.42,
+                "revenue": 0.13
+              },
+              {
+                "date": "2026-12-07",
+                "pulls": 62,
+                "impressions": 17,
+                "exposureRate": 27.42,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.18,
+                "revenue": 0.02
+              },
+              {
+                "date": "2026-12-06",
+                "pulls": 62,
+                "impressions": 18,
+                "exposureRate": 29.03,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.67,
+                "revenue": 0.03
+              },
+              {
+                "date": "2026-12-05",
+                "pulls": 102,
+                "impressions": 28,
+                "exposureRate": 27.45,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.79,
+                "revenue": 0.05
+              }
+            ]
+          },
+          "tietuFeed": {
+            "summary": {
+              "pulls": 480,
+              "impressions": 60,
+              "exposureRate": 12.5,
+              "clicks": 0,
+              "ctr": 0.0,
+              "ecpm": 3.33,
+              "revenue": 0.2
+            },
+            "dailyRevenueTotal": 0.2,
+            "daily": [
+              {
+                "date": "2026-12-11",
+                "pulls": 85,
+                "impressions": 9,
+                "exposureRate": 10.59,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 7.78,
+                "revenue": 0.07
+              },
+              {
+                "date": "2026-12-10",
+                "pulls": 225,
+                "impressions": 24,
+                "exposureRate": 10.67,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.67,
+                "revenue": 0.04
+              },
+              {
+                "date": "2026-12-09",
+                "pulls": 57,
+                "impressions": 8,
+                "exposureRate": 14.04,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 1.25,
+                "revenue": 0.01
+              },
+              {
+                "date": "2026-12-08",
+                "pulls": 47,
+                "impressions": 10,
+                "exposureRate": 21.28,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 3.0,
+                "revenue": 0.03
+              },
+              {
+                "date": "2026-12-07",
+                "pulls": 22,
+                "impressions": 4,
+                "exposureRate": 18.18,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 0.0,
+                "revenue": 0
+              },
+              {
+                "date": "2026-12-06",
+                "pulls": 26,
+                "impressions": 2,
+                "exposureRate": 7.69,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 5.0,
+                "revenue": 0.01
+              },
+              {
+                "date": "2026-12-05",
+                "pulls": 18,
+                "impressions": 3,
+                "exposureRate": 16.67,
+                "clicks": 0,
+                "ctr": 0.0,
+                "ecpm": 13.33,
+                "revenue": 0.04
+              }
+            ]
+          }
+        }
+      },
+      "notes": [
+        "2026-12-12 采集，距上次快照（2026-11-07）5 周，补采 30 天窗口。",
+        "昨日（12-11）内容概况 5 卡片：阅读 103 / 点赞 1 / 分享 3 / 收藏 0 / 留言 0；schema 仅存阅读/分享/留言。",
+        "账号级 30 天渠道：推荐 85.0% 由历史爆款（c++之父锐评 AI 1,918 阅、Kimi K3.1 430 阅）主导；当周新发文章反而以公众号消息为主（12-10 世界模型 公众号消息 69.7% / 推荐 27.3%；12-08 多 agent 公众号消息 70.8% / 推荐 25.0%）。",
+        "30 天渠道与 wechat-daily-sources-log.json 同窗口逐日合计 7/7 项吻合（推荐 3,686 / 公众号消息 359 / 其他 88 / 主页 77 / 搜一搜 66 / 朋友圈 42 / 聊天会话 36）。",
+        "单篇口径：content.articles[].reads 取发表记录（次数口径），详情页去重人数普遍高 0~7%（如 11-14 GB300 136 → 145，12-06 MoE 193 → 195）；两者混用会失真。",
+        "收入口径：概览累计 121.70（较 11-07 的 109.60 增加 12.10）；7 天分广告位收入合计 1.73，与概览「昨日 +0.21」按 12-11 当日四广告位合计 0.21 精确对齐。",
+        "广告位：文章中部（inline）曝光率 54.1%、收入 1.00 为四广告位之首；贴图底部推荐流 eCPM 3.33 最高但曝光率仅 12.5%；文章底部曝光率 14.8% 最低。常看列表/文中关键词/视频后贴/互选 7 天内无数据。",
+        "文章收入 tab 可用：12-06 MoE 篇 0.26、12-10 世界模型 0.10、12-08 多 agent 0.03，合计 0.39。",
+        "用户：30 天新增 11 人（全部文章页关注），累计关注 1,108；12-10 净减 1、12-11 净增 1。",
+        "单篇饼图见 docs/wechat-data-article-channels-2026-12-12.json（17 条，含 11-12~12-10 全部发布）。",
+        "content.articles 存 69 条 = 近期 40 条 + 历史长尾（阅读 ≥200）去重，以便 hot_articles.py 刷新仍在吃推荐的老文（本轮高维空间 1,765→2,231、微软 Go 1,177→1,185）。"
+      ]
     }
   ]
 }

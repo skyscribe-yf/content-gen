@@ -63,6 +63,10 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 3. 写本篇 `quality_check.json`：
    - `slots`：从 `raw.md` 抽 8–12 段作者原话，逐字；
    - `raw_md5`：沿用 snapshot 写入的值；
+   - ⚠️ **重写整个 `quality_check.json` 时必须先把 `raw_md5` 读出来、写完再塞回去**——
+     2026-12-10 世界模型篇实踩：main agent 直接 `write_file` 整份覆盖配置，把 snapshot
+     写入的 `raw_md5` 冲掉了，终检 `raw_stage.py verify` 报「缺 raw_md5」。
+     安全做法：`json.load` 现有文件 → 改字段 → `json.dump`，不要从零写新文件；
    - `numbers` / `links` / `terms` / `banned` / `exempt` / 篇幅口径按成稿配置；
    - 作者说过「不要管文章长度」→ `exempt` 加「篇幅」并调大 `body_max`/`all_max`。
 4. **不跑 AI 味自动改写循环**：`raw.md` 是作者改过的稿，AI 味由作者在 annotation 轮人工处理；AI 只补「待补充」项与必要的格式/事实修正，禁自行大改作者句子。

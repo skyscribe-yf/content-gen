@@ -7,7 +7,12 @@
       "Shell(git:*)",
       "Shell(du -sh content/2026-08-15-deepseek-dualpipe-deepep/shipinhao/build_S*.ts; echo \"---\"; git status --porcelain --untracked-files=all | awk '$1==\"??\"{print $2}' | xargs -I{} du -sh {} 2>/dev/null | sort -rh | head -10)",
       "Shell(cat .gitignore 2>/dev/null; echo \"===checking existing shipinhao commits===\"; git log --oneline --all -- 'content/*/shipinhao/' | head -10; echo \"===what's tracked in other shipinhao dirs===\"; git ls-files 'content/*/shipinhao/' | head -20)",
-      "Shell(git commit -F - <<'EOF' feat: shipinhao scenes for DeepEP dualpipe, KV 1p5bit & NSA sparse-attention drafts, 08-30 audit channels, ops docs updates Co-authored-by: CommandCodeBot <noreply@commandcode.ai> EOF)"
+      "Shell(git commit -F - <<'EOF' feat: shipinhao scenes for DeepEP dualpipe, KV 1p5bit & NSA sparse-attention drafts, 08-30 audit channels, ops docs updates Co-authored-by: CommandCodeBot <noreply@commandcode.ai> EOF)",
+      "Shell(bash -c uname -m; . /etc/os-release && echo \"$PRETTY_NAME\"; which dpkg >/dev/null && echo has-dpkg || echo no-dpkg; ls -d ~/Downloads 2>/dev/null || echo no-downloads)",
+      "Shell(bash -c curl -sIL -o /dev/null -w '%{url_effective}\\n%{content_type}\\n%{size_download}\\n' 'https://commandcode.ai/download/linux' && curl -sI 'https://commandcode.ai/download/linux' | grep -i -E 'location|content-disposition|content-length')",
+      "Shell(bash -c cd ~/Downloads && curl -fL --retry 3 -o CommandCode-0.2.5-amd64.deb 'https://github.com/CommandCodeAI/desktop/releases/download/v0.2.5/CommandCode-0.2.5-amd64.deb' && ls -lh CommandCode-0.2.5-amd64.deb && file CommandCode-0.2.5-amd64.deb && sha256sum CommandCode-0.2.5-amd64.deb)",
+      "Shell(bash -c cd ~/Downloads && curl -fL --retry 5 --retry-delay 3 -C - -o CommandCode-0.2.5-amd64.deb 'https://github.com/CommandCodeAI/desktop/releases/download/v0.2.5/CommandCode-0.2.5-amd64.deb' && echo DOWNLOAD_OK && ls -lh CommandCode-0.2.5-amd64.deb)",
+      "Shell(sleep 45; bash -c stat -c %s ~/Downloads/CommandCode-0.2.5-amd64.deb)"
     ],
     "deny": [],
     "defaultMode": "default"

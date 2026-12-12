@@ -28,6 +28,23 @@ Skill 位置：[`.agents/skills/grill-me/SKILL.md`](../.agents/skills/grill-me/S
 
 判断：目录里有 `draft.md` + `raw.md` + `outline.md` + `.grill/<slug>.md`，且 `quality_check.json` 配了 `raw_md5` → 主流程。目录里有作为素材入口的 `raw.md` + `structure.md`、且作者按素材直出 skill 走 → 不套。目录里有 `draft.md`、且作者按手写稿直出 skill 走 → 不套（slots 门禁见上）。作者明确说走旧 grill/大纲成稿 → 走旧自动成稿口径。
 
+## 选题前置：笔记池与已发布清单求差集（2026-12-05 作者定，每次必走）
+
+作者原话：「每次总是阅读我的 obsidian 笔记，然后从里面选题，**需要考虑没有写过的内容，和已经发布的内容**。」
+
+选题 = `笔记池` − `已发布`。两个清单都要看，缺一个就会写出重复篇：
+
+```bash
+cat ~/vaults/papers/AI-Chats/_INDEX.md                                    # 笔记池：有哪些素材
+cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/文章时间线.md          # 已发布：写过什么（133 篇）
+cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/关键词地图.md          # 关键词横切（标题看不出，这里看得出）
+```
+
+- **同主题不同角度可写，同角度不可写**：入门篇 vs 反证篇算升级，但必须在 `outline.md` 里显式承接前篇（如「09-08 讲透了『专家不按岗位分』，本篇升级为量化反证」），否则读者觉得重复。
+- **查关键词不只查标题**：同一概念常换说法（JL 引理 → 「向量检索为什么敢随机降维」），只对标题会误判「没写过」。
+- **差集为 0 就如实说**，改走矩阵外选题（圈外大事件 K 组），禁硬凑。
+- 细则与判定表见 [`note-material-source.md`](note-material-source.md) §〇。
+
 ## 主流程：grill 起草 → raw.md → annotation 微调（2026-12-05 起）
 
 完整执行口径见 [`.agents/skills/grill-draft-to-wechat/SKILL.md`](../.agents/skills/grill-draft-to-wechat/SKILL.md)。要点：
@@ -36,8 +53,18 @@ Skill 位置：[`.agents/skills/grill-me/SKILL.md`](../.agents/skills/grill-me/S
 2. **AI 起草**：`bash scripts/new-grill-draft-topic.sh "<slug>" "<暂定标题>" "<计划发布日 YYYY-MM-DD>"` 建目录并登记台账（**目录名 = 计划发布日，不是开工日**）→ 派 `weixin-writer`（分支 `grill-draft`，材料全内联）生成 `draft.md` → `bash scripts/open_in_vscode.sh content/<目录>/draft.md` 打开，**AI 静默等作者改**。
 3. **作者改稿 → raw.md**：作者说「好了」→ `python3 scripts/raw_stage.py snapshot content/<目录>`（正文 <500 汉字驳回；`raw.md` 已存在禁覆盖）→ `raw_md5` 写入 `quality_check.json`，`raw.md` 冻结。
 4. **raw.md → weixin.md**：派 `weixin-writer`（分支 `grill-raw`）生成 `weixin.md`（`raw.md` 逐字保留，AI 新增段落默认禁止）→ 替换热门文章占位行 → 写 `quality_check.json`（`slots` 从 `raw.md` 抽）→ 事实核查（疑点交作者裁决）→ 公式/配图/封面 → `article-reviewer` → 第一轮全量机器质检。**不跑 AI 味自动改写循环**：风格由作者在 annotation 轮人工处理。
+
 5. **作者 annotation 轮**：`bash scripts/open_in_vscode.sh content/<目录>/weixin.md` 打开 VS Code + MPE 预览；作者就地插 `<!-- my annotation: ... -->`；**AI 静默等**。
 6. **应用标注 → 再审 → 存草稿箱**：`python3 scripts/annotations.py list content/<目录>/weixin.md` 提取 → 逐条应用并删除注释（处理日志 `.grill/<slug>-annotations.md`）→ `annotations.py check` 清零 + `raw_stage.py verify` + `bash scripts/precheck_and_open.sh content/<目录> --no-open` 全量终检 → `article-reviewer` annotation 后复审 → 存草稿箱（只存草稿，不发布）。
+
+> **⚠️ 作者在 raw.md 阶段就留 `<!-- -->` 批注时（2026-12-05 实踩，世界模型篇）**：
+> 作者改稿时可能直接在正文里写 `<!-- 看看论文里有没有图可以放这里 -->` 这类批注。
+> 它们**不是普通 HTML 注释，是作者的工作指令**，必须在 raw→weixin 阶段处理完：
+> 1. 先把 10 条以内批注逐条抄进 `.grill/<slug>-annotations.md` 建处理清单（位置 + 批注原文 + 处理方案）。
+> 2. 能自己查证的先查（如「论文有没有这张图」→ 去抓 arXiv HTML 版；「因果注意力要 /2」→ 实算）。
+> 3. 处理完**必须删除批注注释**，禁带进 `weixin.md`（`quality_check.py` 会把残留注释判 FAIL）。
+> 4. 批注授权补写的内容属于「执行作者指令」，不算违反「AI 新增段落默认禁止」；但仍要尽量短、尽量嵌进原句。
+> 5. 派 `weixin-writer` 时把批注清单和处理要求**内联进 task**（零工具 lane 读不到文件）。
 
 作者说「继续」= 授权剩余阶段连跑；annotation 等待与存草稿前终检两处仍必停。
 

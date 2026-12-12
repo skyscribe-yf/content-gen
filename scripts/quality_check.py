@@ -223,6 +223,16 @@ for w in ["值得注意的是", "让我们来", "总而言之", "综上所述", 
           "综合来看", "随着AI的发展", "随着 AI 的发展"]:
     chk(w not in BODY, f"无「{w}」")
 
+print("[21] 标点：正文禁日式上下中括号（U+300C/U+300D，2026-12-05 作者口径）")
+corner = re.findall(r"[\u300c\u300d]", BODY)
+if corner:
+    for i, line in enumerate(BODY.split("\n"), 1):
+        if re.search(r"[\u300c\u300d]", line):
+            print("   ·", line.strip()[:70])
+    chk(False, f"出现上下中括号 {len(corner)} 处，请改成中文双引号“”")
+else:
+    chk(True, "无上下中括号")
+
 print("[10] 超 60 字长句（原声段落 / 参考资料豁免）")
 seg = re.sub(r"\$\$[^$]*\$\$", "", BODY)  # 展示公式先整块剥（否则 $$ 被当成空内联数学、公式体残留被当长句，2026-11-08 实踩）
 seg = re.sub(r"\$[^$]*\$", "", seg)
