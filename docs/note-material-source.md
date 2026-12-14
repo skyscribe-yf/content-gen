@@ -136,6 +136,10 @@ udisksctl unmount -b /dev/nvme0n1p3       # 用完卸掉
 | ↳ `大模型原理/世界模型-2026-12增量-小时级记忆与地点恒常性.md` | PokéWorld（partner 30.8→91.3 / history 0.9→85.9）、Lumine 2（墙钟 23.7 h / 10,000 h / 134 游戏）、Nostos（10.78→16.46 dB / 0.115% 参数）、Zoooo-WM 与 EventWorld 范畴对照 | 「AI 记住 3 小时前的事，为什么还是用不上」；「世界模型的记忆半衰期只有 2–10 分钟」 |
 | ↳ `Agent/Agent长程可靠性-2026-12增量-组织工作日与延迟投毒.md` | ORGWorld（84.9% vs 9.8%、最强 69.6%）、Async Poisoning（0.00%→96%/94%）、Balloon Effect（102/192、−52%）、ProgramGen / NetHack+ / MobileWorld-Safety | 「检查项都对，为什么一整天还是过不了」；「发布时安全的模型，为什么会自己变坏」；「封掉敏感词，为什么特质换个通道又出来了」 |
 | ↳ `大模型原理/视觉生成后训练-2026-12增量-奖励从数据与执行器来.md` | DaRo（62.73% vs 11.44%）、CodeV（0.791 vs 0.778，观感落后）、VFX（0.15→0.67 / checklist 0.17）、Self-Reinforcing（KID 0.152 / VQA 0.882）、VideoPkg（教师轨迹账本） | 「奖励从数据来，还是从打分器来」；「把生成写成程序，为什么只赢约束不赢观感」；G6 五镜头 |
+| `大模型原理/大模型架构与算法-2026-12-15研究增量.md` | 2026-12-15 的三条线：MoE 专家静默死亡 / 注意力近似账本 / HBF 内存墙（树根，含 10 处口径纠正与实验类型表） | 见下三行 |
+| ↳ `大模型原理/MoE专家与路由-2026-12增量-静默死亡与预测边界.md` | LLAL（3,840 experts mask → −0.56pp vs −38.73pp；180B +3.09 MMLU）、Poisson 初始化（5B，31/31 层，39/26/18% token）、dense-first 工程对照（V3 3/61、K2 1/61、K3 1/93）、MoER（ID +2.6–4.9pp）、DiLoCo-MoE / Repair Routing / CASE / LORE | 「把 3,840 个专家全删掉，MMLU 只掉 0.56 分」；「84% 的预取命中，救不了 64 步后的 18%」；「gate 分数高的专家可能一点用都没有」 |
+| ↳ `大模型原理/注意力近似-2026-12增量-误差账本与覆盖审计.md` | Treecode（8.4–8.6% KV 字节、+1.0–1.2% 远场字节换 KL 14–25×）、MosaicKV（2.3% 均值损失、62.28% 通道重合）、SparseRepairer（继承误差 −8.0pp vs 当步 −1.2pp）、Tilt（均值摘要 93.0 vs 丢弃 99.0）、Tessera（under-coverage 14.7%→4.6%） | 「均值摘要比直接扔掉还差 6 个点」；「最贵的不是选错 token，是选错之后还写进 KV」；「稀疏 mask 的预算阈值高估了三倍覆盖率」 |
+| ↳ `大模型原理/推理内存墙-2026-12增量-HBF流式与端侧驻留.md` | HBFetch（模拟 H200，15–52 tok/s、1.21×/7.96×、batch≥2 被反超）、PACER（1.46×/3.56×、50 ms TPOT、4–6× 少封装）、SlipStream（40 MB 达 92.4%）、Millie 2（177B / 6.7B per token / 6.073 GB 常驻 / iPhone 18 Pro 14.1-9.9 tok/s）、写路径（program 75 µs、0.3% 写 → p99 15×） | 「0.3% 的写流量，把 HBF 的 p99 读延迟打高 15 倍」；「把 6 堆 HBF 里的 4 堆换成 HBM，decode 反而慢 2.74 倍」；「177B 模型在 iPhone 上 9.9 tok/s，但每 token 只算 6.7B」 |
 
 ### 3.4 DeepSeek 课程 16 课（主 vault，~25 篇）——**基本已消化**
 
