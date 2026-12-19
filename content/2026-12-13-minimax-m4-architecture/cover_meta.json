@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "M4 少算 500 倍",
+    "却只快了 2 倍"
+  ],
+  "palette": "",
+  "total_chars": 19,
+  "font_size_px": 88,
+  "block_height_px": 203,
+  "block_ratio": 0.2473,
+  "canvas": [
+    1916,
+    821
+  ],
+  "rule": "封面文字必须脚本叠加（PIL），禁止 AI 生图直接写中文；总字数 ≤20；文字块高 ≤25% 画面高"
+}

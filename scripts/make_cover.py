@@ -51,11 +51,11 @@ CANVAS = tuple(_spec.get("canvas", (1916, 821)))  # 21:9（2026-10-09 篇同规�
 TEXT_Y = _spec.get("text_y", 0.34)
 WIDTH_RATIO = _spec.get("width_ratio", 0.94)
 GLOW_RADIUS = _spec.get("glow_radius", 0.022)
-# 文字带 / 带外压暗系数（2026-11-15 作者「明快」要求后参数化）：暗底封面用默认
-# 0.75/0.40 把底图压到检测阈值 205 以下；明快亮底封面把 out_dim 提到 0.8+、
-# band_dim 降到 0.55-0.7（文字带留深色底衬保证白字对比），整幅亮度由 spec 决定。
-BAND_DIM = _spec.get("band_dim", 0.75)
-OUT_DIM = _spec.get("out_dim", 0.40)
+# 文字带 / 带外压暗系数（2026-12-19 作者反馈「最近封面黑暗无力」后改默认）：
+# 明快亮底为默认 out_dim=0.78 / band_dim=0.58（255×0.78≈199，仍低于 checker 205）；
+# 旧暗底口径 0.75/0.40 需在 cover_spec.json 显式传 out_dim=0.40 才启用。
+BAND_DIM = _spec.get("band_dim", 0.58)
+OUT_DIM = _spec.get("out_dim", 0.78)
 
 
 def crop_21_9(src: Path, dst: Path, size=CANVAS) -> Path:

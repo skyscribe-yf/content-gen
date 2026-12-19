@@ -1,59 +1,38 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-12T19:13:55",
+  "updated": "2026-12-19T17:21:02",
   "articles": [
     {
-      "slug": "2026-12-12-ai-math-breakthrough-domestic-gap",
-      "title": "AI 一口气扔出 700 多篇数学手稿，名单里为什么没有一家中国公司？",
-      "series": null,
-      "status": "draft_saved",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2026-12-12 20:00",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgijVCYH8-CvWpwBobJ4PgiZEyl8FjbqpKVg8ypRckRP"
-    },
-    {
-      "slug": "2026-12-14-agent-skill-system",
-      "title": "Agent 技能一跨上下文就跑偏，只因少写了两个字段",
-      "series": "AI Agent 工程",
-      "status": "draft_saved",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2026-12-14 20:00",
-      "cover_media_id": "kOcXH4SytIYVIpYksTGfHn6qMByOT4f_eOTN0Vj6HzEzROPn_nCiyPCFDQ-8Yj9-",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHnoizKvbIOENuWywYJ3zaA_ocynBTdWxSvG51RM9_aQo"
-    },
-    {
-      "slug": "2026-12-16-agent-memory-delayed-poisoning",
-      "title": "评测 0% 有害的 Agent，为什么几轮记忆后就变 96%？",
-      "series": "AI Agent 工程",
-      "status": "draft_saved",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2026-12-16 20:00",
-      "type": "原理篇",
-      "cover_media_id": "kOcXH4SytIYVIpYksTGfHso_sXS-yZpAaSajBpI0rivP-KXObXY_LGKBkOg6SVfJ",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHrm0Y_Lm8OiI-W1f-HYK3e15OuJoR4Y_mUz7nqoLrGTB",
-      "old_media_id": "kOcXH4SytIYVIpYksTGfHjzsSRqVs-e-iOdfTVvjlAGNyL5FQbAr-Mz0QC4W8GoB"
-    },
-    {
-      "slug": "2026-12-18-kv-evidence-chain",
-      "title": "KV 缓存留下了 90% 的关键 token，为什么答案还是错的？",
+      "slug": "2026-12-20-moe-routing-mandatory-core",
+      "title": "MoE 路由能随便换吗？742 万次实测：8 个专家平均 6.5 个动不得",
       "series": "开源大模型技术揭秘",
       "status": "draft_saved",
       "published_date": null,
       "wechat_url": null,
-      "scheduled_publish": "2026-12-18 20:00",
-      "cover_media_id": "kOcXH4SytIYVIpYksTGfHjwk0qBwLqJyZstNWWIH0Mw3qnhXL7Vo2ijynDRaunEP",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgPZD1-roJUQO7tO6Qv8sBxFYxN44DnjikgxjQP8C8b4",
-      "files": {
-        "cover": true,
-        "quality_check": true,
-        "weixin": true,
-        "draft": true,
-        "outline": true
-      }
+      "scheduled_publish": "2026-12-20 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHq4qXTO3M_hZtYY_Xe-JUiKz5fnWDJyGW7SNQPdr9NhF"
+    },
+    {
+      "slug": "2026-12-22-full-loop-conversion-cost",
+      "title": "把 Qwen3.5 改成全循环：缓存省 31 倍，代码掉 30 分",
+      "series": "开源大模型技术揭秘",
+      "status": "draft_saved",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-22 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHpl6Ev43LbcWZ3ybv0-Btl6fInvV05y6eXWwEHWT49Z-",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHo_EgPPuIAuxQpnAjNC7lP_QJ-24wBB32DnHb2j87YsM",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHgE89qkFIS43durFFAMj3XhmfvICesWQLZXayMeFID70"
+    },
+    {
+      "slug": "2026-12-24-hybrid-memory-in-kv",
+      "title": "换掉最终状态，答案一个都没变：混合模型的记忆其实写在 KV 里",
+      "series": "开源大模型技术揭秘",
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-24 20:00"
     }
   ]
 }

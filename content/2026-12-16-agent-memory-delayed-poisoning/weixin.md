@@ -7,7 +7,7 @@ series: "AI Agent 工程"
 digest: "发布时评测 0% 有害，记忆演化几轮后 96%：同一套权重，只换了上下文。安全不是状态，是时间窗。"
 cover: "00-cover.png"
 keywords: "AI Agent,Agent记忆,延迟投毒,AI安全,时间窗"
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/C-O2ciRLemEUidwVR0dJeQ"
 ---
 
 某个新模型上线当天，安全评测全绿通过，有害率直接为0%。

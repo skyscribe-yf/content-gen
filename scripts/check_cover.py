@@ -2,7 +2,9 @@
 """封面核验（通用版，按 AGENTS.md「封面标题显眼度规格」的口径）：
   1) 21:9 比例；
   2) 文字块总高 ≤ 25% 画面高；
-  3) 每行字高 ≥ 8% 画面高（防字形被裁）。
+  3) 每行字高 ≥ 8% 画面高（防字形被裁）；
+  4) 亮度门禁（2026-12-19 新增）：平均 V ≥ 0.30 且暗像素(V<0.25)占比 ≤ 55%，
+     防止「黑暗无力」的封面进终稿。
 
 用法:
   python3 scripts/check_cover.py [图片路径|文章目录]
@@ -112,6 +114,16 @@ else:
     print(f"  {'✓' if ok else '✗'} 整块文字高 {(bot-top+1)}px = {total:.1f}% of H（≤25%）")
     if not ok:
         fails.append("文字块高超过 25%")
+
+# 亮度门禁：PIL HSV 的 V 通道（0-255 → 0-1）
+hsv = np.asarray(im.convert("HSV")).astype(float) / 255.0
+v = hsv[:, :, 2]
+vmean = float(v.mean())
+dark_frac = float((v < 0.25).mean())
+ok_bright = vmean >= 0.30 and dark_frac <= 0.55
+print(f"  {'✓' if ok_bright else '✗'} 亮度 Vmean={vmean:.3f}（≥0.30）· 暗像素 {dark_frac*100:.1f}%（≤55%）")
+if not ok_bright:
+    fails.append("封面整体过暗（Vmean<0.30 或暗像素>55%）")
 
 print("PASS" if not fails else "FAIL: " + "; ".join(fails))
 sys.exit(0 if not fails else 1)

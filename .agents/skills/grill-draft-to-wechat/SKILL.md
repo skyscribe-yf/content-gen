@@ -20,9 +20,9 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 2. **AI 初稿必派 `weixin-writer`**：第一版 `draft.md` 由命名 agent `weixin-writer`（`.agents/agents/weixin-writer.md`，零工具纯文本 lane，分支 `grill-draft`）生成。main agent 只内联材料、收稿落盘、复核，**禁自己从零写正文**。
 3. **作者改稿期间 AI 静默**：打开 `draft.md` 后不催、不代写、不主动插话。作者说「好了」（或同义确认）之前不做任何管线动作。
 4. **raw.md 冻结**：收到「好了」先跑 `python3 scripts/raw_stage.py snapshot content/<目录>`——空稿（正文 <500 汉字）驳回继续等；`raw.md` 已存在时禁止覆盖，确需重做要作者明确确认后加 `--force`。`raw.md` 一旦生成，AI 禁改；终检用 `python3 scripts/raw_stage.py verify` 复核 md5。
-5. **成稿必派 `weixin-writer`（分支 `grill-raw`）**：`weixin.md` 初版基于 `raw.md` 生成，`raw.md` 全文逐字保留，只修明显错别字；AI 新增正文段落默认禁止，仅三种例外：① 开头钩子缺位只补一句；② 公式/图片前后一句人话解释；③ 作者原文有硬断点补一句。禁把口语改书面语、禁加总结段、禁专家式解读。
+5. **成稿必派 `weixin-writer`（分支 `grill-raw`）**：`weixin.md` 初版基于 `raw.md` 生成，`raw.md` 全文逐字保留，只修明显错别字；AI 新增正文段落默认禁止，仅三种例外：① 开头钩子缺位只补一句；② 公式/图片前后一句人话解释；③ 作者原文有硬断点补一句。禁把口语改书面语、禁加总结段、禁专家式解读。**历史文章内链必须是 Markdown 行内链接 `[篇名](https://mp.weixin.qq.com/s/...)`，链接文字不加《》书名号；禁 `[《篇名》](URL)`、`《篇名》(URL)` 或裸 URL 堆叠**（main 收稿落盘后复核这一项）。
 6. **原声基线是 raw.md**：`quality_check.json` 的 `slots` 从 `raw.md` 抽取 8–12 段有代表性的段落（亲历/判断/类比/实测/提问），逐字登记；`raw_md5` 由 snapshot 写入。终检核 slots ≥0.9 且 raw.md md5 未漂移。**旧自动成稿的 `【作者填入】` 原声槽不适用于本分支**。
-7. **事实核查闭环**：承重数字/版本号/价格/参数规模/论文结论一律联网核实（AGENTS.md §4），核查范围含 AI 补写的新数字。与 `raw.md` 不符 → 列 findings 停下来交作者裁决；作者拍板后才改，禁自行「顺手修正」。疑点必须在一轮里批量问完，禁逐条挤牙膏。
+7. **事实核查闭环**：承重数字/版本号/价格/参数规模/论文结论一律联网核实（AGENTS.md §4），核查范围含 AI 补写的新数字；凡国产模型对照，须按 `docs/theory-practice.md` 时效流程现查各家 HF 最新公开权重并跑 `python3 scripts/latest_cn_models.py` 复核，禁沿用旧 brief / 已发文章 / 同批论文型号。与 `raw.md` 不符 → 列 findings 停下来交作者裁决；作者拍板后才改，禁自行「顺手修正」。疑点必须在一轮里批量问完，禁逐条挤牙膏。
 8. **「待补充」全量处理**：`raw.md` 里凡标「待补充」的地方（公式/配图/表格/前文索引/事实数据五种，标点随意，`【图样：描述】`等价），每处都要在 `weixin.md` 落成产物或列入交作者清单；禁静默丢弃。
 9. **不跑 AI 味自动改写循环**：`raw.md` 是作者改过的稿，AI 味由作者在 annotation 轮人工处理。`article-reviewer` 若标出 AI 味问题，只记录、不自动改写，交作者裁决；AI 只做事实/结构/图片等必要修正。
 10. **质量审查必派**：派 `article-reviewer`（`async: true`），findings 落盘 `.grill/<slug>-review.md`；main agent 按 findings 修事实/结构/图片等必要项，AI 味问题只记录不自动改写，修完才进作者 annotation 轮。
@@ -37,7 +37,7 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 ### 阶段 0 · 选题与 grill（不变）
 
 1. 作者给方向 → AI 派生 `<slug>` → `bash scripts/new-grill-draft-topic.sh "<slug>" "<暂定标题>" "<计划发布日 YYYY-MM-DD>"` 建目录并登记台账（`drafting`）。**目录名 = 计划发布日，不是开工日**（作者口径）；第三个参数不给会默认今天并提示。
-2. 派命名 agent `article-researcher` 拿 brief，落盘 `.grill/<slug>-research.md`；brief 未回不写 `outline.md`。
+2. 派命名 agent `article-researcher` 拿 brief，落盘 `.grill/<slug>-research.md`；brief 未回不写 `outline.md`。task 里明确要求：国产模型背景对照必须现查各家官方 HF 最新权重与 `config.json`，输出模型时效表（model id + 仓库 + 上线日期 + 检索日期 + 字段），不得复用旧型号。
 3. 加载 grill-me 逐轮追问，收敛后写 `.grill/<slug>.md`。
 4. 读 `docs/viral-article-playbook.md`，写 `outline.md`（定位、结论、结构、配图、检查清单）。**本分支不列作者原声槽**——作者会在 `draft.md` 上直接改。标题定稿后用 `python3 scripts/schedule.py set <slug> --title "<标题>"` 更新台账。
 
@@ -74,8 +74,8 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 ### 阶段 4 · 事实补全 + 公式/配图/封面 + 质量审查
 
 1. **素材扫描**（作者提示 vault 有素材或主题明显相关时）：读 `~/vaults/papers/AI-Chats/_INDEX.md` 定位笔记，只读摘线索；vault 原文禁搬进 `content/`、禁提交。
-2. **联网核实**：抽取承重数字/版本号/价格/论文结论，逐条核实，产出疑点表（位置 / 原文断言 / 核实结果 / 来源 / 建议）。有疑点 → **STOP**，一次性交作者裁决（「改 / 不改 / 你的措辞」）；作者回复后先逐条复述结论再应用，同步重画受影响的图。
-3. **补公式/配图/表格/内链/尾部**：按「待补充」清单逐项落地；公式 LaTeX（`docs/math-latex.md`），图与 `weixin.md` 同级、无 `images/` 前缀；数字图只用核实通过的数字；外文表格脚本重画，禁截图。
+2. **联网核实**：抽取承重数字/版本号/价格/论文结论，逐条核实，产出疑点表（位置 / 原文断言 / 核实结果 / 来源 / 建议）。若正文出现国产模型对照，先在阶段 4 重跑 `python3 scripts/latest_cn_models.py`，确认 brief/正文型号仍为检索日最新；发现更新则列为疑点交作者裁决。有疑点 → **STOP**，一次性交作者裁决（「改 / 不改 / 你的措辞」）；作者回复后先逐条复述结论再应用，同步重画受影响的图。
+3. **补公式/配图/表格/内链/尾部**：按「待补充」清单逐项落地；公式 LaTeX（`docs/math-latex.md`），图与 `weixin.md` 同级、无 `images/` 前缀；数字图只用核实通过的数字；外文表格脚本重画，禁截图。历史文章内链统一改/写为 `[篇名](https://mp.weixin.qq.com/s/...)`，链接文字直接写标题，**不加《》书名号**（禁 `[《篇名》](url)`）。
 4. **出图 + 封面**：按 `docs/image-generation.md` 出正文图；封面走「AI 无字底图 → `cover_spec.json` → `make_cover.py` 叠字 → `check_cover.py`」，确保第一轮质检能过。
 5. **派 `article-reviewer`**：findings 落盘 `.grill/<slug>-review.md`，按 findings 修事实/结构/图片等必要问题。**AI 味问题只记录、不自动改写**——留给作者 annotation 轮人工处理。
 6. **第一轮全量机器质检**：`bash scripts/precheck_and_open.sh content/<目录> --no-open`（本分支无 `【作者填入】` 占位符，不用 `--skip-voice`）。FAIL 项修完再进作者轮；WARN 项整理成一句话，留给作者确认。

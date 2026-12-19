@@ -77,9 +77,9 @@
 ## 4. 内容红线
 
 - 衍生内容（小红书卡片/文案等）**必须以 `weixin.md` 为准**，禁参照 draft.md；weixin.md 不存在则暂停生成
-- 价格/版本号/参数规模**必须实时搜索验证**，标题数字与正文一致；⚠️ DeepSeek V4 Pro 发布于 **2026 年 4 月**，禁写 2025
+- 价格/版本号/参数规模**必须实时搜索验证**，标题数字与正文一致；发布日期以官方仓库/公告为准，不写旧年份、不复用旧文日期
 - 人物禁独立成篇：只能作嵌入技术文的钩子（≤10% 篇幅），标题禁人名开头
-- 理论须挂最新国产模型（优先级 DeepSeek-V4 > GLM-5.2 > Kimi K2.6 > Qwen3，引 HF config.json），标注来源
+- 理论须挂**撰稿时**最新国产模型：不写死型号名单，按 `docs/theory-practice.md` 的模型时效流程现查官方 HF 最新权重与 `config.json`（记录模型名 + 仓库 + 检索日期），标注来源；旧 brief / 已发文章 / vault / 同批论文里的型号一律禁止直接复用
 - 文章间导航链接**必须微信 URL**（`https://mp.weixin.qq.com/s/...`），禁相对路径；未发布用 `（待发布）` 标注，发布后补 URL
 - 尾部：**不放合集导航、不放下一篇预告**（2026-11-07 废止，合集聚合改由后台勾选）；「🔥 热门文章」必须 `scripts/hot_articles.py --md --cited <本文weixin.md>` 生成（禁手写）——`weixin-writer` 零工具跑不了脚本，只在稿里留占位行 `<!-- HOT_ARTICLES -->`，**main 收稿落盘后立即整块替换**；行间不留空行、行尾两空格，发布前跑 `--self-check`；正例见 `docs/pre-publish-final-check.md` 6c 节
 - 文末 3-5 个话题标签（系列 + 主题 + `#数解AI`）
@@ -111,6 +111,6 @@
 
 常用（改脚本前先看这个，别凭记忆拼参数）：
 
-`scripts/new-grill-draft-topic.sh`（建话题目录，**目录名 = 计划发布日**）· `scripts/precheck_and_open.sh`（质检 + 开稿；`--skip-voice` / `--no-open` / `--published`）· `scripts/quality_check.py` · `scripts/raw_stage.py snapshot\|verify` · `scripts/annotations.py list\|check` · `scripts/schedule.py` · `scripts/hot_articles.py --cited` · `scripts/check_cover.py` · `scripts/make_cover.py` · `scripts/yairouter_img.py` · `scripts/tietu_infographic.py` · `scripts/burn_shipinhao.py`（禁手拼 ffmpeg）· `scripts/wechat_audit_log.py`
+`scripts/new-grill-draft-topic.sh`（建话题目录，**目录名 = 计划发布日**）· `scripts/precheck_and_open.sh`（质检 + 开稿；`--skip-voice` / `--no-open` / `--published`）· `scripts/quality_check.py` · `scripts/raw_stage.py snapshot\|verify` · `scripts/annotations.py list\|check` · `scripts/schedule.py` · `scripts/hot_articles.py --cited` · `scripts/check_cover.py` · `scripts/make_cover.py` · `scripts/yairouter_img.py` · `scripts/tietu_infographic.py` · `scripts/burn_shipinhao.py`（禁手拼 ffmpeg）· `scripts/wechat_audit_log.py` · `scripts/latest_cn_models.py`（现查各家最新国产模型与 config）
 
 → 完整参数与行为：`docs/scripts-reference.md`

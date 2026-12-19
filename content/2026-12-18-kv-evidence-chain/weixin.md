@@ -12,7 +12,7 @@ keywords:
   - DeepSeek-V4
   - 大模型推理
   - 证据链
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/EnVnjRHiayScK5ma7p1_EQ"
 ---
 
 给Agent三份输入文档加一个问题，需要得到正确的答案，必须把A文档第3段里面的条件，和C文档第7段对应的结论拼起来才能做到。你把总共10万字的文档，全塞进模型的1M上下文窗口，同时开启了KV缓存压缩，模型却意外地答错了。

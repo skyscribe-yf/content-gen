@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-12T19:13:55",
+  "updated": "2026-12-19T17:21:02",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -2008,6 +2008,68 @@
       "wechat_url": "https://mp.weixin.qq.com/s/-sxVcrzvk6QglaPbRCTvvQ",
       "scheduled_publish": "2026-12-10 20:00",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHmw1tp2W_EkcxmvCF6uaq9gvxbSm_0tRqLVLLwy0F8Tr"
+    },
+    {
+      "slug": "2026-12-12-ai-math-breakthrough-domestic-gap",
+      "title": "AI 数学大爆发：700 多篇前沿手稿刷屏，为什么中国科技巨头集体缺席？",
+      "series": "AI 中的数学",
+      "status": "published",
+      "published_date": "2026-12-12",
+      "wechat_url": "https://mp.weixin.qq.com/s/dPAnkVyGhHyLyUcva7IHIQ",
+      "scheduled_publish": "2026-12-12 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgijVCYH8-CvWpwBobJ4PgiZEyl8FjbqpKVg8ypRckRP"
+    },
+    {
+      "slug": "2026-12-13-minimax-m4-architecture",
+      "title": "MiniMax M4：注意力少算 500 倍，速度只快 2 倍？",
+      "series": "开源大模型技术揭秘",
+      "status": "published",
+      "published_date": "2026-12-13",
+      "wechat_url": "https://mp.weixin.qq.com/s/RRzztyniY6ODsvxnxL2jJg",
+      "scheduled_publish": "2026-12-13 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHi65P_C4WZWgG8G8MzwD5G9gRmMmDJIVyfFFly4uxqqo"
+    },
+    {
+      "slug": "2026-12-14-agent-skill-system",
+      "title": "Agent 技能一跨上下文就跑偏，只因少写了两个字段",
+      "series": "AI Agent 工程",
+      "status": "published",
+      "published_date": "2026-12-14",
+      "wechat_url": "https://mp.weixin.qq.com/s/3x7VV0CdxSKSUeTA2whCSw",
+      "scheduled_publish": "2026-12-14 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHn6qMByOT4f_eOTN0Vj6HzEzROPn_nCiyPCFDQ-8Yj9-",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHnoizKvbIOENuWywYJ3zaA_ocynBTdWxSvG51RM9_aQo"
+    },
+    {
+      "slug": "2026-12-16-agent-memory-delayed-poisoning",
+      "title": "评测 0% 有害的 Agent，为什么几轮记忆后就变 96%？",
+      "series": "AI Agent 工程",
+      "status": "published",
+      "published_date": "2026-12-16",
+      "wechat_url": "https://mp.weixin.qq.com/s/C-O2ciRLemEUidwVR0dJeQ",
+      "scheduled_publish": "2026-12-16 20:00",
+      "type": "原理篇",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHso_sXS-yZpAaSajBpI0rivP-KXObXY_LGKBkOg6SVfJ",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHrm0Y_Lm8OiI-W1f-HYK3e15OuJoR4Y_mUz7nqoLrGTB",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHjzsSRqVs-e-iOdfTVvjlAGNyL5FQbAr-Mz0QC4W8GoB"
+    },
+    {
+      "slug": "2026-12-18-kv-evidence-chain",
+      "title": "KV 缓存留下了 90% 的关键 token，为什么答案还是错的？",
+      "series": "开源大模型技术揭秘",
+      "status": "published",
+      "published_date": "2026-12-18",
+      "wechat_url": "https://mp.weixin.qq.com/s/EnVnjRHiayScK5ma7p1_EQ",
+      "scheduled_publish": "2026-12-18 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHjwk0qBwLqJyZstNWWIH0Mw3qnhXL7Vo2ijynDRaunEP",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgPZD1-roJUQO7tO6Qv8sBxFYxN44DnjikgxjQP8C8b4",
+      "files": {
+        "cover": true,
+        "quality_check": true,
+        "weixin": true,
+        "draft": true,
+        "outline": true
+      }
     }
   ]
 }

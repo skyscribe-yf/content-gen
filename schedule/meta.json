@@ -1,12 +1,13 @@
 {
   "schema": "schedule/schema.json#/$defs/meta",
   "schema_version": 1,
-  "updated": "2026-12-12T19:16:56",
-  "next_publish_date": "2026-12-12",
-  "total": 141,
+  "updated": "2026-12-19T17:21:02",
+  "next_publish_date": "2026-12-20",
+  "total": 145,
   "by_status": {
-    "published": 137,
-    "draft_saved": 4
+    "published": 142,
+    "draft_saved": 2,
+    "drafting": 1
   },
   "source": {
     "published": "schedule/published.json",

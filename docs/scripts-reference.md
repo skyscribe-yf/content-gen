@@ -22,3 +22,4 @@
 | `scripts/verify_published_urls.py` | 已发布 URL 全量或单篇核验 |
 | `scripts/style_profile.py` | 作者风格基准（AI 味审查用） |
 | `scripts/ai_flavor_gate.py` | AI 味机械门禁 |
+| `scripts/latest_cn_models.py` | 现查各家国产模型最新公开权重：按官方 HF 组织 `createdAt` 倒序 + `config.json` 输出表（`--json` / `--org` / `--all-candidates`）；模型时效流程入口，详规 `docs/theory-practice.md` |

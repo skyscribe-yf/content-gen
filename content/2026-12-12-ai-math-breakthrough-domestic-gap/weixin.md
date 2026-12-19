@@ -1,5 +1,5 @@
 ---
-title: "AI 一口气扔出 700 多篇数学手稿，名单里为什么没有一家中国公司？"
+title: "AI 数学大爆发：700 多篇前沿手稿刷屏，为什么中国科技巨头集体缺席？"
 author: "数解AI"
 date: 2026-12-12
 type: "article"
@@ -7,7 +7,7 @@ series: "AI 中的数学"
 digest: "这波“AI 攻破数学难题”的名单里没有一家中国公司，但原因不是国产没做，而是不在同一条赛道上。"
 cover: "00-cover.png"
 keywords: ["形式化验证", "开放问题", "AI 数学", "Lean", "国产大模型"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/dPAnkVyGhHyLyUcva7IHIQ"
 ---
 
 最近一段时间，数学圈和 AI 圈的热闹全挤在了一起。10 月里 OpenAI 放出了 700 多篇数学手稿与 370 多个结果，DeepMind 拿出了 AlphaProof Nexus；到了 11 月下旬，又流传出“黎曼猜想 Lean 证明”的消息。

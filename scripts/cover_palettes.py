@@ -120,9 +120,9 @@ STYLE_VARIANTS = [
     # 7 半透明玻璃材质：通透、内部发光
     "translucent material study, glass and frosted polymer forms, bright backlighting creating internal glow, "
     "saturated color trapped inside clear edges, bright airy background",
-    # 8 霓虹描边暗底：强反差、光晕
-    "neon-outline on dark ground, glowing rim light tracing every silhouette, "
-    "electric saturated accents against near-black negative space, high drama, crisp edges",
+    # 8 霓虹描边亮底：强反差、光晕（2026-12-19 改：原暗底版本导致封面集体发黑）
+    "glowing neon-outline illustration on a bright clean color-block background, luminous rim light tracing every silhouette, "
+    "electric saturated accents against pale bright negative space, high drama, crisp edges",
     # 9 波普艺术拼贴：撞色、网点
     "pop-art halftone collage, bold primary colors with dot-screen texture, thick black outlines, "
     "aggressive complementary clashes, off-register color fills, punchy and graphic",
@@ -132,9 +132,9 @@ STYLE_VARIANTS = [
     # 11 手绘马克笔草图：笔触感、强对比
     "hand-drawn marker sketch, confident thick strokes with visible ink bleed, "
     "highlighter-bright accent colors over grayscale linework, energetic and legible",
-    # 12 长曝光光绘：流动光轨
+    # 12 长曝光光绘：流动光轨（2026-12-19 改：去掉 deep shadow，改亮底）
     "long-exposure light-painting, sweeping luminous trails wrapping the subject, "
-    "vivid saturated light streaks against deep shadow, sharp subject, motion energy",
+    "vivid saturated light streaks against a bright clean gradient background, sharp subject, motion energy",
     # 13 金属与陶瓷材质对比：冷暖对撞
     "material-contrast still life, polished metal against matte ceramic, "
     "warm saturated subject lit against a cool gradient ground, hard-edged reflections, product clarity",
@@ -148,22 +148,29 @@ STYLE_VARIANTS = [
 
 # 色彩行为（与风格正交轮换）：保证每篇至少有明确撞色，不留低饱和灰蒙。
 COLOR_STRATEGIES = [
-    "vivid complementary contrast: deep teal ground against a warm amber subject",
+    "vivid complementary contrast: bright teal ground against a warm amber subject",
     "warm-dominant scene with one cool accent isolating the focal element",
     "cool-dominant scene with one saturated warm highlight on the subject",
-    "high-chroma split: muted neutral background, fully saturated subject",
+    "high-chroma split: bright neutral background, fully saturated subject",
     "duotone scheme plus one unexpected accent color for emphasis",
-    "near-black ground with electric saturated accents outlining the subject",
+    "high-key saturated violet-blue ground with electric warm accents outlining the subject",
     "pale bright ground with one deep saturated shape anchoring the composition",
 ]
+
+# 全局亮度正向约束（2026-12-19 作者反馈「最近封面黑暗无力」后新增）：
+# 原 prompt 只有暗底/深阴影风格与 no-bright 负面词，模型系统性生成低照度底图；
+# 这条正向句写入每个 prompt，替代靠 make_cover 压暗的做法。
+LIGHTING = ("bright high-key lighting, clean luminous vivid colors, strong tonal contrast, "
+            "well-lit subject and background, eye-catching poster clarity")
 
 # 主题风格子句（旧口径保留，仅 grade 回退或手写 prompt 时使用）。
 STYLE = ("sober professional editorial illustration, bright but serious, clear contrast, "
          "soft even daylight, clean composition, light neutral background")
 # 负面约束（所有封面通用；写在最后）。
-NEGATIVES = ("no rainbow, no neon, no candy colors, no flowers, no festive decorations, "
+NEGATIVES = ("no rainbow, no candy colors, no flowers, no festive decorations, "
              "no fantasy landscape, no crowds, no text, no letters, no numbers, "
-             "no blown-out white highlights, no pure white light, no small isolated bright spots")
+             "no dark gloomy atmosphere, no underexposed near-black background, no murky shadows, "
+             "no blown-out pure-white clipping, no small isolated bright spots")
 # 21:9 横幅裁切安全约束：上游多走 grok 输出方形，make_cover.py 会中心裁成宽幅，
 # 上下各切掉约 27%，主体与关键元素必须留在中间横带内，否则被静裁。
 BANNER = ("composed for a wide 21:9 banner, keep every key element inside the central horizontal band, "
@@ -302,6 +309,7 @@ def build_prompt(subject: str, sidx: int, colidx: int, cidx: int) -> str:
         subject.rstrip(" ,，"),
         STYLE_VARIANTS[sidx],
         COLOR_STRATEGIES[colidx],
+        LIGHTING,
         COMPOSE_VARIANTS[cidx],
         BANNER,
         NEGATIVES,

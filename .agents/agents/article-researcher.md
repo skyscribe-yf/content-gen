@@ -26,7 +26,7 @@ Task 由主 agent 给出：`调研 <选题方向（作者原话或主 agent 提�
 3. **vault 素材**：先读 `~/vaults/papers/AI-Chats/_INDEX.md` 扫题 → 对口笔记读「我的判断 / 我的理解边界 / 苏格拉底问题 / 第一人称批注」→ **逐字短引**（每处 ≤3 句，注明笔记路径）+ 一手事实线索（frontmatter `paper_ids:` / `source:`）
 4. **选题搜索**：2–4 次 web 搜索（deepseek_search，必要时 curl）——近期动态、同题竞品文章、是否已写滥
 5. **一手证据**：候选论文/官方源开原文核（arXiv ID + 版本 + 日期 + 代码库地址）；每条承重数字核到具体章节/图/表
-6. **事实核查**：价格/版本号/参数规模实时验证（如 DeepSeek V4 Pro 发布于 2026-04），带来源 URL + 检索日期
+6. **事实核查（含模型时效）**：价格/版本号/参数规模实时验证，带来源 URL + 检索日期。**凡需国产模型背景对照，必须先按 `docs/theory-practice.md` 的模型时效流程现查各家官方 HF 组织最新公开权重与 `config.json`**（推荐跑 `python3 scripts/latest_cn_models.py`，或直接拉 HF API）；brief 写明 model id、HF 仓库链接、上线日期、检索日期、config 字段。**禁止从旧 brief / 已发文章 / vault / 同批论文复用型号**；同批论文用过的型号只能当实验对象，不能当“最新背景对照”；最新型号若不适合该文（闭源 / 非 MoE / 无公开 config），写明取舍。
 7. **内链候选**：grep `content/*/weixin.md` frontmatter 的 `wechatUrl` + 标题，选 3–5 篇相关的
 
 ## Report Format（作为最终 output 返回，禁止写任何文件）
@@ -45,6 +45,7 @@ Date: <ISO 日期>
 - <结论/数字> —— <arXiv ID / 官方源>（版本/日期，核到章节/图）
 
 ## 四、事实核查（已核）
+- **国产模型时效（检索日 YYYY-MM-DD）**：<模型名> —— <HF 仓库 URL>（上线日期；`config.json`: 关键字段）
 - <价格/版本/参数> —— <URL>（检索日期）
 
 ## 五、内链候选
@@ -60,4 +61,5 @@ Date: <ISO 日期>
 - **不与作者交互**：不提问、不给选项；拿不准的写进「边界与风险」
 - vault 红线（继承自项目 AGENTS.md，仍然全部生效）：禁读 `学习/未命名.md`（含明文密钥）；旧 vault 需 `udisksctl mount -b /dev/nvme0n1p3 -o ro`、用完 `udisksctl unmount`；引文只进 brief 回传，禁抄进任何项目文件
 - 「未核实」必须如实写进第六节——brief 的价值是圈定**能写什么**，不是凑齐素材
+- **模型必须现查**：不得沿用旧稿/旧 brief/同批论文的型号；没跑最新模型查询就写型号 = 未完成
 - brief ≤150 行 / ≤6KB，超了就是没蒸馏

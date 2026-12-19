@@ -7,7 +7,7 @@ series: "AI Agent 工程"
 digest: "技能库的问题不是装不下，而是判不了：缺了适用条件与作用域，扩容只会同时放大误路由与越界。"
 cover: "00-cover.png"
 keywords: "AI Agent,技能系统,SKILL.md,技能预制,作用域"
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/3x7VV0CdxSKSUeTA2whCSw"
 ---
 
 打开我手头这个公众号写作项目的`.agents/skills/`，里面已经维护了14个带有`SKILL.md`的agent技能包，最短的 69 行，最长的 510 行。但是我的pi agent每次启动运行的时候，真正塞给大模型prefix段，常驻上下文的，其实只有每个skill的 `name` 和 `description`两个描述性字段。

@@ -1,0 +1,40 @@
+{
+  "series_title": "MiniMax M4 架构",
+  "model": "gpt-image-2.5-sunburst",
+  "size": "1536x1024",
+  "quality": "high",
+  "output_format": "png",
+  "output_dir": "content/2026-12-13-minimax-m4-architecture",
+  "cards": [
+    {
+      "title": "01 落差：候选少了 500 倍",
+      "n": 1,
+      "filename": "01-speed-drop.png",
+      "prompt": "cutaway isometric diagram render, internal structure exposed in tidy layers, bright saturated colors, deep teal ground with a warm amber subject, strong diagonal flow from lower-left to upper-right. On the left, a colossal warehouse of identical dark teal rectangular blocks recedes into shadow, thousands of them stacked in rows. On the right, a single narrow amber conveyor delivers one small tidy stack of sixteen glowing blocks toward a small lit reader. An enormous empty floor gap separates the vast reservoir from the tiny delivered stack, making the disproportion obvious. Crisp geometry, sharp contact shadows, vivid complementary color contrast, rich surface detail, filling the entire frame with visual content. no text, no letters, no numbers, no labels, no charts, no axes, no diagrams with captions, no watermark, no rainbow, no neon, no candy colors, no flowers, no crowd, no blown-out white highlights, no pure white light"
+    },
+    {
+      "title": "03 索引器：决定看哪儿最贵",
+      "n": 1,
+      "filename": "03-indexer-share.png",
+      "prompt": "cutaway isometric diagram render, internal structure exposed in tidy layers, bright saturated colors, deep teal ground with a warm amber subject, low rising angle with converging rays drawing the eye upward. A huge glowing scanning gantry with many round lenses sweeps a tall wall of dark teal blocks; bright amber search beams fan out from the gantry across the whole wall. Downstream a much smaller, dimmer reading arm waits beside a narrow slot, visibly dwarfed by the scanning machinery. The gantry dominates two thirds of the frame, its light consuming most of the scene's energy. Crisp geometry, sharp contact shadows, vivid complementary contrast, fine surface detail, filling the entire frame. no text, no letters, no numbers, no labels, no gauges, no charts, no watermark, no rainbow, no neon, no candy colors, no flowers, no crowd, no blown-out white highlights, no pure white light"
+    },
+    {
+      "title": "02 四 KiB 页：十六个块合成一页",
+      "n": 1,
+      "filename": "02-4kib-page.png",
+      "prompt": "cutaway isometric diagram render, internal structure exposed in tidy layers, bright saturated colors, deep teal ground with a warm amber subject, single focal subject centered with a strong diagonal flow. Sixteen small identical amber cubes click together into one flat rectangular slab; glowing seam lines show the four-by-four grid collapsing into a single plate. The finished slab slides exactly into one page-shaped slot inside a dark teal storage rack, tolerances tight, edges aligned, a soft amber glow along the contact surface. Nothing else in the slot is occupied. Crisp geometry, sharp contact shadows, vivid complementary contrast, fine surface detail, filling the entire frame. no text, no letters, no numbers, no rulers, no annotations, no watermark, no rainbow, no neon, no candy colors, no flowers, no crowd, no blown-out white highlights, no pure white light"
+    },
+    {
+      "title": "04 两种缓存路线",
+      "n": 1,
+      "filename": "04-m4-vs-k3-cache.png",
+      "prompt": "cutaway isometric diagram render, internal structure exposed in tidy layers, bright saturated colors, deep teal ground with a warm amber subject, subject mirrored across a strong horizontal split with deep layered depth. Left half: a tall rack of amber pages growing taller layer by layer, with a conveyor carrying older pages away toward a distant off-site vault. Right half: one compact glowing sphere of fixed size, perfectly still, sitting beside a long ribbon timeline that stretches far into the distance while the sphere never changes. The two halves face each other, one accumulating and shipping out, the other holding constant. Crisp geometry, sharp contact shadows, vivid complementary contrast, fine surface detail, filling the entire frame. no text, no letters, no numbers, no labels, no charts, no watermark, no rainbow, no neon, no candy colors, no flowers, no crowd, no blown-out white highlights, no pure white light"
+    },
+    {
+      "title": "封面底图（无字）",
+      "n": 1,
+      "filename": "00-cover-raw.png",
+      "prompt": "macro studio photograph, shallow depth of field with tack-sharp subject, dramatic side lighting, rich saturated color in the subject against a muted pale warm ground. A single small stack of translucent amber data blocks is lifted by a slender robotic gripper above a vast receding wall of identical frosted glass blocks; fine surface detail on the lifted blocks, the wall behind falls into soft focus. Pale bright warm ground, one deep saturated amber subject anchoring the composition, close-up filling most of the frame, layered foreground dust particles. Composed for a wide cinematic banner, every key element inside the central horizontal band, nothing important near the very top or bottom edges. no text, no letters, no numbers, no labels, no watermark, no rainbow, no neon, no candy colors, no flowers, no crowd, no blown-out white highlights, no pure white light, no small isolated bright spots"
+    }
+  ]
+}
