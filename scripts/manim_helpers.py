@@ -216,6 +216,11 @@ def page_auto(*mobs, buff: float = PAGE_AUTO_BUFF, fill: float = PAGE_AUTO_FILL,
 
 def t(text: str, size: float = 34, color: str = WHITE, weight: str = "NORMAL",
       line_spacing: float = -1) -> Text:
+    # Manim 的 line_spacing=-1 对 Noto Sans CJK 行距只有 0.02u，中英混排时
+    # 上下行字形会相撞（2026-12 OPD QA 实测）。多行纯 Text 默认采用与
+    # _wrap_text_mob() 一致的 0.6；卡片内文字由 fit_text_in_box 显式传值。
+    if line_spacing == -1 and "\n" in text:
+        line_spacing = 0.6
     return Text(text, font=FONT, font_size=size, color=color, weight=weight,
                 line_spacing=line_spacing)
 
@@ -511,6 +516,30 @@ class _Base(MovingCameraScene):
             "1", "true", "yes", "on"
         }
         self._timeline_contract = None
+
+    def play(self, *animations, **kwargs):
+        """页面切换时先退场再入场，避免旧页文字与新页标题叠影。
+
+        原写法把 FadeOut(old) 与 type_in(new) 放进同一个 play：两者同时执行，
+        几百毫秒内新旧两页文字重影（2026-12 PPO/GAE/GRPO/OPD QA 复现）。
+        这里保持总 run_time 不变，前 25%（0.18-0.35s）只做退场，剩余时间做入场，
+        所有 at_clip 锚点与场景总时长完全不变。
+        """
+        run_time = kwargs.get("run_time")
+        if run_time and len(animations) > 1:
+            exits = [anim for anim in animations if isinstance(anim, FadeOut)]
+            entries = [anim for anim in animations if not isinstance(anim, FadeOut)]
+            if exits and entries:
+                total = float(run_time)
+                out_time = min(0.35, max(0.18, total * 0.25))
+                in_time = total - out_time
+                exit_kwargs = dict(kwargs)
+                exit_kwargs["run_time"] = out_time
+                super().play(*exits, **exit_kwargs)
+                entry_kwargs = dict(kwargs)
+                entry_kwargs["run_time"] = in_time
+                return super().play(*entries, **entry_kwargs)
+        return super().play(*animations, **kwargs)
 
     def at(self, t: float):
         """推进到配音时间轴绝对时刻（动画动作挂到台词节点上）。"""

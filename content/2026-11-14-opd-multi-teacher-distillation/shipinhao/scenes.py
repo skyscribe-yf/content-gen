@@ -192,7 +192,7 @@ class S1(_Base):
         cRole = _card("你是后训练的负责人", 6.4, 1.2, CYAN, WHITE, 32, CARD_FILL, "BOLD")
         cMerge = t("数学域 RL 老师训好，\n几个分域老师合并出一个学生", 30, WHITE, "BOLD")
         cnt_slot = dynamic_slot(2.6, 1.1)
-        cAsk = _card("有人说：换个更强的老师吧，单体分数高一大截", 6.6, 1.5,
+        cAsk = _card("有人说换更强的老师\n单体分数高一大截", 6.6, 1.5,
                      CYAN, WHITE, 30, CARD_FILL, "BOLD")
         q1 = t("你换不换？", 48, YELL, "BOLD")
         page3 = page_stack(head4, cRole, cMerge, cnt_slot, cAsk, q1, buff=0.42)
@@ -230,11 +230,11 @@ class S1(_Base):
                   FadeOut(num), FadeOut(cAsk), FadeOut(q1),
                   type_in(cSwapped, run_time=0.8), run_time=0.8)                  # 36.43 -> 37.23
         self.at_clip("S1-c12")
-        _grow_bars(self, [(rA[2], 2.9, "left",
+        _grow_bars(self, [(rA[2], 2.6, "left",
                             [type_in(rA[0], run_time=0.5), Create(rA[1]),
                              type_in(rA[3], run_time=0.5)])], run_time=1.0)       # 37.82 -> 38.82
         self.wait(0.2)
-        _grow_bars(self, [(rB[2], 2.9 * 0.642, "left",
+        _grow_bars(self, [(rB[2], 2.6 * 0.642, "left",
                             [type_in(rB[0], run_time=0.5), Create(rB[1]),
                              type_in(rB[3], run_time=0.5)])], run_time=1.0)       # 39.02 -> 40.02
         self.at_clip("S1-c13")
@@ -435,11 +435,11 @@ class S3(_Base):
         self.at_clip("S3-c04")
         self.play(FadeOut(head1), FadeOut(img), FadeOut(cFrom), FadeOut(cTo),
                   FadeOut(cSame), type_in(head2, run_time=0.9), run_time=0.9)      # 11.13 -> 12.03
-        _grow_bars(self, [(rA[2], 2.9, "left",
+        _grow_bars(self, [(rA[2], 2.6, "left",
                             [type_in(rA[0], run_time=0.5), Create(rA[1]),
                              type_in(rA[3], run_time=0.5)])], run_time=1.0)       # 12.03 -> 13.03
         self.wait(0.2)
-        _grow_bars(self, [(rB[2], 2.9 * 0.642, "left",
+        _grow_bars(self, [(rB[2], 2.6 * 0.642, "left",
                             [type_in(rB[0], run_time=0.5), Create(rB[1]),
                              type_in(rB[3], run_time=0.5)])], run_time=1.0)       # 13.23 -> 14.23
         self.at_clip("S3-c05")
@@ -504,7 +504,7 @@ class S3(_Base):
         cPit = _card("top-k 截断少了一项修正", 6.6, 1.3, YELL, WHITE, 32, CARD_FILL, "BOLD")
         cFix = _card("切掉一批词之后，要把学生原本会分给\n它们的概率补回来", 6.6, 1.6,
                      CYAN, WHITE, 30, CARD_FILL, "BOLD")
-        cBug = t("不补，最优解变成让学生\n压根不碰 top-k 边缘", 30, RED, "BOLD")
+        cBug = t("不补，最优解变成让学生\n压根不碰 top-k 边缘", 30, WHITE, "BOLD")
         page_auto(head4, cPit, cFix, cBug)
 
         self.at_clip("S3-c13")
@@ -659,7 +659,7 @@ class S5(_Base):
                      CARD_FILL, "BOLD")
         cDs3 = _card("学生在自己的答卷上做全词表蒸馏", 6.6, 1.2, CYAN, WHITE, 28,
                      CARD_FILL, "BOLD")
-        cKimi = _card("Kimi K3：3 领域 × 3 档 = 9 专家", 6.6, 1.2, CYAN, WHITE, 30,
+        cKimi = _card("Kimi K3：3 领域\n× 3 档 = 9 专家", 6.6, 1.2, CYAN, WHITE, 30,
                       CARD_FILL, "BOLD")
         cMiMo = _card("MiMo V2.6：升级 MOPD 平方，前缀流盯跑偏处", 6.6, 1.4, CYAN, WHITE,
                       28, CARD_FILL, "BOLD")

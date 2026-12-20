@@ -181,13 +181,15 @@ def _diverge_axes() -> tuple[VGroup, VMobject]:
     curve = ax.plot(lambda x: 1.0 / (1.0 - x), x_range=[0.78, 0.955], color=CYAN, stroke_width=4)
     p168 = ax.coords_to_point(0.9405, 1.0 / (1.0 - 0.9405))
     dot = Dot(point=p168, radius=0.09, color=YELL)
+    # 0.9405 标签放左侧空白区，避免与右上角 x→1 标注叠字；升空箭头移到曲线
+    # 右侧（x=0.957，曲线只画到 0.955），文字右对齐到箭头，整组不越安全区。
     lab = t("0.9405 → 16.8", 20, YELL, "BOLD")
-    lab.next_to(dot, UP, buff=0.14)
-    arrow = Arrow(ax.coords_to_point(0.955, 17.5), ax.coords_to_point(0.955, 20.5),
+    lab.next_to(dot, LEFT, buff=0.16)
+    arrow = Arrow(ax.coords_to_point(0.957, 16.8), ax.coords_to_point(0.957, 19.8),
                   color=RED, stroke_width=5, max_tip_length_to_length_ratio=0.25)
     lab2 = t("x→1：冲向 100", 20, RED, "BOLD")
-    lab2.next_to(arrow, LEFT, buff=0.12)
-    lab2.align_to(arrow, UP)
+    lab2.next_to(arrow, UP, buff=0.06)
+    lab2.align_to(arrow, RIGHT)
     grp = VGroup(ax, curve, dot, lab, arrow, lab2)
     return grp, curve
 
@@ -410,7 +412,7 @@ class S3(_Base):
                                             r"V(s_{t+1})": GREEN, r"V(s_t)": MUTED})
         formula.set_width(6.2)
         lDelta = t("这一步的意外", 40, YELL, "BOLD")
-        cF = _card("现实比预期好多少：实际奖励，加打折的未来，减出发前的估值", 6.4, 3.0,
+        cF = _card("现实比预期好多少：\n实际奖励，\n加打折的未来，\n减出发前的估值", 6.6, 3.0,
                    YELL, WHITE, 30, CARD_FILL, "BOLD")
         page1 = page_stack(head, formula, lDelta, cF, buff=0.95)
         layout_page(page1)
@@ -422,8 +424,9 @@ class S3(_Base):
         self.at_clip("S3-c03")
         self.play_scroll_unroll(cF, run_time=1.2)                                 # 5.71 -> 6.91
         self.at_clip("S3-c04")
-        self.camera_zoom_to(formula, run_time=0.8)                                # 10.09 -> 10.89
-        self.camera_zoom_to(run_time=0.8)                                         # 10.89 -> 11.69
+        # 公式宽 6.2，相机 0.6 推近会裁掉左右两端并让卡片压住字幕（QA 实测）；
+        # 改成 3% 呼吸，时长与原来的推近/拉回一致。
+        self.breathe(formula, scale=1.02, run_time=0.8, loops=2)                  # 10.09 -> 11.69
 
         # 页2：三个符号熟人（c05-c07）
         head2 = _head("三个符号全是熟人", 36)

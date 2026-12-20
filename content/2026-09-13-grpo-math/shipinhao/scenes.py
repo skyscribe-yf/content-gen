@@ -187,9 +187,9 @@ class S1(_Base):
         cPos = t("比组内平均好就是正，差就是负", 32, WHITE, "BOLD")
         cCritic1 = _card("critic：一格一格估", 6.4, 1.4, CYAN, WHITE, 30, CARD_FILL, "BOLD")
         cCritic2 = _card("走到这一步，还有多少希望", 6.4, 1.4, CYAN, WHITE, 30, CARD_FILL, "BOLD")
-        cBig = _card("它是一个和策略一样大的网络", 6.4, 1.3, MUTED, WHITE, 30, CARD_FILL, "BOLD")
+        cBig = _card("它是一个网络，\n和策略一样大", 6.4, 1.3, MUTED, WHITE, 30, CARD_FILL, "BOLD")
         cGrpo = _card("GRPO：看你在组里排第几", 6.4, 1.6, YELL, WHITE, 34, CARD_FILL, "BOLD")
-        page_auto(cPos, cCritic1, cCritic2, cBig, cGrpo)
+        page3 = page_auto(cPos, cCritic1, cCritic2, cBig, cGrpo)
 
         self.at_clip("S1-c07")
         self.play(FadeOut(head3), FadeOut(grid), FadeOut(cOk), FadeOut(cNo),
@@ -204,9 +204,12 @@ class S1(_Base):
         self.at_clip("S1-c11")
         self.play_scroll_unroll(cGrpo, run_time=1.0)                                # 33.23 -> 34.23
         self.wait(0.2)
-        self.emphasize(cGrpo, run_time=0.7)                                         # 34.43 -> 35.13
+        self.breathe(cGrpo, scale=1.03, run_time=0.7, loops=1)                      # 34.43 -> 35.13
         self.wait(0.3)
-        self.camera_zoom_to(cGrpo, scale=0.6, run_time=0.8)                         # 35.43 -> 36.23
+        # 推近整页而不是单卡：0.6 单卡特写会裁掉上方卡片，footer 还会压住字幕；
+        # 0.9 保留全部卡片，镜头上移 0.4u 给底部字幕留白，footer 同步淡出。
+        self.play(self.camera.frame.animate.scale(0.9).move_to(page3.get_center() + DOWN * 0.4),
+                  f.animate.set_opacity(0), run_time=0.8)                           # 35.43 -> 36.23
         self.wait(2.42)                                                             # -> 38.65
 
         # 页4：结尾悬念（c12-c13）
@@ -216,7 +219,8 @@ class S1(_Base):
         page_auto(cPure, cWall)
 
         self.at_clip("S1-c12")
-        self.camera_zoom_to(run_time=0.7)                                           # 38.85 -> 39.55
+        self.play(self.camera.frame.animate.set(width=FW, height=FH).move_to(ORIGIN),
+                  f.animate.set_opacity(1), run_time=0.7)                           # 38.85 -> 39.55
         self.play(FadeOut(cPos), FadeOut(cCritic1), FadeOut(cCritic2), FadeOut(cBig),
                   FadeOut(cGrpo), type_in(cPure, run_time=0.8), run_time=0.8)       # 39.55 -> 40.35
         self.at_clip("S1-c13")
@@ -579,7 +583,7 @@ class S5(_Base):
                          CARD_FILL, "BOLD")
         cFix = _card("优势 = r 减均值\n归一分母换成固定常数", 6.6, 1.6, GREEN, WHITE, 32,
                      CARD_FILL, "BOLD")
-        page1 = page_auto(head1, cGrpoObj)
+        page1 = page_auto(head1, cGrpoObj, buff=0.8)
 
         self.at_clip("S5-c01")
         self.play(type_in(head1, run_time=0.9), run_time=0.9)                       # 0.00 -> 0.90
