@@ -1,6 +1,6 @@
 ---
 name: manim-article-video
-description: 根据公众号文章（weixin.md）素材生成 Manim 动画风格的微信视频号成品——分镜脚本、配音（可选 MiniMax 克隆 TTS 整段生成，或作者口播逐段录音）、Manim 竖屏动画场景、一键构建（mux 配音 + 溶解转场拼接 + 黄色字幕烧录 + 品牌尾卡）。Use when user mentions "视频号", "微信视频", "Manim 动画", "manim 风格视频", "给文章做视频", "shipinhao", 或要求把某篇文章做成动画视频。
+description: "用 Manim 把 weixin.md 做成视频号成品（分镜、配音、竖屏动画、字幕、尾卡）/ 视频号 / manim 动画。"
 version: 2.1.0
 metadata:
   openclaw:
@@ -60,15 +60,13 @@ metadata:
 
 ### 质量检查环节（硬性，Step 6 渲染后 + Step 8 构建后各一次）
 
-渲染完成和 build 完成**都必须派 `.pi/agents/manim-qa-reviewer` subagent 跑质量检查**，逐项过 [docs/qa-checklist.md](docs/qa-checklist.md)（A 组 20 项渲染后检查 + B 组 8 项成片检查）。QA 输出 PASS/FAIL + 证据；**任一项 FAIL → 修复 → 重渲染 → 重跑 QA，全 PASS 才能宣称完成**。QA 不通过就交付 = 用户时间轴反馈事故（S7 残影 5s、弧线穿圆 3009 像素）的直接根因。
+渲染完成和 build 完成**都必须派 `.pi/agents/manim-qa-reviewer` QA agent（Paseo `mcp__paseo__create_agent`）跑质量检查**，逐项过 [docs/qa-checklist.md](docs/qa-checklist.md)（A 组 20 项渲染后检查 + B 组 8 项成片检查）。QA 输出 PASS/FAIL + 证据；**任一项 FAIL → 修复 → 重渲染 → 重跑 QA，全 PASS 才能宣称完成**。QA 不通过就交付 = 用户时间轴反馈事故（S7 残影 5s、弧线穿圆 3009 像素）的直接根因。
 
 ```bash
-# 主 agent 派 QA（渲染后）：
-subagent(agent="manim-qa-reviewer", task="QA 检查 <shipinhao目录> 渲染产物（A 组）")
-# 主 agent 派 QA（构建后）：
-subagent(agent="manim-qa-reviewer", task="QA 检查 <shipinhao目录> 成品（B 组）")
-# ⚠️ manim-qa-reviewer 默认模型已固定为 ollama-cloud/deepseek-v4-flash:0731
-# （2026-08-19 用户拍板，.pi/agents/manim-qa-reviewer.md 已配），派发时无需显式传 model
+# 用 Paseo create_agent 派 QA（initialPrompt 内联 .pi/agents/manim-qa-reviewer.md 全文 + 任务）
+# 渲染后：QA 检查 <shipinhao目录> 渲染产物（A 组）
+# 构建后：QA 检查 <shipinhao目录> 成品（B 组）
+# ⚠️ QA agent profile 默认 ollama-cloud/deepseek-v4-flash:0731（2026-08-19 用户拍板）
 ```
 
 QA subagent 为 review-only（不改文件），发现的问题由主 agent 修复。

@@ -1,6 +1,6 @@
 ---
 name: post-zhihu
-description: Posts content to Zhihu (知乎) platform — article (专栏) or answer (回答). Handles LaTeX formula preservation, WeChat→Zhihu link replacement, and automated CDP paste into Zhihu WYSIWYG editor. Use when user mentions "发布知乎", "post to zhihu", "知乎专栏", "知乎回答", or "知乎发布".
+description: "发布知乎专栏/回答（LaTeX 保留、微信链接替换、CDP 粘贴）/ post to zhihu / 知乎发布。"
 version: 1.0.0
 metadata:
   openclaw:

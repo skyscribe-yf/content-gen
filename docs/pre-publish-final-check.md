@@ -135,13 +135,14 @@
 - 事故记录（2026-10-09，Pi Durable 篇）：先渲染成 HTML 再发，草稿箱里的版本不是 mdnice 样式，已重发修正并删除旧稿。
 - 手机可读性规则固化在 `md-to-wechat.ts`：正文 16px、行高 1.85、段间距 14px、`ol/ul` 左缩进归零（修参考文献左侧空白）、`li` 加 4px、代码块 `pre-wrap` 不横滚 + 13px。改主题后需复核这些正则是否仍匹配。
 
-## 12. 发布后回填三处（缺一不可）
+## 12. 发布后回填四处（缺一不可）
 
-作者确认已发布（供链接）后，**三处**必须同步，禁止只改 frontmatter：
+作者确认已发布（供链接）后，**四处**必须同步，禁止只改 frontmatter：
 
 1. `weixin.md` frontmatter `wechatUrl` = 真实 URL；**title 同步为后台 msg_title**（发布时作者可能改过标题）
 2. 台账（主源）：`python3 scripts/schedule.py set <slug> --status published --published-date <日期> --wechat-url <url>`——条目自动迁入 `published.json`、计数自动重算；**禁止手改 `draft-status.yaml`**（生成视图）
 3. `branding/style-corpus/wechat-published-index.json` 首行追加 `{title: 后台 msg_title, url}`（内链检索源）
+4. **正文回拉**：从 mp 文章 URL 抓取线上正文，与本地 `weixin.md` 逐段比对；作者在后台改过的文字/图片说明以线上为准，**覆盖本地 `weixin.md`**（保留本地短链形式）；差异摘要写入 `docs/wechat-data-insights.md` 本轮记录。只同步本地镜像，不修改已发布线上文章。
 
 存草稿箱时对应翻 `draft_saved`：`set <slug> --status draft_saved --draft-media-id <media_id>`。
 
@@ -161,5 +162,5 @@
 | 9 | 叙事闭环 | 开头痛点 → 正文解答 → 结尾阶段结论 + 开放问题 = 同一条逻辑线 |
 | 10 | 长句拆分 | 单句 ≤60 汉字，超长句已拆分（豁免：digest/参考资料/合集导航） |
 | 11 | 发布入口 | 交 `weixin.md`（走 mdnice），禁预渲染 HTML；mdnice 管线内已含手机可读性规则 |
-| 12 | 发布后回填三处 | frontmatter `wechatUrl` + 台账 `schedule.py set --status published` + branding index 首行；存箱时翻 `draft_saved` + media_id |
+| 12 | 发布后回填四处 | frontmatter `wechatUrl` + 台账 `schedule.py set --status published` + branding index 首行 + 后台正文回拉覆盖本地 `weixin.md`；存箱时翻 `draft_saved` + media_id |
 | 13 | 主流程原稿冻结/annotation 清零 | `raw.md` 存在且 md5 与 `quality_check.json` 的 `raw_md5` 一致（`raw_stage.py verify`）；全文无 `<!-- my annotation` 残留（`annotations.py check` + `quality_check.py`） |

@@ -49,7 +49,7 @@ loop:
 
 ## 每轮派发：4 个并行只读 lane
 
-一条 `subagent({ workflow: "parallel", args: { tasks: [...] } })` 并发派 4 个命名 agent；等全部完成通知，禁轮询。Paseo 会话按 AGENTS.md 路由表派（只读审查走「只读调查」行：免费档并发 4 OK，CMD 档先跑 `~/.local/bin/cmd-window-check`；改写 lane 走 coding 档），任务书照用本规。
+一条 `mcp__paseo__create_agent` × 4（并行逐个创建，等完成通知；禁轮询）并发派 4 个只读 lane；Paseo 会话按 AGENTS.md 路由表派（只读审查走「只读调查」行：免费档并发 4 OK，CMD 档先跑 `~/.local/bin/cmd-window-check`；改写 lane 走 coding 档），任务书内联对应 `.agents/agents/ai-flavor-*.md` 提示词模板全文 + 本规。
 
 | lane | agent 定义 | 维度 | 关键判据 | id 前缀 |
 |---|---|---|---|---|
@@ -62,22 +62,20 @@ loop:
 
 派发示例（照抄改路径即可）：
 
-```js
-subagent({ workflow: "parallel", args: { tasks: [
-  { agent: "ai-flavor-structure", task: "审查 content/2026-11-20-memory-curse；第 1 轮。分支 auto；原声边界：quality_check.json 的 slots + 【作者填入】占位符（共 7 处）。作者风格 profile：<R0 产物全文>。首轮无上一轮 findings。" },
-  { agent: "ai-flavor-lexicon",  task: "同上（lane 任务书一致，维度=塑料翻译腔词汇）" },
-  { agent: "ai-flavor-rhythm",   task: "同上（lane 任务书一致，维度=句式长短套路，对照 profile）" },
-  { agent: "ai-flavor-language", task: "同上（lane 任务书一致，维度=中英混杂与表达卫生）" },
-]}})
-```
+派发示例（每个 lane 一次 `mcp__paseo__create_agent`，`initialPrompt` = 对应 agent 定义全文 + 任务书）：
 
-改写 lane 串行单派（`async: true` + 完成通知）：
+- `ai-flavor-structure`：`审查 content/2026-11-20-memory-curse；第 1 轮。分支 auto；原声边界：quality_check.json 的 slots + 【作者填入】占位符（共 7 处）。作者风格 profile：<R0 产物全文>。首轮无上一轮 findings。`
+- `ai-flavor-lexicon`：任务书相同，维度=塑料翻译腔词汇
+- `ai-flavor-rhythm`：任务书相同，维度=句式长短套路（对照 profile）
+- `ai-flavor-language`：任务书相同，维度=中英混杂与表达卫生
+
+改写 lane 串行单派（等上轮 4 lane 汇总后再派，等完成通知）：
 
 ```js
-subagent({ agent: "ai-flavor-rewriter", task: "改写 content/2026-11-20-memory-curse；第 1 轮。分支 auto。当前版 weixin.md 全文：<全文>。本轮 findings（FAIL 必改，WARN 可改）：<四 lane 汇总>。上轮改写报告：无（首轮）。作者风格 profile：<全文>。原声边界：slots 清单 + 【作者填入】×7。" })
+mcp__paseo__create_agent({ title: "ai-flavor-rewriter", initialPrompt: "改写 content/2026-11-20-memory-curse；第 1 轮。分支 auto。当前版 weixin.md 全文：<全文>。本轮 findings（FAIL 必改，WARN 可改）：<四 lane 汇总>。上轮改写报告：无（首轮）。作者风格 profile：<全文>。原声边界：slots 清单 + 【作者填入】×7。" })
 ```
 
-**lane 失败处理**：空回传/超时 → `subagent({ action: "resume", id, message })` 重派一次；仍失败 → 记「本项第 N 轮未审」进汇总，不阻塞循环，终局由 `article-reviewer` 兜底。
+**lane 失败处理**：空回传/超时 → `mcp__paseo__send_agent_prompt` 回同一 agent 重试一次；仍失败 → 记「本项第 N 轮未审」进汇总，不阻塞循环，终局由 `article-reviewer` 兜底。
 
 ## 改写：ai-flavor-rewriter（零工具纯文本 lane）
 
@@ -98,9 +96,9 @@ python3 scripts/ai_flavor_gate.py .grill/<slug>-weixin-pre-aiflavor-rN.md conten
 ## orchestrator 纪律（硬约束）
 
 - **禁自己写/改正文任何句子；禁自己评审；禁「顺手修」**。本阶段所有文字修改只经由 `ai-flavor-rewriter`。这是 2026-11-15 作者明确要求：orchestrator 只做协调（派发、汇总、备份、跑脚本、落盘回传、决定继续/停止）。
-- 只允许的动作：读文件、派发/收集 subagent、跑脚本（`style_profile.py` / `hot_articles.py` / `ai_flavor_gate.py`）、备份、把回传代码块落盘、写 `.grill/` 汇总。
+- 只允许的动作：读文件、派发/收集 agent（Paseo）、跑脚本（`style_profile.py` / `hot_articles.py` / `ai_flavor_gate.py`）、备份、把回传代码块落盘、写 `.grill/` 汇总。
 - 门禁 FAIL 不当场修；lane 失败不代审。
-- rewriter 连续 2 回传不达标（同 run resume 带更紧指令重试 1 次后仍不行）→ 循环退出记「未收敛」，剩余 findings 交作者，禁无限循环烧 token。
+- rewriter 连续 2 回传不达标（同 agent 用 `mcp__paseo__send_agent_prompt` 带更紧指令重试 1 次后仍不行）→ 循环退出记「未收敛」，剩余 findings 交作者，禁无限循环烧 token。
 
 ## 产物与留痕
 

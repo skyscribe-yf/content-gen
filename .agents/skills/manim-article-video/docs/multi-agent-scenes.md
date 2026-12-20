@@ -12,7 +12,7 @@
 
 ## 硬约束（用户拍板 2026-08-15）
 
-- **最多 4 个并行 writer**（机器 16 核，更多会互相拖慢 + subagent 并发上限）
+- **最多 4 个并行 writer**（机器 16 核，更多会互相拖慢 + Paseo agent 并发上限）
 - **writer 只写代码，不渲染**——渲染留到主 agent 合并后统一做（避免 9 份各自渲染的 media 冲突 + 重复劳动）
 - **review-fix 循环里 reviewer 只读不改**（保持独立），修复按「全局/局部」分类分发
 
@@ -49,22 +49,7 @@ writer 任务要点（写进 task）：
 - **自验只做语法**，不渲染：`python3 -c "import ast; ast.parse(open('scenes_parts/S{n}.py').read())"` 通过即交付
 - 产出路径：`content/<日期>-<主题>/shipinhao/scenes_parts/S{n}.py`
 
-并行调度（pi-subagents `runs.all`，分批 4）：
-```javascript
-// workflowScript 示例：9 场景分 3 批，每批 4 并行
-const scenes = ["S1","S2","S3","S4","S5","S6","S7","S8","S9"];
-const batches = []; for (let i=0; i<scenes.length; i+=4) batches.push(scenes.slice(i,i+4));
-const outputs = {};
-for (const batch of batches) {
-  const res = await runs.all(batch.map(k => ({
-    key: k, agent: "worker",
-    task: <契约包模板填入 k 对应的锚点表/storyboard 行>,
-  })));
-  Object.assign(outputs, res);  // 串行批次间，批内并行
-}
-return outputs;
-```
-> worker agent 须先 `subagent({action:"list"})` 确认可执行；writer 用通用 worker 即可（任务自含契约，不依赖 manim 专长 agent）。
+并行调度（Paseo，分批 ≤4）：每个 writer 用一次 `mcp__paseo__create_agent`，`initialPrompt` 内联契约包 + 对应场景任务，任务里写明只写 `scenes_parts/S{n}.py`；等本批全部完成通知后再开下一批，禁轮询。writer 可用通用 profile（任务自含契约，不依赖 manim 专长 agent）。
 
 ### 阶段 2：主 agent 合并 + 全量 -ql 渲染 + 抽帧（串行）
 
@@ -75,14 +60,14 @@ return outputs;
 
 ### 阶段 3：派 manim-qa-reviewer（review-only）
 
-派 `.pi/agents/manim-qa-reviewer` 对 -ql 渲染产物 + scenes.py 做 A 组检查 + **跨场景一致性检查**（见下方 A17）。reviewer **不改文件**，输出结构化问题清单：`文件:行号 + 问题 + 修复建议 + 全局/局部标记`。
+派 `.pi/agents/manim-qa-reviewer` QA agent（Paseo `mcp__paseo__create_agent`，initialPrompt 内联模板全文 + 任务）对 -ql 渲染产物 + scenes.py 做 A 组检查 + **跨场景一致性检查**（见下方 A17）。reviewer **不改文件**，输出结构化问题清单：`文件:行号 + 问题 + 修复建议 + 全局/局部标记`。
 
 ### 阶段 4：修复循环（上限 2 轮，防震荡）
 
 主 agent 拿到问题清单后**先分类**：
 
 - **全局问题**（helpers 缺功能 / 规范理解偏差 / 多场景同款 bug）→ 主 agent 统一修（改 helpers 或统一指令），避免 9 个 writer 各修各的重复劳动
-- **局部问题**（某场景独有）→ 按场景分发回**对应 writer** 修（writer 上下文还在、各改各的无文件冲突），并行 ≤4
+- **局部问题**（某场景独有）→ 按场景分发回**对应 writer**（用 `mcp__paseo__send_agent_prompt` 回同一 agent 修；上下文还在、各改各的无文件冲突），并行 ≤4
 - 修完 → 主 agent 合并 → 重渲染 -ql → 重派 reviewer
 - **终止**：全 PASS 进阶段 5；**2 轮后仍有 FAIL** → 主 agent 接管收尾（不再甩给 writer，防 review-writer 互相甩锅震荡）
 

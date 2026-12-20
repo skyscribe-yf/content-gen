@@ -1,6 +1,6 @@
 ---
 name: handwritten-draft-to-wechat
-description: Use when 作者要手写全文直出公众号——建 draft.md、VS Code 静默手写、作者说「好了」后 AI 依次跑润色/AI 味审查改写循环/查事实/补公式/配图/事实查验（作者裁决）/质量审查/封面/存草稿箱；或用户提到「手写稿」「draft.md 直出」「我写好了」这类写文章方式。本 skill 是 AGENTS.md 写作流程的「手写稿直出」分支，与 grill-me（大纲成稿）和 raw-material-to-wechat-draft（素材直出）并列：素材即全文原稿，作者手写完成才触发 AI。
+description: "手写稿直出：作者手写 draft.md，AI 润色/查事实/配图/质检/封面/存草稿箱；用于「手写稿」「draft.md 直出」「我写好了」。"
 ---
 
 # 手写稿直出公众号草稿
@@ -24,7 +24,7 @@ description: Use when 作者要手写全文直出公众号——建 draft.md、V
 11. **质量审查必派**：weixin.md 第一版完成后派命名 agent **`article-reviewer`**（`async: true` + 完成通知），findings 落盘 `.grill/<slug>-review.md`，主 agent 按 findings 修完才进封面。
 12. **作者编辑门禁（存草稿箱前）**：`scripts/precheck_and_open.sh` 两轮（打开 VS Code 等作者 → `--no-open` 复检），通过或作者明确豁免才存草稿。详见 AGENTS.md「发布硬门禁」。
 13. **只存草稿，禁止直接发布**：走 `baoyu-post-to-wechat` 的 `--submit`（浏览器保存草稿）或 API `draft/add`，不触发群发；存草稿前复校验 draft.md 与阶段 0 记录的 md5 一致（作者原稿未被管线改动）；发布后第一时间回填 frontmatter `wechatUrl`。
-14. **成稿必派 subagent**：`weixin.md` **初版**由命名 agent **`weixin-writer`**（`.agents/agents/weixin-writer.md`；`gemini-web/gemini-auto` + thinking `medium`，**零工具纯文本 lane**）生成——**材料全内联**：main 派发前把 `draft.md` 全文、md5 基线、待补充清单、作者豁免全部贴进 task；main agent 只收稿落盘、替换热门文章占位行、复核、补 `quality_check.json` 与跑后续门禁，禁自己从零写正文。
+14. **成稿必派命名 agent**：`weixin.md` **初版**由命名 agent **`weixin-writer`**（`.agents/agents/weixin-writer.md` 提示词模板 + Paseo `mcp__paseo__create_agent`；`gemini-web/gemini-auto` + thinking `medium`，**零工具纯文本 lane**）生成——**材料全内联**：main 派发前把 `draft.md` 全文、md5 基线、待补充清单、作者豁免全部贴进 task；main agent 只收稿落盘、替换热门文章占位行、复核、补 `quality_check.json` 与跑后续门禁，禁自己从零写正文。
 
 ## 工作流
 
@@ -111,10 +111,11 @@ draft.md 冻结不动；成稿写 `weixin.md`（唯一发布基准）。
 1. `bash scripts/precheck_and_open.sh <目录>`——机器质检 + 打开 VS Code 定位 weixin.md，MPE 预览随文件弹出。**AI 停在这里等作者改**，不催、不代改。
 2. 作者改完 → `bash scripts/precheck_and_open.sh <目录> --no-open`——终检（FAIL 项由作者改稿产生的由作者拍板）。
 3. 终检通过（或作者明确豁免）→ 复校验 draft.md md5 与阶段 0 记录一致（作者原稿未被管线改动）→ `baoyu-post-to-wechat` 存草稿箱（grace + blue）→ **台账条目翻 `draft_saved` + 记 media_id**：`python3 scripts/schedule.py set <slug> --status draft_saved --draft-media-id <media_id>`。**只存草稿，不发布。**
-4. 作者确认已发布（供链接）→ 三处回填 + 一次核验：
+4. 作者确认已发布（供链接）→ 四处回填 + 一次核验：
    - `weixin.md` frontmatter `wechatUrl` = 真实 URL；**title 同步为后台 msg_title**（发布时作者可能改过标题，如 GB300 篇多了个「吗」）
    - 台账：`python3 scripts/schedule.py set <slug> --status published --published-date <日期> --wechat-url <url>`（条目自动迁入 published.json，meta 计数自动重算）
    - `branding/style-corpus/wechat-published-index.json` 首行追加 `{title: 后台 msg_title, url}`（内链检索源）
+   - 正文回拉：从 mp URL 抓取线上正文，与本地 `weixin.md` 逐段比对；后台改动的文字/图片说明以线上为准覆盖本地（保留本地短链形式），差异摘要写入 `docs/wechat-data-insights.md` 本轮记录（详规 `docs/pre-publish-final-check.md` §12）
    - 跑 `python3 scripts/verify_published_urls.py --slug <slug>` 核验 URL 有效且页面 msg_title 与台账一致
 
 ## 输出约定

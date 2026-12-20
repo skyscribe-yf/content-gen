@@ -1,6 +1,6 @@
 ---
 name: gemini-video-to-shipinhao
-description: 把 Gemini Notebook（NotebookLM）生成的视频加工成视频号成品——MiMo ASR 生成字幕、对照公众号文章校对、自动检测并去除 Gemini logo、烧录黄色字幕、自动探测并替换片尾品牌页为关注卡。Use when user mentions "视频号", "gemini 视频", "notebooklm 视频", "去 logo", "给视频加字幕", "片尾", "shipinhao".
+description: "把 Gemini Notebook 视频加工成视频号成品：ASR 字幕、校字、去 logo、烧录黄字幕、尾卡。用于 视频号 / gemini 视频 / 去 logo."
 version: 2.0.0
 metadata:
   openclaw:

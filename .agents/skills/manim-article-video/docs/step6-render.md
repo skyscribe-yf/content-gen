@@ -13,7 +13,7 @@ python3 -m manim render -qm --disable_caching scenes.py S1 S2 S3 S4 S5 S6 S7 S8
 
 ## 渲染后 → 派 manim-qa-reviewer
 
-渲染完成（及 build 完成）后，**必须派 `.pi/agents/manim-qa-reviewer` subagent 跑质量检查**，逐项过 `docs/qa-checklist.md` 的检查单（每项都是事故换来的，勿跳）。**宣称完成前必须跑完**，用户时间轴反馈大多是这里漏查：
+渲染完成（及 build 完成）后，**必须派 `.pi/agents/manim-qa-reviewer` QA agent（Paseo `mcp__paseo__create_agent`，initialPrompt 内联模板全文 + 任务）跑质量检查**，逐项过 `docs/qa-checklist.md` 的检查单（每项都是事故换来的，勿跳）。**宣称完成前必须跑完**，用户时间轴反馈大多是这里漏查：
 
 ```bash
 # 渲染后：检查 build_SN.mp4 无字幕帧 + scenes.py 代码审查（布局/重叠/FadeOut/像素贴边/弧线穿圆）

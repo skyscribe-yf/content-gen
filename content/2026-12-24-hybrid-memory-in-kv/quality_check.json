@@ -1,0 +1,229 @@
+{
+  "raw_md5": "23a06f850996eb980f4dc3de5f631d2d",
+  "arxiv": "arXiv:2612.23920v1",
+  "body_min": 2950,
+  "body_max": 3150,
+  "all_max": 3400,
+  "min_images": 5,
+  "title_checks": [
+    {
+      "text": "换掉最终状态",
+      "label": "标题反差前半句"
+    },
+    {
+      "text": "答案一个都没变",
+      "label": "标题反差后半句"
+    },
+    {
+      "text": "KV",
+      "label": "标题落点"
+    }
+  ],
+  "body_checks": [
+    {
+      "text": "0%",
+      "label": "query 换 state 翻转率"
+    },
+    {
+      "text": "99–100%",
+      "label": "query 换 KV 翻转率"
+    },
+    {
+      "text": "prefill 阶段如果用反事实替换 recurrent 块的贡献，答案翻转率达到 **100%**",
+      "label": "prefill recurrent 贡献 100%"
+    },
+    {
+      "text": "70–93%",
+      "label": "KV*-only margin shift"
+    },
+    {
+      "text": "96–100%",
+      "label": "KV*-only source preference"
+    },
+    {
+      "text": "93.7–100%",
+      "label": "8k 外推输出转移"
+    },
+    {
+      "text": "84–93%",
+      "label": "局部编辑恢复率"
+    },
+    {
+      "text": "14–17%",
+      "label": "最深 4 层 INT2 EM"
+    },
+    {
+      "text": "96–99%",
+      "label": "保 answer span EM"
+    },
+    {
+      "text": "79–86%",
+      "label": "证据 token 复现比例"
+    },
+    {
+      "text": "70–80%",
+      "label": "Afendulev 语言保留"
+    },
+    {
+      "text": "6.8",
+      "label": "35B state swap logit 移动"
+    },
+    {
+      "text": "15.5",
+      "label": "35B KV swap logit 移动"
+    },
+    {
+      "text": "21.6",
+      "label": "macro-block 1 logits"
+    },
+    {
+      "text": "0.11",
+      "label": "d≤12 ≤0.11 logits"
+    },
+    {
+      "text": "0.29",
+      "label": "MoE R_S"
+    },
+    {
+      "text": "0.67",
+      "label": "Nemotron-30B C_KV"
+    },
+    {
+      "text": "11%",
+      "label": "Nemotron-30B state swap 翻转"
+    },
+    {
+      "text": "0.34–0.36",
+      "label": "9B 两跳 R_S"
+    },
+    {
+      "text": "0.44–0.46",
+      "label": "27B 两跳 R_S"
+    },
+    {
+      "text": "0.10",
+      "label": "再补 2k token 后 9B R_S"
+    },
+    {
+      "text": "τ=3",
+      "label": "clean-correct 过滤阈值"
+    },
+    {
+      "text": "n=180–183",
+      "label": "INT2 测试段落数"
+    }
+  ],
+  "numbers": [
+    "2612.23920",
+    "2609.04434",
+    "2612.21548",
+    "99–100%",
+    "70–93%",
+    "96–100%",
+    "93.7–100%",
+    "84–93%",
+    "14–17%",
+    "29–85%",
+    "96–99%",
+    "6–12%",
+    "79–86%",
+    "70–80%",
+    "6–7%",
+    "2.5–3.1%",
+    "97–100%",
+    "6.8",
+    "15.5",
+    "21.6",
+    "0.11",
+    "0.29",
+    "0.67",
+    "0.34–0.36",
+    "0.44–0.46",
+    "0.10",
+    "0.07–0.12",
+    "60–300",
+    "60–120",
+    "τ=3",
+    "0.1875/0.125",
+    "n=180–183",
+    "4+1"
+  ],
+  "terms": [
+    "Qwen3.5",
+    "Qwen3.6",
+    "GDN",
+    "Mamba-2",
+    "Nemotron",
+    "MoE",
+    "KV cache",
+    "recurrent state",
+    "prefill",
+    "query",
+    "softmax",
+    "macro-block",
+    "SQuAD",
+    "INT2",
+    "BF16",
+    "Compute-Commit-Retrieve"
+  ],
+  "extra_terms": [
+    "linear_attention",
+    "grouped INT2",
+    "state swap",
+    "KV swap"
+  ],
+  "links": [
+    {
+      "id": "blwd2MuVgBQGoa-1ygPGaA",
+      "label": "内链：线性注意力机制全是弯路吗"
+    },
+    {
+      "id": "EnVnjRHiayScK5ma7p1_EQ",
+      "label": "内链：KV 证据链篇"
+    },
+    {
+      "id": "7BdQlueJrRJ5f-x3v_2VqA",
+      "label": "内链：四家架构 KV 篇"
+    },
+    {
+      "id": "_RR5LLWgjGNm-qXdSdnAGA",
+      "label": "内链：Kimi K3 KDA 篇"
+    },
+    {
+      "id": "-HsyBLaeVzpJF2Woawd7xA",
+      "label": "内链：GLM-5.4 循环篇"
+    },
+    {
+      "id": "9m_vkJpWr__Ce7JJQYOyIQ",
+      "label": "内链：MiniMax 稀疏篇"
+    }
+  ],
+  "banned": [
+    "首次提出",
+    "厂商参与",
+    "可以砍掉 recurrent",
+    "全部记忆都在 KV",
+    "线上加速实测",
+    "待发布"
+  ],
+  "exempt": [
+    "篇幅",
+    "长句",
+    "段落超长"
+  ],
+  "slots": [
+    "假设一个 3:1 的混合模型（每 4 层包含 3 层线性或循环状态层、1 层全注意力层），在读完一段上下文准备作答时，每处理一个 token 都会同时更新 recurrent state 与 KV cache。当模型真正回答问题时，答案究竟藏在哪一份记忆里？",
+    "Princeton 团队的一组反事实干预给出了极为鲜明的对照：在 query 阶段把最终 recurrent state 换掉，答案翻转率是 **0%**；改成在 query 阶段换 KV cache，答案翻转率跳到 **99–100%**。",
+    "记忆分工的关键不在于“存在哪”，而在于“谁在 prefill 阶段写、谁在 query 阶段读”——即本文探讨的一篇论文所提出的 **Compute-Commit-Retrieve**。",
+    "论文明确指出，query 阶段 state-swap 效应小，不能作为丢弃 recurrent state 或砍掉 recurrent 层的理由——它正是 prefill 阶段把信息写进 KV 的来源。",
+    "既然前面已确认了，答案就藏在某些深层次attention块的KV上，作者就换个手段，把这些KV使用极低比特做量化，效果仍然差异明显。这里用EM表示完全匹配的Exactly match：",
+    "所以也不宜对这个结果欢欣鼓舞，如果你不知道对应的关键位置，想着靠这种定向保留来节省显存，恐怕你得失望了。真实的复杂场景里面，压根就不知道答案对应的token位置在哪里。",
+    "评估多记忆系统应关注因果与“写入—读取”时序，结合证据 token、深层 KV value 与 MoE/多跳例外分析，不宜直接把离线精度等同于线上加速，也不应该单纯是因为query 阶段 state swap没有看到效果，就断然否定 recurrent的价值。",
+    "关于循环注意力架构与传统的注意力机制的可解释性研究，还有多少秘密等待好奇的大脑去挖掘？果然理解还是非常困难的事情，尤其对于小的可怜的人类脑容量来说，路漫且长。",
+    "KV 里 key 负责寻址、value 存内容；只更改 key 几乎没有什么变化（**−0.14–0.02**），只修改 value 与整对一起修改接近。",
+    "回到开头所说的结论，3:1 混合模型在 query 阶段换 state 几乎无翻转、换 KV 答案几乎完全翻转，是因为 recurrent 在 prefill 阶段已完成计算并写入 KV（prefill 换 recurrent 块翻 **100%**）。",
+    "需要留意的是，Qwen 的一个 residual block（残差块）含 token 混合的 mixer（GDN/attention）与 FFN 两个子层，论文替换的是整块，未隔离 mixer，归因分析，仅仅到 block 级别。"
+  ],
+  "slots_note": "从 raw.md 抽取作者原稿 11 段（开头钩子/判断/异常焦虑/结论）；raw.md 全文逐字保留，仅修 2 处明显错别字、拆三连公式、统一 5 条内链为 Markdown 行内链接、删 3 条作者工作流注释、补 1 条循环/线性注意力前文链接与参考资料节。 尾部 CTA（「如果这篇对你有用，点赞、收藏一下…」）为 AI 补的一句，author-reviewer 记录在案（机器门禁要求点赞/收藏引导），待作者 annotation 轮确认。",
+  "exempt_note": "作者 raw.md 正文约 3081 汉字，篇幅豁免；长句/超长段来自作者原稿，按原声保留豁免。"
+}

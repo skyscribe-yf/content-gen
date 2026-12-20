@@ -2,6 +2,8 @@
 
 `AGENTS.md` §7 只列脚本名；这里放完整参数与行为。脚本都在 `scripts/` 下，从仓库根目录跑。
 
+> 需要 numpy/matplotlib 的分析脚本：若当前 `python3` 缺这些包，用 `uv run --with numpy --with matplotlib python3 ...` 跑。
+
 | 脚本 | 用途 |
 |---|---|
 | `scripts/precheck_and_open.sh` | 机器质检 + 打开作者工作区（第一轮 `--skip-voice` 不管原声；`--no-open` 终检；`--published` 发布后回拉模式；含 `raw.md` md5 与 `my annotation` 残留门禁） |

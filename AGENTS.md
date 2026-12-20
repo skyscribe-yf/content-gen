@@ -1,6 +1,6 @@
 # AGENTS.md — 项目级 Agent 配置
 
-本文件 = **硬红线 + 任务路由表**，每次请求全量加载（目标 **≤9K 字**，超了就是写错了地方）。详细规则、历史数据、示例模板一律现查 `docs/` 对应文件；**禁止把细节抄回本文件**。找不到对应行 → 先看 `docs/` 索引，别猜路径。
+本文件 = **硬红线 + 任务路由表**，每次请求全量加载（目标 **≤9K 字**，超了即写错地方）。细则/历史数据/模板现查 `docs/` 对应文件；**禁抄细节回本文件**。找不到→先看 `docs/` 索引，别猜路径。
 
 ## 0. 任务路由表（动手前先定位）
 
@@ -28,19 +28,21 @@
 
 **Paseo 派发档位**（先 `paseo_list_profiles` 读 notes 再选）：正文润色 `Gemini`（`pi/google/gemini-4-hydrogen`）｜选题调研 `调研`（`codebuddy-code/hy4flash`）｜复审与润色 `文字工作者`（`codebuddy-code/mimo-v2.6-pro`）｜评审挑错 `CMD`（仅 Asia/Shanghai 00-09/12-14/18-24，先跑 `~/.local/bin/cmd-window-check`）｜只读调查 `免费`（`opencode/hy4-flash-free`）。**材料全内联进 initialPrompt**（零工具 lane 读不到文件），回传代码块、main 落盘。
 
+**Paseo 会话禁内置 `subagent`/`agent`；命名 agent 走 `mcp__paseo__create_agent`。**
+
 ## 1. 写作流程硬门禁
 
-- 起草大纲前**必须先调 grill-me skill** 与作者讨论；禁止 AI 单方面生成 `.grill/<slug>.md`
+- 起草大纲前**必须先调 grill-me skill** 与作者讨论；禁止 AI 单方面生成 `.grill/<slug>.md`。**无人值守例外**：仅 `公众号草稿撰写` 定时任务可跳过 grill-me，直接产 `.grill/<slug>.md` + outline/draft，标 `待人工处理`；不得进 raw/weixin/发布。
 - **主流程 `grill-draft`**（全链路 `docs/writing-flow.md`）。不可省的硬门禁：
   - `raw_stage.py snapshot` 冻结：正文 <500 字驳回、`raw.md` 已存在禁覆盖、`raw_md5` 写进 `quality_check.json`
   - `grill-raw` 出稿期 **`raw.md` 逐字保留**，AI 新增正文段落默认禁止；只有三种例外——开头钩子一句、公式图前后一句人话、硬断点一句
   - `slots` 从 `raw.md` 抽
   - **本分支不跑 AI 味自动改写循环**：风格由作者在 annotation 轮人工处理；reviewer 标出的 AI 味问题只记录、不改写
 - **旧自动成稿原声槽**（仅存量文章）：大纲末尾列槽（进稿 ≥5），作者 VS Code 填 `【作者填入】`；完整口径见 `docs/writing-flow.md`「旧自动成稿口径」，新稿不走此口径
-- 成稿必派 subagent：`draft.md`（`grill-draft`）与 `weixin.md`（`grill-raw`）初版一律由命名 agent **`weixin-writer`** 生成（Gemini Web auto / thinking medium，**零工具：材料全部内联进 task，agent 只回文本、不碰文件**），main 禁自己从零写正文。回传后 main 落盘 → 立即 `scripts/hot_articles.py --md --cited` 替换 `<!-- HOT_ARTICLES -->` 占位行 → 复核 frontmatter/篇幅/占位符/图片名 → 补 `quality_check.json`
+- 成稿必派命名 agent **`weixin-writer`**：`draft.md`（`grill-draft`）与 `weixin.md`（`grill-raw`）初版一律由它生成（Gemini Web auto / thinking medium，**零工具：材料全部内联进 task，agent 只回文本、不碰文件**），main 禁自己从零写正文。回传后 main 落盘 → 立即 `scripts/hot_articles.py --md --cited` 替换 `<!-- HOT_ARTICLES -->` 占位行 → 复核 frontmatter/篇幅/占位符/图片名 → 补 `quality_check.json`
 - 旧自动成稿/手写/素材分支随后**必须跑 AI 味并行审查+改写循环**（`docs/ai-flavor-review.md`：4 lane 审结构/词汇/节奏/表达 → `ai-flavor-rewriter` 改写 → 机械门禁，收敛或 3 轮上限；orchestrator 只派发汇总，禁自己写改正文），收敛后才派 `article-reviewer`
 - 排版硬规则：① 原声句禁加 ★ 前缀、禁套 blockquote，按正文段落直排；② 正文第一段禁标题开场（禁 `##` 起首、禁把标题抄成第一行）；③ **正文禁日式上下中括号**（U+300C/U+300D），引用强调一律用中文双引号 `“”`——这不是规范汉语（详规 `docs/article-quality-check.md` 12 节）
-- 正文 **~2000 字**（含尾部 ≤2500），紧凑优先不拉长
+- 正文 **~2000 字**（含尾部 ≤2500），紧凑优先不拉长；`grill-draft` 首版 `draft.md` 例外——术语/机制/公式/实验设置宁详勿略，不按 2000 字硬砍，`weixin.md` 仍按本口径
 - 动笔前必读爆款经验 `docs/viral-article-playbook.md`，标题/开头/结构逐项对照
 
 ## 2. 封面与配图红线
@@ -70,7 +72,7 @@
 - 成稿后必须过 `docs/article-quality-check.md` 全清单（19 项 + 发布后回拉第 20 项 `--published`）
 - 封面 `00-cover.png` 必须存在；图片与 `weixin.md` 同级、**无 `images/` 前缀**；目录名 = 发布日期（变更即重命名目录）
 - 发布入口必须交 `weixin.md` 走 mdnice 管线，**禁止预渲染 HTML 再发布**；主题双线固定 grace+blue（`.baoyu-skills` 两处 EXTEND.md，改主题两处同改）
-- 发布后第一时间把微信 URL 写进 frontmatter `wechatUrl`
+- 发布后第一时间把微信 URL 写进 frontmatter `wechatUrl`；并把后台正文改动**逐段回拉覆盖本地 `weixin.md`**（后台为准；见 pre-publish-final-check §12）
 
 → 9 项最终检查清单：`docs/pre-publish-final-check.md`；图片路径事故根因：`docs/wechat-image-path.md`
 
@@ -114,3 +116,8 @@
 `scripts/new-grill-draft-topic.sh`（建话题目录，**目录名 = 计划发布日**）· `scripts/precheck_and_open.sh`（质检 + 开稿；`--skip-voice` / `--no-open` / `--published`）· `scripts/quality_check.py` · `scripts/raw_stage.py snapshot\|verify` · `scripts/annotations.py list\|check` · `scripts/schedule.py` · `scripts/hot_articles.py --cited` · `scripts/check_cover.py` · `scripts/make_cover.py` · `scripts/yairouter_img.py` · `scripts/tietu_infographic.py` · `scripts/burn_shipinhao.py`（禁手拼 ffmpeg）· `scripts/wechat_audit_log.py` · `scripts/latest_cn_models.py`（现查各家最新国产模型与 config）
 
 → 完整参数与行为：`docs/scripts-reference.md`
+
+## 8. 任务收尾
+
+- 任务完成、作者未说不要时：`git add -A` → commit → `git push`，提交全部本地改动
+- 例外：生成物/本地产物不提交（`*.png`/`*.mp4`/`media/`/`.tmp/` 均已 ignore）

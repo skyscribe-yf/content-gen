@@ -1,6 +1,6 @@
 ---
 name: wechat-stats
-description: "Fetch and analyze WeChat Official Account (微信公众号) statistics. Supports two modes: API mode (requires verified service account) and Browser mode (QR code login, works for all account types). Use when user asks to '查看公众号数据', '分析公众号', 'wechat stats', '公众号后台数据', '运营数据', or '数据分析'."
+description: "读取微信公众号后台统计（API 或浏览器扫码登录）；用于 查看公众号数据/公众号后台数据/数据分析。"
 ---
 
 # WeChat Official Account Stats

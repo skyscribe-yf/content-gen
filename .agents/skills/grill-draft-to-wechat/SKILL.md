@@ -1,6 +1,6 @@
 ---
 name: grill-draft-to-wechat
-description: Use when 作者要走主写作流程：grill-me 选题 → AI 起草 draft.md → 作者在 VS Code 改稿生成 raw.md → AI 做质检/事实补全/配图 → 作者在 weixin.md 插 <!-- my annotation --> 做最后微调 → AI 应用标注 → 再次质检 → 存公众号草稿箱；或用户提到「主流程」「AI 起草我来改」「annotation 微调」这类写文章方式。本 skill 是 AGENTS.md 2026-12-05 主流程，取代旧「大纲 → weixin.md 原声槽」自动成稿；与手写稿直出、素材直出并列。
+description: "公众号主写作流程 grill-draft：grill-me 选题 → AI 起草 draft.md → 作者改稿 raw.md → annotation 微调 → 质检存草稿箱；用于「主流程」「AI 起草我来改」「annotation 微调」。"
 ---
 
 # grill 起草 → raw.md → annotation 微调 → 公众号草稿
@@ -16,8 +16,9 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 
 ## 硬性门禁（无例外）
 
-1. **grill-me 前置**：选题先派 `article-researcher` 拿 brief，再加载 grill-me 逐轮追问；`.grill/<slug>.md` 与 `.grill/<slug>-research.md` 都在手才写 `outline.md`。禁跳过 grill 直接起草。
+1. **grill-me 前置**：选题先派 `article-researcher` 拿 brief，再加载 grill-me 逐轮追问；`.grill/<slug>.md` 与 `.grill/<slug>-research.md` 都在手才写 `outline.md`。禁跳过 grill 直接起草。**无人值守例外**：仅 Paseo 定时任务 `公众号草稿撰写` 可跳过 grill-me，直接产 `.grill/<slug>.md` + `outline.md` + `draft.md`，标 `待人工处理`；不得进入 raw/weixin/发布。
 2. **AI 初稿必派 `weixin-writer`**：第一版 `draft.md` 由命名 agent `weixin-writer`（`.agents/agents/weixin-writer.md`，零工具纯文本 lane，分支 `grill-draft`）生成。main agent 只内联材料、收稿落盘、复核，**禁自己从零写正文**。
+2b. **深入论文解读稿的开篇释义**：文章若针对一篇论文做深入解读，开头钩子之后先集中解释读懂全文必需的主要术语与概念——概念本身、术语、数学公式、测试集与测试方法、消融/干预实验、论文的理论与外延，都讲清楚易懂，禁堆砌式生硬总结；`grill-draft` 首版整体**解释优先**：术语/机制/公式/实验设置宁详勿略，不按默认 2000 字硬砍。派 `weixin-writer`（分支 `grill-draft`）时把这条要求写进 task。
 3. **作者改稿期间 AI 静默**：打开 `draft.md` 后不催、不代写、不主动插话。作者说「好了」（或同义确认）之前不做任何管线动作。
 4. **raw.md 冻结**：收到「好了」先跑 `python3 scripts/raw_stage.py snapshot content/<目录>`——空稿（正文 <500 汉字）驳回继续等；`raw.md` 已存在时禁止覆盖，确需重做要作者明确确认后加 `--force`。`raw.md` 一旦生成，AI 禁改；终检用 `python3 scripts/raw_stage.py verify` 复核 md5。
 5. **成稿必派 `weixin-writer`（分支 `grill-raw`）**：`weixin.md` 初版基于 `raw.md` 生成，`raw.md` 全文逐字保留，只修明显错别字；AI 新增正文段落默认禁止，仅三种例外：① 开头钩子缺位只补一句；② 公式/图片前后一句人话解释；③ 作者原文有硬断点补一句。禁把口语改书面语、禁加总结段、禁专家式解读。**历史文章内链必须是 Markdown 行内链接 `[篇名](https://mp.weixin.qq.com/s/...)`，链接文字不加《》书名号；禁 `[《篇名》](URL)`、`《篇名》(URL)` 或裸 URL 堆叠**（main 收稿落盘后复核这一项）。
@@ -29,7 +30,7 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 11. **作者 annotation 轮**：第一轮全量机器质检通过后，用 `bash scripts/open_in_vscode.sh content/<目录>/weixin.md` 打开 VS Code + MPE 预览，**AI 停在这里等作者**。作者在文中就地插 `<!-- my annotation: ... -->`；AI 不催、不代改、不提前处理。
 12. **annotation 清零**：应用完所有标注后跑 `python3 scripts/annotations.py check content/<目录>/weixin.md`，必须为 0；再跑 `python3 scripts/raw_stage.py verify` 与 `bash scripts/precheck_and_open.sh content/<目录> --no-open`。任何一项 FAIL 不得存草稿箱。
 13. **作者标注是作者指令**：局部措辞/删改/顺序调整由 main agent 直接应用；需要整段新写或作者没给内容的，停下来问作者，禁编造第一人称或新观点。若标注改动了 slots 段落，按作者指令更新 `quality_check.json` 对应 slot 并留痕。
-14. **只存草稿，禁止直接发布**：走 `baoyu-post-to-wechat` 的 `--submit` / API `draft/add`（grace + blue），不触发群发。存箱后台账翻 `draft_saved` + `draft_media_id`；作者确认发布后再回填三处。
+14. **只存草稿，禁止直接发布**：走 `baoyu-post-to-wechat` 的 `--submit` / API `draft/add`（grace + blue），不触发群发。存箱后台账翻 `draft_saved` + `draft_media_id`；作者确认发布后再回填四处（含后台正文回拉覆盖本地，见 `docs/pre-publish-final-check.md` §12）。
 15. **作者随时说「继续」**：授权剩余阶段连跑，不再逐阶段停机汇报；但阶段 5 的 annotation 等待与存草稿前的终检两处仍必停。
 
 ## 工作流
@@ -43,7 +44,7 @@ description: Use when 作者要走主写作流程：grill-me 选题 → AI 起�
 
 ### 阶段 1 · AI 起草 draft.md
 
-1. 派 `weixin-writer`（分支 `grill-draft`），task 内联：目录、`slug`、标题要求、`outline.md` 全文、`.grill/<slug>.md` 全文、`.grill/<slug>-research.md` 全文、内链候选清单（标题 + 微信 URL）。**材料不内联 = 白派**（该 lane 零工具）。
+1. 派 `weixin-writer`（分支 `grill-draft`），task 内联：目录、`slug`、标题要求、`outline.md` 全文、`.grill/<slug>.md` 全文、`.grill/<slug>-research.md` 全文、内链候选清单（标题 + 微信 URL）。**材料不内联 = 白派**（该 lane 零工具）。若本篇是深入论文解读，task 里明确要求按「开篇释义」规则写（见硬性门禁 2b）。
 2. 收稿：从 output 的 markdown 代码块取全文落盘 `content/<目录>/draft.md`；复核 frontmatter、篇幅、段落层级、图片占位、`<!-- HOT_ARTICLES -->` 占位行。
 3. 打开给作者改：`bash scripts/open_in_vscode.sh content/<目录>/draft.md`。告诉作者：**直接在这份稿上改，改完说「好了」；不用管格式，AI 会在下一步补标题/公式/配图/尾部。**
 4. **静默等待**。作者问「这里写什么」只给方向提示，不给成句；禁催稿。

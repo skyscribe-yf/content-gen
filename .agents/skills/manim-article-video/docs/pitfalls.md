@@ -30,7 +30,7 @@
 28. 场景文件里复制粘贴工具函数 → 每篇各自演化、修 bug 漏改副本；用 `scripts/manim_helpers.py` + 模板（step5-scenes.md）
 29. 字幕时间轴用预估段长 → AAC padding 累积漂移 ~0.7s，后半段字幕早于画面；build 用 ffprobe 实际段长累计（step7-build.md）。⚠️ 段内也不能只用 pauses.json 重分文本：有 `tts/sentence-boundaries.json` 时必须优先逐句 start/end（见 42）
 30. 字幕硬切把英文/数字拆断（InstructGPT、1.3B、DeepSeekMath、77.9%）→ `split_long`/槽分配都按词边界切，英文/数字占比高的句子放宽到 30 字符；写完跑 build --self-test（step7-build.md）
-31. 渲染/build 后不派 QA subagent → 漏查事故直接到用户（S7 残影 5s、弧线穿圆）；必须跑 `manim-qa-reviewer`（qa-checklist.md）
+31. 渲染/build 后不派 QA agent → 漏查事故直接到用户（S7 残影 5s、弧线穿圆）；必须用 Paseo 派 `manim-qa-reviewer`（qa-checklist.md）
 32. 配音/录音未确认就设计动画 → 按预估时长排 at()，实际时长一变全部节点重排返工；**先声音后动画**：at() 必须按实测 VOICE_DUR + 字幕时间线（pauses.json / full.subtitle.json）逐条对应（step5-scenes.md 时序门禁）
 33. **emoji 当图标**（2026-08-15 实测）→ Manim 0.21 `Text(font="Noto Color Emoji")` 丢彩色字形（CBDT/CBLC 位图），渲染只剩汉字、👍📈⚙️全消失。禁用 emoji，需图标走概念图或自绘矢量原语（vividness.md）
 34. **manim 0.21 DecimalNumber 默认 MathTex**（2026-08-15）→ v0.21 起 DecimalNumber 默认 `mob_class=MathTex`，需 latex。**本机已装 texlive（latex 可用）**，但 `counter_value` 仍显式 `mob_class=Text` 规避依赖（数字用 Text 足够，环境波动不受影响）；升级 manim 先单场景 -ql 冒烟确认兼容。复杂公式可用 `MathTex` 渲染（已验证）

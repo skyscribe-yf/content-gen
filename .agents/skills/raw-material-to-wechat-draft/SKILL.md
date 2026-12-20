@@ -1,6 +1,6 @@
 ---
 name: raw-material-to-wechat-draft
-description: Use when 作者要新建话题并把想表达的内容以原始文本扔进来，让 AI 归纳整理、突出要点、生成配图后存公众号草稿箱；或用户提到「素材直出」「把我的素材整理成文章」「先建话题」这类写文章方式。本 skill 是 AGENTS.md 写作流程的「素材直出」分支，与 grill-me 不同：素材由作者提供，AI 不代拟观点。
+description: "素材直出：作者给原始素材，AI 整理要点、生成配图并存公众号草稿箱；用于「素材直出」「把我的素材整理成文章」。"
 ---
 
 # 素材直出公众号草稿
@@ -17,7 +17,7 @@ description: Use when 作者要新建话题并把想表达的内容以原始文�
 4. **双轨配图**：概念图用 AI 生成（默认 `scripts/yairouter_img.py`），数字/对比/结构/公式用脚本画图。**AI 生图禁止承载具体数字**（AI 会编数字）。封面 AI 画，21:9，正文概念图 4-6 张，每节至少一张、重点段最多两张，概念密度低时 3 张可接受但须在配图清单标注原因。
 5. **事实必须联网核实**：价格、版本号、模型发布时间等素材中的数字，一律实时搜索验证后再进稿，禁止沿用作者口头「大概」。
 6. **只存草稿，禁止直接发布**：走 `baoyu-post-to-wechat` 的 `--submit`（浏览器保存草稿）或 API `draft/add`，不触发群发。
-7. **成稿必派 subagent**：`weixin.md` **初版**由命名 agent **`weixin-writer`**（`.agents/agents/weixin-writer.md`；`gemini-web/gemini-auto` + thinking `medium`，**零工具纯文本 lane，材料全内联**）生成；main agent 只收稿落盘、替换热门文章占位行、复核与跑后续门禁，禁自己从零写正文。
+7. **成稿必派命名 agent**：`weixin.md` **初版**由命名 agent **`weixin-writer`**（`.agents/agents/weixin-writer.md` 提示词模板 + Paseo `mcp__paseo__create_agent`；`gemini-web/gemini-auto` + thinking `medium`，**零工具纯文本 lane，材料全内联**）生成；main agent 只收稿落盘、替换热门文章占位行、复核与跑后续门禁，禁自己从零写正文。
 
 ## 工作流
 

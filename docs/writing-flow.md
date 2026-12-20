@@ -4,6 +4,12 @@
 
 每次开始起草文章大纲之前，**必须先调用 grill-me skill 与作者进行深入讨论**，讨论收敛后才能起笔撰写。禁止跳过 grill-me 直接起草大纲或正文。
 
+**无人值守例外**：仅 Paseo 定时任务 `公众号草稿撰写` 允许跳过 grill-me，直接产 `.grill/<slug>.md` + `outline.md` + `draft.md`，标 `待人工处理`；不得进入 raw/weixin/发布。
+
+**规则变更同步**：改规则时一次修完所有冲突引用（AGENTS / docs / skill / 检查表 / 脚本），禁只留一句「提醒」待办。
+
+**工作顺序**：一篇收尾（修完、过门禁、存箱/发布回填）后再开下一选题；只做作者点名的一篇，不顺手推进其他草稿。
+
 Skill 位置：[`.agents/skills/grill-me/SKILL.md`](../.agents/skills/grill-me/SKILL.md)
 
 **主流程（2026-12-05 起）**：grill-me → AI 起草 `draft.md` → 作者在 VS Code 改稿并冻结 `raw.md` → AI 做事实补全/公式/配图/质检/封面 → 打开 VS Code 让作者在 `weixin.md` 插 `<!-- my annotation: ... -->` → AI 按标注微调 → 再次质检 → 存草稿箱。完整执行见 [`.agents/skills/grill-draft-to-wechat/SKILL.md`](../.agents/skills/grill-draft-to-wechat/SKILL.md)。本流程**不使用** `【作者填入】` 原声槽：作者直接改 `draft.md`，`raw.md` 全文即原声基线，`quality_check.json` 的 `slots` 从 `raw.md` 抽取。
@@ -13,6 +19,8 @@ Skill 位置：[`.agents/skills/grill-me/SKILL.md`](../.agents/skills/grill-me/S
 ## 篇幅
 
 正文可视字数一般 **2000 字左右**（含尾部热门区/参考资料/标签总计不超过约 2500），紧凑优先、不拉长。为凑篇幅扩写结构、重复铺垫按返工处理（2026-09-13 作者口径；此前 3.5-5k 恢复期口径废止）。
+
+**`grill-draft` 首版例外**（2026-12-20 作者口径）：`draft.md` 不按 2000 字硬砍——术语、机制、公式、实验设置宁详勿略，作者会在改稿时删减；`weixin.md` 仍按本口径。
 
 **数学篇的「深」= 推导密度，不是篇幅**（2026-09-14 作者口径，奖励函数 hack 篇确立）：字数口径不变，把「会写浅」的地方整段换成推导——只给结论不给式子的补式子，只给现象不给条件的补成立条件，只给直觉不给反例的补边界。禁止以「数学篇可以放宽到 3-4k」为由扩写。
 
@@ -37,7 +45,7 @@ Skill 位置：[`.agents/skills/grill-me/SKILL.md`](../.agents/skills/grill-me/S
 ```bash
 cat ~/vaults/papers/AI-Chats/_INDEX.md                                    # 笔记池：有哪些素材
 cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/文章时间线.md          # 已发布：写过什么（133 篇）
-cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/关键词地图.md          # 关键词横切（标题看不出，这里看得出）
+# 关键词地图.md 只用于看谱系，不可当查重依据（只收录出现 ≥2 次的关键词；查重必须 grep content/*/weixin.md 全文，见 note-material-source §〇）
 ```
 
 - **同主题不同角度可写，同角度不可写**：入门篇 vs 反证篇算升级，但必须在 `outline.md` 里显式承接前篇（如「09-08 讲透了『专家不按岗位分』，本篇升级为量化反证」），否则读者觉得重复。
@@ -76,19 +84,19 @@ cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/关键词地图.md  
 
 ### 执行流程（旧）
 
-1. 作者提出选题方向 → AI 派生 `<slug>`，派发命名 agent **`article-researcher`**（`subagent({ agent: "article-researcher", task: "选题方向：…；slug：…" })`），**等 brief 回传**（原生完成通知唤醒；async 派发则 `bg_wait` 阻塞等），main agent 将 brief 落盘 `.grill/<slug>-research.md`
+1. 作者提出选题方向 → AI 派生 `<slug>`，用 Paseo `mcp__paseo__create_agent` 派命名 agent **`article-researcher`**（任务内联 `.agents/agents/article-researcher.md` 提示词模板 + 「选题方向：…；slug：…」），**等 brief 回传**（Paseo 完成通知唤醒），main agent 将 brief 落盘 `.grill/<slug>-research.md`
 2. **brief 在手后**才加载 grill-me skill 逐轮追问：意图、约束、核心冲突、类比选择、受众假设等
 3. 讨论收敛后，AI 将结论写入 `.grill/<slug>.md` 日志
 4. 确认 grill 日志无误**且 `.grill/<slug>-research.md` 调研 brief 已在手**（brief 未回则等完成通知，禁开写）→ 方可进入大纲起草
 5. 读 [`docs/viral-article-playbook.md`](viral-article-playbook.md)，写 `outline.md`（定位、结论、结构、配图、既有检查清单）；**一手证据 / vault 素材 / 内链以 brief 为单一事实源**，brief 缺项才定点补查并回写 brief 对应节
 6. **大纲末尾列作者原声槽，全部占位符**：默认 7–10 个候选槽（节少时可少列，不得少于 5 个），每槽给「位置 + 为什么这里 + 问你一句 + 方向」四行提示，原句一律占位符 `【作者填入】`。
-7. **成稿派发（2026-11-15 起）**：大纲与调研 brief 定稿后派命名 agent **`weixin-writer`**（**零工具纯文本 lane，材料全部内联进 task**，细则见下文「成稿 subagent」），**不等作者填、直接动笔**，每个槽位「位置」留 `【作者填入】` 占位符；**main agent 禁自己从零写正文**。回传后 main 把 output 代码块里的全文落盘成 `weixin.md`、替换热门文章占位行，再复核 frontmatter / 篇幅 / 占位符 / 图片名，补 `quality_check.json`，然后跑「AI 味并行审查与自动改写循环」（见下文专节），收敛后才派 `article-reviewer`。
+7. **成稿派发（2026-11-15 起）**：大纲与调研 brief 定稿后派命名 agent **`weixin-writer`**（**零工具纯文本 lane，材料全部内联进 task**，细则见下文「成稿 lane」），**不等作者填、直接动笔**，每个槽位「位置」留 `【作者填入】` 占位符；**main agent 禁自己从零写正文**。回传后 main 把 output 代码块里的全文落盘成 `weixin.md`、替换热门文章占位行，再复核 frontmatter / 篇幅 / 占位符 / 图片名，补 `quality_check.json`，然后跑「AI 味并行审查与自动改写循环」（见下文专节），收敛后才派 `article-reviewer`。
 8. 作者在 VS Code 自行填入（`outline.md` 或 `weixin.md` 填哪处均可，以 `weixin.md` 为准；可粘 grill 逐字原话，算 1 处；也可整槽标「跳过」）。**AI 禁代拟、禁代填、禁追问催稿**——作者问「这槽写什么好」也只给更具体的提示或方向，不给成句。
 9. 原声门禁后移到**发布前终检**：已填 <5 或 `weixin.md` 残留 `【作者填入】` → 禁止存草稿箱（见下文「成稿后：作者编辑门禁」两轮质检）。作者说「先写着」「帮我凑两句」也不代填。
 
 正在写的自动成稿篇，从「尚未写 `weixin.md`」的那一步开始执行。不回溯已发布文章。
 
-## 调研 subagent（选题阶段，2026-11-07 起）
+## 调研 lane（选题阶段，2026-11-07 起）
 
 选题阶段的重活（矩阵定位、vault 扫描、选题搜索、arXiv 全文抓取）历史上在主上下文烧掉 **113k tokens**（2026-11-07 会话实测：动笔前 25 分钟，占单篇成稿上下文 43%），改为派命名 agent **`article-researcher`** 承担（定义 `.agents/agents/article-researcher.md`，只读工具由 harness 锁定），main agent 只收 ≤6KB 的结构化 brief：
 
@@ -96,17 +104,17 @@ cat ~/vaults/papers/AI-Chats/concepts/公众号文章索引/关键词地图.md  
 - **brief 落盘**：子 agent 以 output 回传 brief，main agent 写入 `.grill/<slug>-research.md`
 - **硬门禁**：brief 未回不写 `outline.md`；brief 标「未核实」的承重数字禁进大纲结论层
 - **main agent 不再全文通读** `docs/content-matrix.md` 与 `docs/note-material-source.md`（归 subagent）；按 brief 指向定点取，禁止重复覆盖
-- **brief 缺项补核**：`subagent({ action: "resume", id, message })` 回到同一 run 补，不自己抓全文
+- **brief 缺项补核**：`mcp__paseo__send_agent_prompt` 回同一 agent 补，不自己抓全文
 
-## 成稿 subagent（成稿阶段，2026-11-15 起）
+## 成稿 lane（成稿阶段，2026-11-15 起）
 
 正式 `weixin.md` 的**初版**由命名 agent **`weixin-writer`** 生成（定义 `.agents/agents/weixin-writer.md`：模型 `gemini-web/gemini-auto`，thinking `medium`，**`tools: []` 零工具**——该 provider 无原生 function calling，lane 退化为纯文本生成器：不读文件、不写文件、不跑命令）。各分支共用（旧自动成稿 `auto` / 手写稿 `handwritten` / 素材直出 `raw` / 主流程 `grill-draft` 与 `grill-raw`）：
 
 - **派发时机**：旧自动成稿 = `outline.md` 与 `.grill/<slug>-research.md` 定稿后；主流程初稿 = 同上（分支 `grill-draft`）；主流程成稿 = `raw.md` 冻结后（分支 `grill-raw`）；手写稿 = 作者说「好了」且空稿校验通过后；素材直出 = `structure.md` 获作者批准后
 - **材料全内联**（main agent 派发前读好文件、全文贴进 task，不给路径）：目录、`slug`、分支、标题；分支入口文件全文（auto/grill-draft = `outline.md` + `.grill/<slug>.md` + `.grill/<slug>-research.md`；grill-raw = `raw.md` + 待补充清单 + 作者豁免；handwritten = `draft.md` + 待补充清单 + 作者豁免；raw = `raw.md` + `structure.md`）；内链候选清单（从 `branding/style-corpus/wechat-published-index.json` 或往篇 `weixin.md` frontmatter 取好）；auto 另给原声槽数量
-- **lane 产出**：output = 一个 markdown 代码块（全文：frontmatter + 正文 + 公式 + 配图占位 + 内链 + 尾部；「🔥 热门文章」区为占位行 `<!-- HOT_ARTICLES -->`）+ 一份简短报告（字数 / 结构 / 原声计数 / 待补充处理 / 配图计划 / 内链 / 存疑点）。`grill-draft` 落盘 `draft.md`，其余落盘 `weixin.md`；`auto` 分支才含 `【作者填入】` 占位符。子 agent 不派 subagent、不出图、不裁决事实、不碰封面与草稿箱
+- **lane 产出**：output = 一个 markdown 代码块（全文：frontmatter + 正文 + 公式 + 配图占位 + 内链 + 尾部；「🔥 热门文章」区为占位行 `<!-- HOT_ARTICLES -->`）+ 一份简短报告（字数 / 结构 / 原声计数 / 待补充处理 / 配图计划 / 内链 / 存疑点）。`grill-draft` 落盘 `draft.md`，其余落盘 `weixin.md`；`auto` 分支才含 `【作者填入】` 占位符。子 agent 不派下级 agent、不出图、不裁决事实、不碰封面与草稿箱
 - **回传后 main agent 负责**：① 从代码块取全文写入 `content/<目录>/draft.md`（`grill-draft`）或 `weixin.md`（其余）；② 跑 `python3 scripts/hot_articles.py --md --cited <目录>/weixin.md`，用输出**整块替换** `<!-- HOT_ARTICLES -->` 占位行（禁手写榜单；`grill-draft` 阶段先保留占位行）；③ 复核 frontmatter / 篇幅 / 段落与标题层级 / 原声占位符残留 / 图片文件名；④ 写本篇 `quality_check.json`（主流程 `slots` 逐字取自 `raw.md`、`raw_md5` 由 `raw_stage.py snapshot` 写入；旧 auto 取自作者填入内容；handwritten 取自 `draft.md`）；⑤ 派 `article-reviewer`，按 findings 修补——**修补不经过 `weixin-writer`**
-- **缺项补稿**：回传缺失或成稿明显不达标 → `subagent({ action: "resume", id, message })` 回同一 run 补，不新建 run；连续 2 次不达标才由 main agent 按 outline 补写，并在 `.grill/<slug>-review.md` 留痕
+- **缺项补稿**：回传缺失或成稿明显不达标 → `mcp__paseo__send_agent_prompt` 回同一 agent 补，不新建 agent；连续 2 次不达标才由 main agent 按 outline 补写，并在 `.grill/<slug>-review.md` 留痕
 - **禁**：main agent 自己从零写正文；让 `weixin-writer` 自审替代 `article-reviewer`；派发时只给文件路径不内联材料（该 lane 无工具，给了也读不到）
 
 ## 成稿后：AI 味并行审查与自动改写循环（旧自动成稿/手写/素材分支；派 article-reviewer 前必走）
