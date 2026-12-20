@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-20T17:51:59",
+  "updated": "2026-12-20T23:42:10",
   "articles": [
     {
       "slug": "2026-12-20-moe-routing-mandatory-core",
@@ -46,6 +46,15 @@
       "scheduled_publish": "2026-12-26 20:00",
       "cover_media_id": "kOcXH4SytIYVIpYksTGfHmOZmRNtoYA85SOphNSLbe7hVsCk-2RdBH4Yu9EO3vHU",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHqJr4hkST_E5NIc_G_rdxdFb1BKQUMjtfpBySKdH1kys"
+    },
+    {
+      "slug": "2026-12-28-prefix-cache-thrashing",
+      "title": "200 个会话挤进 1 分钟，前缀缓存为什么反而让延迟涨 20.8–35.4 倍？",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-28 20:00"
     }
   ]
 }

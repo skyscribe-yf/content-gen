@@ -1,0 +1,64 @@
+{
+  "arxiv": "arXiv:2612.29390v1",
+  "body_min": 3200,
+  "body_max": 3500,
+  "all_max": 3650,
+  "min_images": 5,
+  "exempt": ["篇幅", "长句", "段落超长"],
+  "title_checks": [
+    {"text": "200 个会话", "label": "标题含 200 个会话"},
+    {"text": "前缀缓存", "label": "标题含前缀缓存"},
+    {"text": "20.8–35.4 倍", "label": "标题含延迟倍数额度"}
+  ],
+  "body_checks": [
+    {"text": "30/30", "label": "7B/8B 初始 30/30 run"},
+    {"text": "8/8", "label": "48GB A40 8/8 run"},
+    {"text": "20.8–35.4", "label": "中位会话延迟至少 20.8–35.4×"},
+    {"text": "9.5–25.9", "label": "未命中 prefill token 9.5–25.9×"},
+    {"text": "all-miss", "label": "all-miss 容量口径"},
+    {"text": "FCFS", "label": "FCFS 调度前提"},
+    {"text": "1.0055", "label": "SGLang 细切 1.0055× all-miss"},
+    {"text": "0.9709", "label": "CI 下界 0.9709"},
+    {"text": "1.0371", "label": "CI 上界 1.0371"},
+    {"text": "1.019", "label": "深队列速度 1.019"},
+    {"text": "限制并发会话", "label": "限制并发会话可防 thrash"},
+    {"text": "arXiv:2612.29390v1", "label": "论文 id"}
+  ],
+  "numbers": [
+    "2612.29390",
+    "200",
+    "30/30",
+    "8/8",
+    "20.8–35.4",
+    "9.5–25.9",
+    "48GB",
+    "10",
+    "30",
+    "1.0055",
+    "0.9709",
+    "1.0371",
+    "1.019"
+  ],
+  "terms": [
+    "前缀缓存",
+    "prefill",
+    "KV cache",
+    "all-miss",
+    "FCFS",
+    "LRU",
+    "thrash",
+    "admission control"
+  ],
+  "extra_terms": [
+    "cache-disabled",
+    "v1 预印本",
+    "作者自报"
+  ],
+  "links": [
+    {"id": "EnVnjRHiayScK5ma7p1_EQ", "label": "内链：KV 证据链篇"},
+    {"id": "40BQ06eDTv4-2r8FmQ_rMA", "label": "内链：KV SSD 篇"},
+    {"id": "7BdQlueJrRJ5f-x3v_2VqA", "label": "内链：四家架构 KV 篇"},
+    {"id": "UB_ILj-62K3VBUY4_AopSw", "label": "内链：上下文并行篇"}
+  ],
+  "banned": []
+}
