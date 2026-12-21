@@ -1,0 +1,15 @@
+{
+  "lines": [
+    "5520亿导数",
+    "一次反向算完"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "text_y": 0.13,
+  "width_ratio": 0.94,
+  "glow_radius": 0.016,
+  "band_dim": 0.88,
+  "out_dim": 1.0
+}

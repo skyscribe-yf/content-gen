@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "5520亿导数",
+    "一次反向算完"
+  ],
+  "palette": "",
+  "total_chars": 13,
+  "font_size_px": 169,
+  "block_height_px": 375,
+  "block_ratio": 0.1953,
+  "canvas": [
+    1080,
+    1920
+  ],
+  "rule": "封面文字必须脚本叠加（PIL），禁止 AI 生图直接写中文；总字数 ≤20；文字块高 ≤25% 画面高"
+}

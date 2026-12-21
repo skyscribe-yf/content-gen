@@ -27,6 +27,12 @@ def test_split_long_keeps_english_number_tokens_whole():
     assert any("77.9%" in chunk for chunk in chunks)
 
 
+def test_split_long_keeps_trailing_english_token_whole():
+    # 英文词串恰好落在硬切点后方的 12 字窗口之外（2026-12-20 自动微分篇 Flash 被切成 Fla/sh）
+    chunks = split_long("这个数不是虚的，二零二六年九月开源的DeepSeekV4.1-Flash，")
+    assert chunks == ["这个数不是虚的，", "二零二六年九月开源的", "DeepSeekV4.1-Flash，"]
+
+
 def test_sentence_boundary_alignment_normalizes_list_segments():
     data = {
         "source": "tts.txt",

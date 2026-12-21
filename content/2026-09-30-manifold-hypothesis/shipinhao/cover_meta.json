@@ -1,0 +1,16 @@
+{
+  "lines": [
+    "15万像素的图",
+    "AI只记43个数"
+  ],
+  "palette": "",
+  "total_chars": 15,
+  "font_size_px": 164,
+  "block_height_px": 364,
+  "block_ratio": 0.1896,
+  "canvas": [
+    1080,
+    1920
+  ],
+  "rule": "封面文字必须脚本叠加（PIL），禁止 AI 生图直接写中文；总字数 ≤20；文字块高 ≤25% 画面高"
+}

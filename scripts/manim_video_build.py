@@ -68,10 +68,10 @@ def _hard_cut_text(s: str, limit: int = 26) -> list[str]:
         return [s]
     limit = min(limit, len(s) - 1)
     cut = limit
-    for i in range(limit, max(limit - 12, 1) - 1, -1):
+    for i in range(limit, 0, -1):
         a, b = s[i - 1], s[i]
-        a_word = a.isascii() and (a.isalnum() or a in ".%+-/")
-        b_word = b.isascii() and (b.isalnum() or b in ".%+-/")
+        a_word = a.isascii() and (a.isalnum() or a in ".%+-/_")
+        b_word = b.isascii() and (b.isalnum() or b in ".%+-/_")
         if not (a_word and b_word) and len(s[i:].strip()) >= 3:
             # 尾条 <3 字（如「64 维？」切出孤立「维？」）继续向前找更早边界，
             # 避免 0.3s 级闪现碎片（2026-08-27 B4 修复）
@@ -85,8 +85,8 @@ def _hard_cut_text(s: str, limit: int = 26) -> list[str]:
         cut = target
         for i in range(target, max(target - 12, 1) - 1, -1):
             a, b = s[i - 1], s[i]
-            a_word = a.isascii() and (a.isalnum() or a in ".%+-/")
-            b_word = b.isascii() and (b.isalnum() or b in ".%+-/")
+            a_word = a.isascii() and (a.isalnum() or a in ".%+-/_")
+            b_word = b.isascii() and (b.isalnum() or b in ".%+-/_")
             if not (a_word and b_word):
                 cut = i
                 break
@@ -134,8 +134,8 @@ def split_long(text: str, limit: int = 26) -> list[str]:
                         cut = max(0, len(prev) - (limit - len(p)))
                         for i in range(cut, len(prev)):
                             a, b = prev[i - 1], prev[i]
-                            a_word = a.isascii() and (a.isalnum() or a in ".%+-/")
-                            b_word = b.isascii() and (b.isalnum() or b in ".%+-/")
+                            a_word = a.isascii() and (a.isalnum() or a in ".%+-/_")
+                            b_word = b.isascii() and (b.isalnum() or b in ".%+-/_")
                             if not (a_word and b_word) and len(prev) - i + len(p) <= limit:
                                 cut = i - 1  # 词边界在 i 处：前段 prev[:i]，后段 prev[i:]
                                 break
@@ -415,8 +415,8 @@ def build_srt(segments: dict[str, str], seg_dur: dict[str, float], tail: float,
                         cut = limit
                         for i in range(limit, max(limit - 10, 1) - 1, -1):
                             a, b = t[i - 1], t[i]
-                            a_word = a.isascii() and (a.isalnum() or a in ".%+-/")
-                            b_word = b.isascii() and (b.isalnum() or b in ".%+-/")
+                            a_word = a.isascii() and (a.isalnum() or a in ".%+-/_")
+                            b_word = b.isascii() and (b.isalnum() or b in ".%+-/_")
                             if not (a_word and b_word):
                                 cut = i
                                 break
@@ -478,7 +478,7 @@ def build_srt(segments: dict[str, str], seg_dur: dict[str, float], tail: float,
                             # 英文保护：切点若在字母/数字串中间，移到该串结尾
                             def is_word(ch):
                                 # 字母数字 + 数字串常见标点（. % + - /）视为同一词，防拆断 77.9%/1.3B/DeepSeekMath
-                                return ch.isascii() and (ch.isalnum() or ch in ".%+-/")
+                                return ch.isascii() and (ch.isalnum() or ch in ".%+-/_")
                             while loc < len(atom) and is_word(atom[loc - 1]) and is_word(atom[loc]):
                                 loc += 1
                             # 切点若落在单词开头（loc-1 非词、loc 是词）→ 左移到词前；
@@ -663,6 +663,16 @@ def write_srt(entries, out: Path):
             f.write(f"{n}\n{srt_ts(a)} --> {srt_ts(b)}\n{txt}\n\n")
 
 
+_ZH_NUM = "零一二三四五六七八九十百千万亿点"
+_TOKEN_RE = re.compile(
+    r"[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*"
+    rf"|[{_ZH_NUM}]+分之[{_ZH_NUM}]+"
+    rf"|[{_ZH_NUM}]{{2,}}"
+)
+# 无标点中文折行的回退断点：优先断在这些虚词/量词之后，减少拆词（「有/限」「千/分之九」）
+_SOFT_BREAK_AFTER = set("的了着过吗呢吧啊和与及或在把被从对向到为以并且而但就都也还又只才将让给使个")
+
+
 def write_ass(entries, out: Path, typewriter: bool = False, fade: bool = True):
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -697,7 +707,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         修复（2026-09-12 B3 事故）：小数点不能当断点——`0.50`/`0.70` 被拆成
         「0」+「.50」，故把小数点并入数字串后再取边界。"""
         candidates: list[tuple[int, int]] = []
-        for r in re.finditer(r"[A-Za-z0-9]+(?:\.[0-9]+)?(?:-[A-Za-z0-9]+)*|[A-Za-z0-9]+", txt):
+        for r in _TOKEN_RE.finditer(txt):
             if r.start() > 0:
                 candidates.append((abs(r.start() - mid), r.start()))
             if r.end() < len(txt):
@@ -706,15 +716,31 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             return mid
         return min(candidates)[1]
 
+    def _disp_w(s: str) -> float:
+        """字幕显示宽：全角/中文按 1 计，ASCII 按 0.55 计（防长英文 token 被当 18 字折行）。"""
+        return sum(0.55 if ord(ch) < 128 else 1.0 for ch in s)
+
     def wrap_line(txt: str, per_line: int = 13) -> str:
-        # 手动按 per_line 字折行（libass 对中文不自动折行，长字幕会超出画面被裁）。
-        # 最多折 2 行：若片段 ≤ 2*per_line，在中间找一个可断点（中文标点 > 英文空格 > 字符）
-        # 拆成 2 行，每行尽量 ≤ per_line，不拆断英文单词。
-        if len(txt) <= per_line:
+        # 手动按 per_line 显示宽折行（libass 对中文不自动折行，长字幕会超出画面被裁）。
+        # 最多折 2 行：若片段 ≤ 2*per_line，在中间找一个可断点（中文标点 > 英文空格 > 软断点 > token 边界）
+        # 拆成 2 行，每行尽量 ≤ per_line，不拆断英文单词/数字/中文数字串。
+        if _disp_w(txt) <= per_line:
             return txt
-        if len(txt) <= 2 * per_line:
-            # 折 2 行：在中间附近找可断点
-            mid = len(txt) // 2
+        if _disp_w(txt) <= 2 * per_line:
+            # 折 2 行：按显示宽取中点
+            total = _disp_w(txt)
+            target = total / 2
+            acc = 0.0
+            mid = 0
+            best_diff = target
+            for i in range(1, len(txt) + 1):
+                acc += 0.55 if ord(txt[i - 1]) < 128 else 1.0
+                d = abs(acc - target)
+                if d < best_diff - 1e-9:
+                    best_diff = d
+                    mid = i
+            if mid <= 0 or mid >= len(txt):
+                mid = len(txt) // 2
             # 在 [mid-3, mid+3] 范围内找中文标点或空格
             best = -1
             for i in range(mid, -1, -1):
@@ -729,18 +755,37 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         best = i
                         break
             if best < 0:
-                # 无标点/空格：在 mid 附近找英文单词边界，不拆断英文单词
+                # 无标点/空格：先在 mid 附近找虚词/量词后的安全中文断点（避免拆词），
+                # 找不到再按英文/数字/中文数字 token 边界断
+                tok_spans = [(m.start(), m.end()) for m in _TOKEN_RE.finditer(txt)]
+                def _in_token(i: int) -> bool:
+                    return any(a < i < b for a, b in tok_spans)
+                best = -1
+                for dist in range(0, 6):
+                    for i in (mid - dist, mid + dist):
+                        if 0 < i < len(txt) and txt[i - 1] in _SOFT_BREAK_AFTER \
+                                and not _in_token(i) and _disp_w(txt[:i]) <= per_line \
+                                and _disp_w(txt[i:]) <= per_line:
+                            best = i
+                            break
+                    if best >= 0:
+                        break
+                if best >= 0:
+                    return txt[:best] + "\\N" + txt[best:]
                 best = _word_break(txt, mid)
                 best = _keep_decimal_together(txt, best)
                 return txt[:best] + "\\N" + txt[best:]
             best = _keep_decimal_together(txt, best + 1)
             return txt[:best] + "\\N" + txt[best:]
-        # 超过 2 行容量（>26 字）：在标点/空格处拆成多行，但尽量少行
+        # 超过 2 行容量：在标点/空格处拆成多行，但尽量少行（按显示宽累计）
         lines = []
         cur = ""
+        cur_w = 0.0
         for ch in txt:
+            cw = 0.55 if ord(ch) < 128 else 1.0
             cur += ch
-            if len(cur) >= per_line:
+            cur_w += cw
+            if cur_w >= per_line:
                 break_at = -1
                 for i in range(len(cur) - 1, -1, -1):
                     if cur[i] in "，。！？；、：—– ":
@@ -748,11 +793,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         break
                 if break_at >= 0:
                     lines.append(cur[:break_at + 1])
-                    cur = cur[break_at + 1:]
+                    rest = cur[break_at + 1:]
+                    cur = rest
                 else:
-                    # 无标点：找 cur 中最后一个单词边界（词首/词尾），不拆断英文单词
+                    # 无标点：找 cur 中最后一个单词边界（词首/词尾），不拆断英文/中文数字串
                     cands = []
-                    for r in re.finditer(r"[A-Za-z0-9]+", cur):
+                    for r in _TOKEN_RE.finditer(cur):
                         if r.start() > 0:
                             cands.append(r.start())
                         if r.end() < len(cur):
@@ -763,8 +809,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         lines.append(cur[:brk])
                         cur = cur[brk:]
                     else:
-                        lines.append(cur)
-                        cur = ""
+                        # 回退：最后一个虚词/量词后安全断点
+                        soft = -1
+                        for i in range(len(cur) - 1, 0, -1):
+                            if cur[i - 1] in _SOFT_BREAK_AFTER:
+                                soft = i
+                                break
+                        if soft > 0:
+                            lines.append(cur[:soft])
+                            cur = cur[soft:]
+                        else:
+                            lines.append(cur)
+                            cur = ""
+                cur_w = _disp_w(cur)
         if cur:
             lines.append(cur)
         return "\\N".join(lines)

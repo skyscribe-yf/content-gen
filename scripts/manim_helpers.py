@@ -738,13 +738,13 @@ class _Base(MovingCameraScene):
             mob.become(new)
 
         growing.add_updater(upd)
-        n = len(txt)
 
         def txt_upd(m):
-            frac = min(tracker.get_value() / full_w, 1.0)
-            visible = int(n * frac)
-            for i, ch in enumerate(txt):
-                ch.set_opacity(1.0 if i < visible else 0.0)
+            # 按字形位置露出：框扫到哪、字露到哪（多行卡片按字符数比例露出会让
+            # 第一行提前超出正在展开的框 → 2026-12-20 V2 QA A9 中间态溢框）
+            edge = left_x + max(tracker.get_value(), 0.08) - 0.05
+            for ch in m:
+                ch.set_opacity(1.0 if ch.get_right()[0] <= edge else 0.0)
 
         for ch in txt:
             ch.set_opacity(0.0)
@@ -802,12 +802,11 @@ class _Base(MovingCameraScene):
                 mob.become(replacement)
 
             growing.add_updater(box_updater)
-            character_count = len(txt)
 
-            def text_updater(mob, tr=tracker, fw=full_w, count=character_count):
-                visible = int(count * min(tr.get_value() / fw, 1.0))
-                for index, char in enumerate(mob):
-                    char.set_opacity(1.0 if index < visible else 0.0)
+            def text_updater(mob, tr=tracker, lx=left_x):
+                edge = lx + max(tr.get_value(), 0.08) - 0.05
+                for char in mob:
+                    char.set_opacity(1.0 if char.get_right()[0] <= edge else 0.0)
 
             for char in txt:
                 char.set_opacity(0.0)
@@ -928,7 +927,10 @@ class _Base(MovingCameraScene):
         if not mobs:
             raise ValueError("transition_out 必须传入当前场景全部可见元素（含 head/footer）")
         grp = Group(*mobs)  # Group 兼容 ImageMobject（VGroup 不接受）
-        self.play(grp.animate.shift(RIGHT * 0.9 + DOWN * 0.5).set_opacity(0),
+        # 宽内容（标题/长行贴近安全边界）右滑 0.9u 会在淡出中段被画布右缘裁切：
+        # 按元素右缘余量自适应收小位移（窄页仍为 0.9u）。
+        dx = min(0.9, max(0.15, (FW / 2 - 0.06) - grp.get_right()[0]))
+        self.play(grp.animate.shift(RIGHT * dx + DOWN * 0.5).set_opacity(0),
                   run_time=run_time, rate_func=smooth)
         self.remove(grp)
 
@@ -992,7 +994,7 @@ class _Base(MovingCameraScene):
         return dot
 
     def emphasize(self, target, mode: str = "indicate", color: str = YELL,
-                  run_time: float = 0.8):
+                  run_time: float = 0.8, scale_factor: float = 1.2):
         """关键词强调（3B1B 式）：mode 三选一
           indicate     — 抖动放大再缩回（最常用，不遮挡）
           circumscribe — 画圈圈住目标（强调「就是这个」）
@@ -1009,7 +1011,9 @@ class _Base(MovingCameraScene):
             self.play(Wiggle(target, scale_value=1.0, rotation_angle=0.003 * TAU,
                              run_time=run_time))
         else:
-            self.play(Indicate(target, color=color, run_time=run_time))
+            # scale_factor 可收小：满宽 page_auto 文本 (7.2u) 默认 1.2× 会超出 8u 画布被裁边
+            self.play(Indicate(target, color=color, run_time=run_time,
+                               scale_factor=scale_factor))
         return target
 
     def breathe(self, target, scale: float = 1.03, run_time: float = 1.2, loops: int = 2):
