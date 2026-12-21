@@ -14,7 +14,7 @@ const WS = globalThis.WebSocket;
 
 function findDevTools() {
   const dirs = fs.readdirSync('/tmp')
-    .filter(d => d.startsWith('agent-browser-chrome-') && fs.existsSync(`/tmp/${d}/DevToolsActivePort`))
+    .filter(d => (d.startsWith('agent-browser-chrome-') || d.startsWith('agent-browser-profile-')) && fs.existsSync(`/tmp/${d}/DevToolsActivePort`))
     .map(d => ({ d, m: fs.statSync(`/tmp/${d}/DevToolsActivePort`).mtimeMs }))
     .sort((a, b) => b.m - a.m);
   if (!dirs.length) throw new Error('未找到 agent-browser Chrome DevToolsActivePort');
@@ -66,7 +66,7 @@ async function main() {
   if (!token) throw new Error('当前页面无 token，请先打开 mp.weixin.qq.com 后台');
 
   const seen = new Map();
-  for (let begin = 0; begin < 200; begin += 20) {
+  for (let begin = 0; begin < 2000; begin += 20) {
     const url = `https://mp.weixin.qq.com/cgi-bin/appmsgpublish?sub=list&begin=${begin}&count=100&token=${token}&lang=zh_CN`;
     await evalJS(send, `location.href = ${JSON.stringify(url)}; 'ok'`);
     await sleep(3500);
@@ -74,7 +74,12 @@ async function main() {
       const out=[];
       document.querySelectorAll('a').forEach(a=>{
         const h=a.href||'';
-        if(h.includes('/s/')) out.push({title:(a.innerText||'').trim().replace(/\\s+/g,' '), url:h});
+        if(h.includes('/s/')) {
+          // 后台列表把「原创/已修改」标签混进 innerText，去掉以保持标题与台账一致
+          let t=(a.innerText||'').trim().replace(/\\s+/g,' ');
+          while(/\\s*(原创|已修改)$/.test(t)) t=t.replace(/\\s*(原创|已修改)$/,'').trim();
+          out.push({title:t, url:h});
+        }
       });
       return out;
     })()`);

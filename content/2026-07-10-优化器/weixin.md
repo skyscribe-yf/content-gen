@@ -264,7 +264,7 @@ Adam 自动调学习率，但 SGD 反而可能泛化更好——到底该信谁�
 
 深度学习基础系列到这里暂告一段落。下一篇进入「大模型原理」系列：
 
-**BPE分词：AI为什么把文字切成碎片？**
+**BPE分词：[AI为什么把文字切成碎片？](https://mp.weixin.qq.com/s/5nR_KI47v_U8KwpQA4Uv5Q)**
 
 你输入“今天天气真好”，模型看到的可能不是 6 个汉字，而是一串 token。中文、英文、数字，甚至一个标点，都会影响 token 数量，进而影响上下文长度和推理成本。
 
@@ -276,7 +276,7 @@ Adam 自动调学习率，但 SGD 反而可能泛化更好——到底该信谁�
 
 📖 **深度学习基础系列(完结)**:1 [梯度下降](https://mp.weixin.qq.com/s/V6mGvCVFpTvmC51pNtxiTw) → 2 [损失函数](https://mp.weixin.qq.com/s/zIWqYqYVzEaF1e8P6fcTfw) → 3 [反向传播](https://mp.weixin.qq.com/s/oYj_qpwF4tZG84ImOn977g) → 4 [Softmax](https://mp.weixin.qq.com/s/5wMquh_v3oon2-NEDeQLEw) → ⑤ [残差连接](https://mp.weixin.qq.com/s/xefNN9Gjaw3TKl60KeHzAg) → ⑥ 优化器（本篇）。**六篇一条线**:梯度下降(方向)→ 损失函数(打分)→ 反向传播(追责)→ Softmax(概率化)→ 残差连接(通路)→ 优化器(步伐)。
 
-📖 **下一篇：大模型原理系列开篇** · BPE分词：AI为什么把文字切成碎片？（7 月 13 日发布）
+📖 **下一篇：大模型原理系列开篇** · [BPE分词：AI为什么把文字切成碎片？](https://mp.weixin.qq.com/s/5nR_KI47v_U8KwpQA4Uv5Q)（7 月 13 日发布）
 
 持续更新，关注「数解AI」，下一篇第一时间推给你。
 

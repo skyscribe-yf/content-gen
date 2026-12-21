@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-20T23:42:10",
+  "updated": "2026-12-21T22:13:26",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -2070,6 +2070,16 @@
         "draft": true,
         "outline": true
       }
+    },
+    {
+      "slug": "2026-12-20-moe-routing-mandatory-core",
+      "title": "MoE 路由能随便换吗？742 万次实测：8 个专家平均 6.5 个动不得",
+      "series": "开源大模型技术揭秘",
+      "status": "published",
+      "published_date": "2026-12-20",
+      "wechat_url": "https://mp.weixin.qq.com/s/vgLwi9de6URHeNq-qj_l9w",
+      "scheduled_publish": "2026-12-20 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHq4qXTO3M_hZtYY_Xe-JUiKz5fnWDJyGW7SNQPdr9NhF"
     }
   ]
 }

@@ -12,7 +12,7 @@ keywords:
   - 专家
   - 跨层验证
   - DeepSeek-V4
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/vgLwi9de6URHeNq-qj_l9w"
 ---
 
 作为模型稀疏处理的核心技术之一，MoE 从提出到今天已经发生了巨大的变化，一段时间以来，很多人都在尝试做进一步的部署剪枝，期望能得到更高的推理效率。比如看到“每 token 激活 8 个专家的架构配置”，很容易觉得路由层面是否还有腾挪空间。

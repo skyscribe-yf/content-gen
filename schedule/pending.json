@@ -1,18 +1,8 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-20T23:42:10",
+  "updated": "2026-12-21T22:13:26",
   "articles": [
-    {
-      "slug": "2026-12-20-moe-routing-mandatory-core",
-      "title": "MoE 路由能随便换吗？742 万次实测：8 个专家平均 6.5 个动不得",
-      "series": "开源大模型技术揭秘",
-      "status": "draft_saved",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2026-12-20 20:00",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHq4qXTO3M_hZtYY_Xe-JUiKz5fnWDJyGW7SNQPdr9NhF"
-    },
     {
       "slug": "2026-12-22-full-loop-conversion-cost",
       "title": "把 Qwen3.5 改成全循环：缓存省 31 倍，代码掉 30 分",
