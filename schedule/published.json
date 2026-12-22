@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-21T22:13:26",
+  "updated": "2026-12-22T22:08:44",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -2080,6 +2080,18 @@
       "wechat_url": "https://mp.weixin.qq.com/s/vgLwi9de6URHeNq-qj_l9w",
       "scheduled_publish": "2026-12-20 20:00",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHq4qXTO3M_hZtYY_Xe-JUiKz5fnWDJyGW7SNQPdr9NhF"
+    },
+    {
+      "slug": "2026-12-22-full-loop-conversion-cost",
+      "title": "把 Qwen3.5 改成全循环：缓存省 31 倍，代码掉 30 分",
+      "series": "开源大模型技术揭秘",
+      "status": "published",
+      "published_date": "2026-12-22",
+      "wechat_url": "https://mp.weixin.qq.com/s/rlhRGYaFWyA1J7VfYK9oYg",
+      "scheduled_publish": "2026-12-22 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHpl6Ev43LbcWZ3ybv0-Btl6fInvV05y6eXWwEHWT49Z-",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHo_EgPPuIAuxQpnAjNC7lP_QJ-24wBB32DnHb2j87YsM",
+      "old_media_id": "kOcXH4SytIYVIpYksTGfHgE89qkFIS43durFFAMj3XhmfvICesWQLZXayMeFID70"
     }
   ]
 }

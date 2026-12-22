@@ -1,5 +1,9 @@
 [
   {
+    "title": "把 Qwen3.5 改成全循环：缓存省 31 倍，代码掉 30 分",
+    "url": "https://mp.weixin.qq.com/s/rlhRGYaFWyA1J7VfYK9oYg"
+  },
+  {
     "title": "MoE 路由能随便换吗？742 万次实测：8 个专家平均 6.5 个动不得",
     "url": "https://mp.weixin.qq.com/s/vgLwi9de6URHeNq-qj_l9w"
   },

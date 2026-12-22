@@ -12,7 +12,7 @@ keywords:
   - KDA
   - 线性注意力
   - KV缓存
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/rlhRGYaFWyA1J7VfYK9oYg"
 ---
 
 使用最近突然爆火的循环网络架构，居然可以把原本只有 128K 上下文模型的请求缓存，从 4,158 MB 压到 131 MB，推理速度上，端到端还可以加速到 1.647 倍——听起来像是一笔“白捡”的便宜。
