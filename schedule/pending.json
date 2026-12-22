@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-22T22:08:44",
+  "updated": "2026-12-22T23:34:37",
   "articles": [
     {
       "slug": "2026-12-24-hybrid-memory-in-kv",
@@ -33,6 +33,15 @@
       "published_date": null,
       "wechat_url": null,
       "scheduled_publish": "2026-12-28 20:00"
+    },
+    {
+      "slug": "2026-12-30-native-vlm-depth-budget",
+      "title": "同样 28 层、同一批图文数据，原生视觉为什么还是输给独立编码器？",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-30 20:00"
     }
   ]
 }
