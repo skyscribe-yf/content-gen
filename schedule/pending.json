@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-26T11:51:23",
+  "updated": "2026-12-26T12:00:49",
   "articles": [
     {
       "slug": "2026-12-24-hybrid-memory-in-kv",
@@ -29,10 +29,12 @@
       "slug": "2026-12-28-prefix-cache-thrashing",
       "title": "200 个会话 1 分钟内涌入，前缀缓存何以让延迟暴涨 30 倍",
       "series": null,
-      "status": "drafting",
+      "status": "draft_saved",
       "published_date": null,
       "wechat_url": null,
-      "scheduled_publish": "2026-12-28 20:00"
+      "scheduled_publish": "2026-12-28 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHuJvCblpZGmj-Ngtw8Oz57_3rtfCmbrXZOTTTOmKph9L",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHqMybWbE8cTQW2KjyLkqrbIoap0RZeKtNGGt2GNPgtOK"
     },
     {
       "slug": "2026-12-30-native-vlm-depth-budget",
