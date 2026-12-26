@@ -1,5 +1,5 @@
 {
-  "arxiv": "arXiv:2612.15118v1",
+  "arxiv": "arXiv:2612.15118v2",
   "body_min": 2700,
   "body_max": 3500,
   "all_max": 3650,
@@ -24,7 +24,7 @@
     {"text": "84.5 vs 53.4", "label": "1.7B pilot POPE 84.5 vs 53.4"},
     {"text": "61.7 vs 53.0", "label": "1.7B pilot MMVP 61.7 vs 53.0"},
     {"text": "8 个注意力头", "label": "SightLine 答案经 8 个注意力头"},
-    {"text": "arXiv:2612.15118v1", "label": "主论文 id"},
+    {"text": "arXiv:2612.15118v2", "label": "主论文 id"},
     {"text": "arXiv:2612.28565v1", "label": "SightLine 论文 id"}
   ],
   "numbers": [
@@ -78,7 +78,7 @@
     "SightLine"
   ],
   "extra_terms": [
-    "v1 预印本",
+    "v2 预印本",
     "作者自报",
     "无代码"
   ],
