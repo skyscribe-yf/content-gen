@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-26T16:35:49",
+  "updated": "2026-12-26T20:56:12",
   "articles": [
     {
       "slug": "2026-12-24-hybrid-memory-in-kv",
@@ -26,6 +26,16 @@
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHqJr4hkST_E5NIc_G_rdxdFb1BKQUMjtfpBySKdH1kys"
     },
     {
+      "slug": "2026-12-27-agent-session-training-horizon",
+      "title": "一个会话跑到底，Agent 为什么越跑越偏？",
+      "series": null,
+      "status": "draft_saved",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-27 20:00",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHov0bFy0G7-xt2n6uqKX6cms1Xx9VQ0ohpMf-102pUYV"
+    },
+    {
       "slug": "2026-12-28-prefix-cache-thrashing",
       "title": "200 个会话 1 分钟内涌入，前缀缓存何以让延迟暴涨 30 倍",
       "series": null,
@@ -46,6 +56,15 @@
       "scheduled_publish": "2026-12-30 20:00",
       "cover_media_id": "kOcXH4SytIYVIpYksTGfHlsKu6dDRSf92Q_2sYmhoDhMsqpgQE7xRAFW0YaCjbTD",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHgyEDdAcW62_uEmo_Rgc6CraP1OTB2K6P06rKJYQrj_W"
+    },
+    {
+      "slug": "2026-12-31-post-training-rl-paradigm-shift",
+      "title": "算法公式三年没改，大模型 RL 为什么还是换了三代？",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2026-12-31 20:00"
     }
   ]
 }
