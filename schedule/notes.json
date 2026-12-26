@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/notes_file",
   "schema_version": 1,
-  "updated": "2026-12-22T23:45:36",
+  "updated": "2026-12-26T16:36:10",
   "notes": {
     "2026-07-21-MLA": "已发布。",
     "2026-08-02-rlvr": "已发布 2026-08-02。训练回路收尾篇。RLVR 用数学题/代码测试的可验证奖励替代主观偏好。",
@@ -120,7 +120,7 @@
     "2026-12-24-hybrid-memory-in-kv": "2026-12-19 主流程 grill-draft 异步准备：brief/grill 日志/outline 完成，weixin-writer 初稿落盘 content/2026-12-24-hybrid-memory-in-kv/draft.md（正文 1757 汉字，7 节/1 H3/6 图 / 5 内链，frontmatter/占位符/图名复核通过）；状态：待人工处理（未在 VS Code 打开，等作者改稿）。",
     "2026-12-26-sparse-prefill-tail-bias": "2026-12-19 主流程 grill-draft 异步准备：brief/grill 日志/outline 完成，weixin-writer 初稿落盘 content/2026-12-26-sparse-prefill-tail-bias/draft.md（正文 2048 汉字，6 节/3 H3/5 图 / 5 内链，frontmatter/占位符/图名复核通过）；状态：待人工处理（未在 VS Code 打开，等作者改稿）。",
     "2026-12-28-prefix-cache-thrashing": "2026-12-20 定时任务：读 2026-12-20 调研增量 B 线（高效序列建模-2026-12增量-统一KV池与稀疏引擎 §6 选题 2），建目录 content/2026-12-28-prefix-cache-thrashing；已落 .grill/2026-12-28-prefix-cache-thrashing-research.md、.grill/2026-12-28-prefix-cache-thrashing.md、outline.md、draft.md（weixin-writer grill-draft，arXiv:2612.29390v1 摘要口径）；未打开 VS Code，未进入 raw/weixin/配图/发布。",
-    "2026-12-30-native-vlm-depth-budget": "2026-12-22 定时任务：读 12-21/12-22 调研增量（C 线多模态：How Native 2612.15118v1 + SightLine 2612.28565v1），查重后建目录 content/2026-12-30-native-vlm-depth-budget；已落 .grill/2026-12-30-native-vlm-depth-budget-research.md、.grill/2026-12-30-native-vlm-depth-budget.md、outline.md、draft.md（weixin-writer grill-draft；首调 gemini-web 报通用错，重试一次成功）与 quality_check.json；未打开 VS Code，未进入 raw/weixin/配图/发布。"
+    "2026-12-30-native-vlm-depth-budget": "2026-12-22 定时任务：读 12-21/12-22 调研增量（C 线多模态：How Native 2612.15118v1 + SightLine 2612.28565v1），查重后建目录 content/2026-12-30-native-vlm-depth-budget；已落 .grill/2026-12-30-native-vlm-depth-budget-research.md、.grill/2026-12-30-native-vlm-depth-budget.md、outline.md、draft.md（weixin-writer grill-draft；首调 gemini-web 报通用错，重试一次成功）与 quality_check.json；未打开 VS Code，未进入 raw/weixin/配图/发布。\n2026-12-26 主流程 grill-raw 成稿并存入公众号草稿箱（remote-api via vps-us，grace+blue，MDNICE_PROXY=7800，--no-cite）：weixin-writer 基于冻结 raw.md 生成 weixin.md（md5 06ab533d0c097c8bfa449e88f8e1b90a），9 张图（01/02/03/05/06/07/08/09 脚本重绘 + 04 AI 概念图，其中 06-09 为论文 Fig 1/Fig 5/Table 4/Table 5 数据新安插）、封面 00-cover.png（脚本叠字「同一套 28 层 / 原生视觉还是输了」，check_cover PASS）；作者裁决应用：层号 7/14/20/24/28→115.7/86.9/76.8/72.7/77.7、separate softmax coverage 44.6→42.8、v1→v2 预印本、明显笔误修正；标题改「同一批图文数据、同样 28 层，原生视觉为什么还是输给独立编码器？」（前 22 字含 28 层+原生视觉）；article-reviewer 两轮（初检 + annotation 后复审）findings 落盘 .grill/2026-12-30-native-vlm-depth-budget-review.md；annotation/指令清单 .grill/2026-12-30-native-vlm-depth-budget-annotations.md；终检 precheck --no-open PASS（原声 12/12、9 图、内链 14、封面 PASS）；draft_media_id kOcXH4SytIYVIpYksTGfHgyEDdAcW62_uEmo_Rgc6CraP1OTB2K6P06rKJYQrj_W、cover_media_id kOcXH4SytIYVIpYksTGfHlsKu6dDRSf92Q_2sYmhoDhMsqpgQE7xRAFW0YaCjbTD；只存草稿，未发布。"
   },
   "plan_notes": [
     "2026-11-07 写作规则变更（作者口径）：**尾部不再放「下一篇」硬性预告**（改为有空再写，无排期就不写，禁空头预告），**也不再放「📖 合集链接 + 箭头链」合集导航**——合集聚合改由后台发布时勾选合集完成，正文不列篇目。已同步 6 处：`AGENTS.md`（尾部惯例 + 尾部结构示例 + 发布前最终检查 9 项）、`docs/pre-publish-final-check.md`（第 6/7/9 节重写 + 清单速览 row 6/7/9）、`docs/wechat-ops.md`（文末引导模板改三段式，旧模板标废止）、`docs/wechat-topic-tags.md`（示例去掉 📖 行）、`docs/wechat-menu.md`（合集 URL 清单改为菜单配置用，不再往正文贴）、`docs/article-quality-check.md`（尾部边界不再依赖 📖，提醒新文脚本删掉「下一篇预告在位」断言）。历史已发文章不回头改。",

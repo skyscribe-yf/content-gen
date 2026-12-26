@@ -4,28 +4,86 @@
   "body_max": 3500,
   "all_max": 3650,
   "min_images": 5,
-  "exempt": ["篇幅", "长句", "段落超长"],
+  "exempt": [
+    "篇幅",
+    "长句",
+    "段落超长"
+  ],
   "title_checks": [
-    {"text": "28 层", "label": "标题含 28 层"},
-    {"text": "原生视觉", "label": "标题含原生视觉"},
-    {"text": "独立编码器", "label": "标题含独立编码器"}
+    {
+      "text": "28 层",
+      "label": "标题含 28 层"
+    },
+    {
+      "text": "原生视觉",
+      "label": "标题含原生视觉"
+    },
+    {
+      "text": "独立编码器",
+      "label": "标题含独立编码器"
+    }
   ],
   "body_checks": [
-    {"text": "47.2%", "label": "encoder-based precision 47.2%"},
-    {"text": "40.3%", "label": "native precision 40.3%"},
-    {"text": "76.2", "label": "encoder-based PPL 76.2"},
-    {"text": "107.1", "label": "native PPL 107.1"},
-    {"text": "98.9", "label": "separate softmax PPL 98.9"},
-    {"text": "105.4", "label": "learned reading depth PPL 105.4"},
-    {"text": "20/28", "label": "视觉编码占约 20/28 层"},
-    {"text": "87.9%", "label": "caption 训练后视觉探针 87.9%"},
-    {"text": "38.4%", "label": "caption 训练后视觉探针降到 38.4%"},
-    {"text": "75.1%", "label": "独立 encoder 末层保持 75.1%"},
-    {"text": "84.5 vs 53.4", "label": "1.7B pilot POPE 84.5 vs 53.4"},
-    {"text": "61.7 vs 53.0", "label": "1.7B pilot MMVP 61.7 vs 53.0"},
-    {"text": "8 个注意力头", "label": "SightLine 答案经 8 个注意力头"},
-    {"text": "arXiv:2612.15118v2", "label": "主论文 id"},
-    {"text": "arXiv:2612.28565v1", "label": "SightLine 论文 id"}
+    {
+      "text": "47.2%",
+      "label": "encoder-based precision 47.2%"
+    },
+    {
+      "text": "40.3%",
+      "label": "native precision 40.3%"
+    },
+    {
+      "text": "76.2",
+      "label": "encoder-based PPL 76.2"
+    },
+    {
+      "text": "107.1",
+      "label": "native PPL 107.1"
+    },
+    {
+      "text": "98.9",
+      "label": "separate softmax PPL 98.9"
+    },
+    {
+      "text": "105.4",
+      "label": "learned reading depth PPL 105.4"
+    },
+    {
+      "text": "20/28",
+      "label": "视觉编码占约 20/28 层"
+    },
+    {
+      "text": "87.9%",
+      "label": "caption 训练后视觉探针 87.9%"
+    },
+    {
+      "text": "38.4%",
+      "label": "caption 训练后视觉探针降到 38.4%"
+    },
+    {
+      "text": "75.1%",
+      "label": "独立 encoder 末层保持 75.1%"
+    },
+    {
+      "text": "84.5 vs 53.4",
+      "label": "1.7B pilot POPE 84.5 vs 53.4"
+    },
+    {
+      "text": "61.7 vs 53.0",
+      "label": "1.7B pilot MMVP 61.7 vs 53.0"
+    },
+    {
+      "text": "8个注意力头",
+      "label": "SightLine 答案经 8 个注意力头"
+    },
+    {
+      "text": "arXiv:2612.15118v2",
+      "label": "主论文 id"
+    },
+    {
+      "text": "arXiv:2612.28565v1",
+      "label": "SightLine 论文 id"
+    }
   ],
   "numbers": [
     "2612.15118",
@@ -63,7 +121,11 @@
     "61.7",
     "53.0",
     "0.48",
-    "0.63"
+    "0.63",
+    "42.8",
+    "72.7",
+    "0.46",
+    "0.71"
   ],
   "terms": [
     "原生视觉",
@@ -75,7 +137,8 @@
     "attentive probe",
     "separate softmax",
     "learned reading depth",
-    "SightLine"
+    "SightLine",
+    "Pre-buffer"
   ],
   "extra_terms": [
     "v2 预印本",
@@ -83,10 +146,37 @@
     "无代码"
   ],
   "links": [
-    {"id": "HqabnvOdMbq2gX0-V87N6w", "label": "内链：GLM-5.3 原生视觉篇"},
-    {"id": "22J8JPkdpVeUx23KahbBmA", "label": "内链：注意力/FFN 分层篇"},
-    {"id": "rlhRGYaFWyA1J7VfYK9oYg", "label": "内链：Qwen3.5 全循环篇"},
-    {"id": "EnVnjRHiayScK5ma7p1_EQ", "label": "内链：KV 证据链篇"}
+    {
+      "id": "HqabnvOdMbq2gX0-V87N6w",
+      "label": "内链：GLM-5.3 原生视觉篇"
+    },
+    {
+      "id": "22J8JPkdpVeUx23KahbBmA",
+      "label": "内链：注意力/FFN 分层篇"
+    },
+    {
+      "id": "rlhRGYaFWyA1J7VfYK9oYg",
+      "label": "内链：Qwen3.5 全循环篇"
+    },
+    {
+      "id": "EnVnjRHiayScK5ma7p1_EQ",
+      "label": "内链：KV 证据链篇"
+    }
   ],
-  "banned": []
+  "banned": [],
+  "raw_md5": "06ab533d0c097c8bfa449e88f8e1b90a",
+  "slots": [
+    "同一套视觉层、同一批约 130 万条图文 caption、同样 28 层，唯一变量是“视觉处理层应该放在语言模型前面，还是直接融入语言模型里面，那个选择是最优的？",
+    "按理说，让图像与语言共享同一套网络层、从预训练就一起打磨，应该比外挂一个独立视觉编码器更顺滑、更少信息损耗。然而这个理念最近被一篇有深度的论文给打破了。",
+    "一个从头一起练的原生架构，为什么反而输给外挂编码器？问题到底出在“编码器不够好”，还是别的东西？",
+    "把基本控制变量锁定之后，差距其实非常明显。在 ~1.3M 长 caption 对、仅用 caption loss 的同一套 visual layers 对照中，encoder-based 与 native 的几个测试结果如下：",
+    "这五项指标显然，都全部支持encoder based架构更好：无论是事实覆盖情况、正确识别说明文字的比例、困惑度，还是物体存在性与组合理解，encoder-based 都显著好于 native。",
+    "当然从网络参数规模来看，这仍然是一个基于0.6B尺寸的玩具模型的受控实验，所以不宜和生产环境中能干活的多模态模型去做直接对比，这里的指标肯定都是弱爆了的。",
+    "既然 native VLM 落后，一个很自然的猜测会落在注意力机制上，是否是因为：文本层“没有学会分配更多的注意力到读图任务上去”？",
+    "经过这些尝试，基本可以断定问题并不是出在注意力机制上，而在别的地方，所以各种尝试效果都乏善可陈。",
+    "公开 native 模型也呈现“编码早、读图不早”的时间差：Gemma-4-12B 在 $\\ell/L=0.15$ 就达到 90% 的探针峰值水平，NEO 与 Gemma 最晚在 $\\ell/L = 0.23$ 前也已经形成了视觉特征，但文本读图集中在中层——NEO/Gemma 在 0.48–0.63，全部公开模型在 0.46–0.71。",
+    "对于这种现象，一个很直观的解释是，**共享层的视觉分支被 caption 目标带偏**；独立编码器因为在图像单独序列上做了训练，所以保留得更好。",
+    "读这类机制拆解文章，最怕把局部受控实验直接无脑推广成放之四海皆准的结论。这组证据有明确的适用边界：",
+    "回到最初的问题：同一套视觉层、同一批约 130 万条的图文caption数据集、同样的28 层Transformer模型架构，只改“放在 LM 前面还是塞进 LM 里面”，encoder-based 拿到 47.2% precision 与 76.2 PPL，native 则为 40.3% precision 与 107.1 PPL。"
+  ]
 }
