@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-26T20:56:12",
+  "updated": "2026-12-26T23:41:49",
   "articles": [
     {
       "slug": "2026-12-24-hybrid-memory-in-kv",
@@ -65,6 +65,15 @@
       "published_date": null,
       "wechat_url": null,
       "scheduled_publish": "2026-12-31 20:00"
+    },
+    {
+      "slug": "2027-01-01-lora-sequential-forgetting",
+      "title": "以为 LoRA 更防遗忘？连续微调 6 个任务，它为什么比全量忘得更多？",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2027-01-01 20:00"
     }
   ]
 }
