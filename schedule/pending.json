@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-22T23:34:37",
+  "updated": "2026-12-26T11:51:23",
   "articles": [
     {
       "slug": "2026-12-24-hybrid-memory-in-kv",
@@ -27,7 +27,7 @@
     },
     {
       "slug": "2026-12-28-prefix-cache-thrashing",
-      "title": "200 个会话挤进 1 分钟，前缀缓存为什么反而让延迟涨 20.8–35.4 倍？",
+      "title": "200 个会话 1 分钟内涌入，前缀缓存何以让延迟暴涨 30 倍",
       "series": null,
       "status": "drafting",
       "published_date": null,

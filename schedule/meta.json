@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/meta",
   "schema_version": 1,
-  "updated": "2026-12-22T23:34:37",
+  "updated": "2026-12-26T11:51:23",
   "next_publish_date": "2026-12-24",
   "total": 148,
   "by_status": {
