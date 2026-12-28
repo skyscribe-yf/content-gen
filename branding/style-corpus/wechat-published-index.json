@@ -1,5 +1,17 @@
 [
   {
+    "title": "200 个会话 1 分钟内涌入，前缀缓存何以让延迟暴涨 30 倍",
+    "url": "https://mp.weixin.qq.com/s/t5iBngKcq1xcEwC8ntNLFA"
+  },
+  {
+    "title": "问题后面多接 256 个 token，稀疏注意力为什么只剩 dense 的 1–34%？",
+    "url": "https://mp.weixin.qq.com/s/tqpJNsBRJGVBypmlBJorgA"
+  },
+  {
+    "title": "换掉最终状态，答案一个都没变：混合模型的记忆其实写在 KV 里",
+    "url": "https://mp.weixin.qq.com/s/4JXvT0Myk6M54zu1xUIcPg"
+  },
+  {
     "title": "把 Qwen3.5 改成全循环：缓存省 31 倍，代码掉 30 分",
     "url": "https://mp.weixin.qq.com/s/rlhRGYaFWyA1J7VfYK9oYg"
   },

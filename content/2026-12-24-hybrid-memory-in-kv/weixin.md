@@ -12,7 +12,7 @@ keywords:
   - 线性注意力
   - Qwen3.5
   - 记忆
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/4JXvT0Myk6M54zu1xUIcPg"
 ---
 
 假设一个 3:1 的混合模型（每 4 层包含 3 层线性或循环状态层、1 层全注意力层），在读完一段上下文准备作答时，每处理一个 token 都会同时更新 recurrent state 与 KV cache。当模型真正回答问题时，答案究竟藏在哪一份记忆里？

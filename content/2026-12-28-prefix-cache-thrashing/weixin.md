@@ -7,7 +7,7 @@ series: "开源大模型技术揭秘"
 digest: "多轮 Agent 靠前缀缓存跳过重复 prefill，但 1 分钟涌入 200 个会话越过 all-miss 容量后，FCFS 调度会让缓存持续 thrash：7B/8B 30/30 次、A40 8/8 次几乎到结束无命中，中位会话延迟至少放大 20.8–35.4 倍，稳定阈值等于 all-miss 容量且与 hit cost 无关。"
 cover: "00-cover.png"
 keywords: ["前缀缓存", "KV缓存", "长上下文", "推理服务", "缓存命中"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/t5iBngKcq1xcEwC8ntNLFA"
 ---
 
 现如今 agentic 大爆发的时代，每个人的 agent 都要经历几十上百轮和模型的交互，才能完成人类交给它的任务。这种情况下，前缀缓存 prefix cache 技术本来是节约成本的最重要的一环，尤其像国产模型这样缓存命中定价极为低廉的情况下更是如此。

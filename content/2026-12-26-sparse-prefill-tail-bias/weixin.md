@@ -7,7 +7,7 @@ series: 开源大模型技术揭秘
 digest: 同一段材料、同一个问题，只在问题后多接 256 个 token，稀疏预填充就从 dense 的 68–78% 掉到 1–34%；PLACE 不引用问题位置，保到 94%/102%。
 cover: "00-cover.png"
 keywords: 稀疏注意力, 预填充, 长上下文, KV缓存, 位置偏置
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/tqpJNsBRJGVBypmlBJorgA"
 ---
 
 面对同一段约 128k 的长上下文，同一个检索问题，模型和代码一字不动；唯一的变化，是在问题后面多接了 256 个 token 的文本。
