@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-28T22:08:58",
+  "updated": "2026-12-29T22:33:13",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
@@ -330,7 +330,7 @@
       "series": "大模型原理",
       "status": "published",
       "published_date": "2026-07-31",
-      "wechat_url": "https://mp.weixin.qq.com/s/OEZtUhm8MT_En7enJo_8dw?token=2031108942&lang=zh_CN",
+      "wechat_url": "https://mp.weixin.qq.com/s/OEZtUhm8MT_En7enJo_8dw",
       "files": {
         "weixin": true,
         "draft": true,
