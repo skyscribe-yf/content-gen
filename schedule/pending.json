@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-31T22:20:16",
+  "updated": "2026-12-31T23:34:10",
   "articles": [
     {
       "slug": "2026-12-27-agent-session-training-horizon",
@@ -50,6 +50,15 @@
       "published_date": null,
       "wechat_url": null,
       "scheduled_publish": "2027-01-03 20:00"
+    },
+    {
+      "slug": "2027-01-05-website-rebuild-zero-solved",
+      "title": "AI 能修 bug，为什么 40 个真实网站一个都没重建出来？",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2027-01-05 20:00"
     }
   ]
 }
