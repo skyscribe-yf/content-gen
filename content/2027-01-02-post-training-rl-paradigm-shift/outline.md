@@ -1,11 +1,11 @@
 # 大纲：算法公式三年没改，大模型 RL 为什么还是换了三代？
 
-- 目录：`content/2026-12-31-post-training-rl-paradigm-shift`
-- 计划发布：2026-12-31 20:00
+- 目录：`content/2027-01-02-post-training-rl-paradigm-shift`
+- 计划发布：2027-01-02 20:00
 - 系列：开源大模型技术揭秘 / 强化学习与后训练
 - 支柱：⑤ 强化学习机制篇（年度范式回顾，低频）
-- 调研 brief：`.grill/2026-12-31-post-training-rl-paradigm-shift-research.md`
-- grill 预收敛：`.grill/2026-12-31-post-training-rl-paradigm-shift.md`
+- 调研 brief：`.grill/2027-01-02-post-training-rl-paradigm-shift-research.md`
+- grill 预收敛：`.grill/2027-01-02-post-training-rl-paradigm-shift.md`
 - 目标：`draft.md` 首版约 2800–3200 字（`grill-draft` 解释优先、不按 2000 字硬砍，作者改稿删减）；最终成稿以作者 `raw.md` 为准。
 
 ## 定位

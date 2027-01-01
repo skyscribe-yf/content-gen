@@ -1,0 +1,207 @@
+{
+  "arxiv": "arXiv:2512.13961 · 2509.19128 · 2510.11370 · 2609.20807 · 2611.41862 · 2601.02780 · 2602.15763 · 2610.04272 · 2606.19348 · 2607.24653 · 2411.15124 · 2506.13585",
+  "body_min": 3800,
+  "body_max": 4700,
+  "all_max": 5100,
+  "min_images": 4,
+  "exempt": [
+    "篇幅",
+    "长句"
+  ],
+  "title_checks": [
+    {
+      "text": "算法公式",
+      "label": "标题含算法公式"
+    },
+    {
+      "text": "RL",
+      "label": "标题含 RL"
+    },
+    {
+      "text": "三次范式转变",
+      "label": "标题含三次范式转变"
+    }
+  ],
+  "body_checks": [
+    {
+      "text": "67%",
+      "label": "SemiAnalysis 1Q24 预训练 67%"
+    },
+    {
+      "text": "7%",
+      "label": "SemiAnalysis 4Q26 预训练 7%"
+    },
+    {
+      "text": "55%",
+      "label": "SemiAnalysis 4Q26 post-training/RL 55%"
+    },
+    {
+      "text": "14628",
+      "label": "OLMo 3 长度均值 14628"
+    },
+    {
+      "text": "54%",
+      "label": "静态 batching 最多浪费 54%"
+    },
+    {
+      "text": "2949 tokens/s",
+      "label": "in-flight updates 2949 tokens/s"
+    },
+    {
+      "text": "881 tokens/s",
+      "label": "OLMo 2 基线 881 tokens/s"
+    },
+    {
+      "text": "arXiv:2609.20807",
+      "label": "score centering 论文 id"
+    },
+    {
+      "text": "arXiv:2510.11370",
+      "label": "R3 论文 id"
+    },
+    {
+      "text": "arXiv:2601.02780",
+      "label": "MiMo-V2-Flash 论文 id"
+    },
+    {
+      "text": "arXiv:2602.15763",
+      "label": "GLM-5 论文 id"
+    },
+    {
+      "text": "arXiv:2606.19348",
+      "label": "DeepSeek-V4 论文 id"
+    },
+    {
+      "text": "arXiv:2607.24653",
+      "label": "Kimi K3 论文 id"
+    },
+    {
+      "text": "检索日 2026-12-26",
+      "label": "HF 权重检索日"
+    },
+    {
+      "text": "On-Policy Cross-Stage Distillation",
+      "label": "GLM-5 一手口径术语"
+    }
+  ],
+  "numbers": [
+    "67%",
+    "7%",
+    "55%",
+    "4–5%",
+    "38%",
+    "55–60%",
+    "2.66M",
+    "0.14M",
+    "4.1M",
+    "7.1M",
+    "1.7 倍",
+    "0.11M",
+    "0.44M",
+    "14628",
+    "32K",
+    "54%",
+    "75%",
+    "25",
+    "20",
+    "2949",
+    "881",
+    "2512.13961",
+    "2509.19128",
+    "2510.11370",
+    "2609.20807",
+    "2611.41862",
+    "2601.02780",
+    "2602.15763",
+    "2606.19348",
+    "2607.24653",
+    "2610.04272",
+    "2506.13585",
+    "5%",
+    "309B",
+    "15B",
+    "1.6T",
+    "49B",
+    "284B",
+    "13B",
+    "2.8T",
+    "104B",
+    "2026",
+    "2027",
+    "7B",
+    "32B",
+    "4 倍",
+    "7 个 token",
+    "2024",
+    "2025",
+    "2026 年 6 月",
+    "约 4 倍"
+  ],
+  "terms": [
+    "RLHF",
+    "RLVR",
+    "OPD",
+    "MOPD",
+    "TIM",
+    "reverse-KL",
+    "score centering",
+    "TIS",
+    "Sampler Replay",
+    "PipelineRL",
+    "OLMo 3",
+    "GRPO",
+    "staleness",
+    "in-flight updates",
+    "roll out",
+    "MoE",
+    "Trillium Labs",
+    "Interconnects"
+  ],
+  "extra_terms": [
+    "SemiAnalysis",
+    "非实测统计",
+    "讲座",
+    "估算",
+    "检索日 2026-12-26",
+    "估算口径"
+  ],
+  "links": [
+    {
+      "id": "NJDuCLAEfDpILf2J9D6qLQ",
+      "label": "内链：RLHF 怎么让模型选出好回答？"
+    },
+    {
+      "id": "NvemnDdtkinRKEbmtcckzA",
+      "label": "内链：RLVR 可验证奖励怎么重塑后训练？"
+    },
+    {
+      "id": "t4sO-zC5v1_jq8hJT_YTGA",
+      "label": "内链：GRPO 为什么省显存却撑不住长程任务？"
+    },
+    {
+      "id": "PQj1EFBotvBTzwU7lVG9Ug",
+      "label": "内链：DeepSeek 正确率 15.6% 到 71%"
+    }
+  ],
+  "banned": [
+    "GLM 多域教师",
+    "多域教师 MOPD",
+    "实测 55%",
+    "创新为零"
+  ],
+  "raw_md5": "df23d85a512079b5334f51b58d23878e",
+  "slots": [
+    "从ChatGPT爆火算起，这一波AI大潮下，强化学习方向似乎在经历着剧烈的变动，各种新算法变种被不断提出，然而细看根子上的策略梯度算法和2022年时候的PPO公式，你会发现其实核心的数学形式几乎未变。",
+    "原版的视频内容有些长，个人觉得却是非常值得抽出碎片时间来仔细观看，非常有启发性。",
+    "决定不同模型团队之间的能力差距的，往往不在单一的工具方法论，而在于实际的复杂配方。",
+    "OPD的核心不是让学生去机械背会老师写好的固定答案，而是让学生模型自己生成roll out轨迹，然后再由教师模型逐token给出反馈。反馈的办法，通常是基于reverse-KL散度。",
+    "可惜论文里面经常把这里的不同领域叫做专家，或者领域专家，如果不仔细区分，很容易和MoE的专家混为一谈。",
+    "即便出现一步甚至多步陈旧（one-step stale 等情况），打破了严格 on-policy 策略梯度的理论假设，但在工程上“真的能用”。只能说是略微近似即可吧。",
+    "好在还有不少东西在**分布偏移与漂移的修补工具箱**里面。",
+    "但如果把视角从“配方名称与模型版本”拉回到“系统工程与算力底座”，**差距并没有因为跟上了 MOPD/OPD 就自动缩小**。",
+    "在方法上，研究 RL 的数学依然非常有价值——能从公式走到 PyTorch loss 才能真正看懂算法变化——但现实瓶颈反而更多卡在基础设施上。",
+    "给 RL 建立 **scaling ladder、推理效率、算力分配以及多智能体 scaling laws**，是作者眼中最值得投入的开放问题。对国内团队而言，配方跟上了只是第一步，异步系统细节与算力预算的差距何时收敛，将在 2027 年继续接受时间的检验。",
+    "你觉得国产和前沿实验室在 RL infra 上差的是工程文化、算力预算，还是公开程度？欢迎留言讨论。"
+  ],
+  "slots_note": "AI 侧改动（raw.md→weixin.md，2027-01-01，主流程 grill-draft）：① frontmatter date 2026-12-31→2027-01-02（排期改 1/2 20:00，目录同步改名）；② 3 处明显错字修正：RLHF 全称 on→from、On-Policy Cross-Stage Distilla。tion→Distillation、被使用用→被使用；③ 删作者 HTML 待办 `<!--insert KL is all you need link-->`，参考资料补 Alex Alemi《KL is All You Need》条目；④ 2 个 H3（`### 第三条路线：OPD 与 MOPD`、`### 瓶颈在基础设施，不在公式`；raw 对应 H2 节超 400 字，quality_check [17] 门禁要求补 H3）；⑤ `<!-- HOT_ARTICLES -->` 替换为 hot_articles.py --md --cited 输出；⑥ 话题标签行从参考资料前移至全文末尾；⑦ 新增结尾 CTA 段（点赞/收藏/关注；机器门禁 [5/16] 要求，review W4 待作者 annotation 轮追认）；⑧ 参考资料补 arXiv:2411.15124（Tülu 3）与 arXiv:2610.04272（GLM-5 二手采用者论文）条目（review W1）；⑨ slots[3] 去掉 raw 中的 HTML 待办注释行。raw 原稿保留的「偏好对其」「Tulu3」等未改动（留作者 annotation 轮）。"
+}

@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2026-12-31T23:34:10",
+  "updated": "2027-01-01T21:40:38",
   "articles": [
     {
       "slug": "2026-12-27-agent-session-training-horizon",
@@ -25,40 +25,13 @@
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHgyEDdAcW62_uEmo_Rgc6CraP1OTB2K6P06rKJYQrj_W"
     },
     {
-      "slug": "2026-12-31-post-training-rl-paradigm-shift",
-      "title": "算法公式三年没改，大模型 RL 为什么还是换了三代？",
-      "series": null,
+      "slug": "2027-01-02-post-training-rl-paradigm-shift",
+      "title": "算法公式三年未动，大模型RL仍然经历了三次范式转变",
+      "series": "开源大模型技术揭秘",
       "status": "drafting",
       "published_date": null,
       "wechat_url": null,
-      "scheduled_publish": "2026-12-31 20:00"
-    },
-    {
-      "slug": "2027-01-01-lora-sequential-forgetting",
-      "title": "以为 LoRA 更防遗忘？连续微调 6 个任务，它为什么比全量忘得更多？",
-      "series": null,
-      "status": "drafting",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2027-01-01 20:00"
-    },
-    {
-      "slug": "2027-01-03-video-editing-coding",
-      "title": "让 AI 改视频，10 个开源模型只过 10.8%：把视频写成代码，为什么反而赢了？",
-      "series": null,
-      "status": "drafting",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2027-01-03 20:00"
-    },
-    {
-      "slug": "2027-01-05-website-rebuild-zero-solved",
-      "title": "AI 能修 bug，为什么 40 个真实网站一个都没重建出来？",
-      "series": null,
-      "status": "drafting",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2027-01-05 20:00"
+      "scheduled_publish": "2027-01-02 20:00"
     }
   ]
 }
