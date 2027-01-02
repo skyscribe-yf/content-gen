@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2027-01-02T11:31:37",
+  "updated": "2027-01-02T20:33:36",
   "articles": [
     {
       "slug": "2026-12-27-agent-session-training-horizon",
@@ -23,6 +23,15 @@
       "scheduled_publish": "2027-01-02 20:00",
       "cover_media_id": "kOcXH4SytIYVIpYksTGfHi3XNAVl2YTmlse4htkKLj6Wf16go1gDVfwTKu-2Lzjd",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHgYytHazbwOaoPMvKcLXDTDkE4I6qm2p_KkY1mhOzDxB"
+    },
+    {
+      "slug": "2027-01-06-world-model-prediction-planning-gap",
+      "title": "世界模型预测越准，规划就越强？126 项研究说未必",
+      "series": null,
+      "status": "drafting",
+      "published_date": null,
+      "wechat_url": null,
+      "scheduled_publish": "2027-01-06 20:00"
     }
   ]
 }

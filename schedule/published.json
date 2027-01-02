@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2027-01-02T11:31:37",
+  "updated": "2027-01-02T20:33:36",
   "articles": [
     {
       "slug": "2026-07-03-损失函数",
