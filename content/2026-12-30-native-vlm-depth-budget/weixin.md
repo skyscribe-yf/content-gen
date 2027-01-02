@@ -7,7 +7,7 @@ series: 开源大模型技术揭秘
 digest: "同一套视觉层、同一批约 130 万条图文 caption、同样 28 层，只改放在语言模型前还是塞进语言模型内，原生视觉仍输给独立编码器。根因不在编码器质量，而在深度预算抢层。"
 cover: "00-cover.png"
 keywords: ["原生视觉", "深度预算", "多模态", "视觉编码器", "数解AI"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/bsIY-Z8diYZR3E65CGBbOg"
 ---
 
 同一套视觉层、同一批约 130 万条图文 caption、同样 28 层，唯一变量是“视觉处理层应该放在语言模型前面，还是直接融入语言模型里面，那个选择是最优的？”

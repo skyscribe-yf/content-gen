@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2027-01-02T10:02:46",
+  "updated": "2027-01-02T11:31:37",
   "articles": [
     {
       "slug": "2026-12-27-agent-session-training-horizon",
@@ -12,17 +12,6 @@
       "wechat_url": null,
       "scheduled_publish": "2026-12-27 20:00",
       "draft_media_id": "kOcXH4SytIYVIpYksTGfHov0bFy0G7-xt2n6uqKX6cms1Xx9VQ0ohpMf-102pUYV"
-    },
-    {
-      "slug": "2026-12-30-native-vlm-depth-budget",
-      "title": "同一批图文数据、同样 28 层，原生视觉缘何不及独立编码器？",
-      "series": null,
-      "status": "draft_saved",
-      "published_date": null,
-      "wechat_url": null,
-      "scheduled_publish": "2026-12-30 20:00",
-      "cover_media_id": "kOcXH4SytIYVIpYksTGfHlsKu6dDRSf92Q_2sYmhoDhMsqpgQE7xRAFW0YaCjbTD",
-      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgyEDdAcW62_uEmo_Rgc6CraP1OTB2K6P06rKJYQrj_W"
     },
     {
       "slug": "2027-01-02-post-training-rl-paradigm-shift",
