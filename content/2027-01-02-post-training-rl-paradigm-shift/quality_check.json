@@ -199,9 +199,9 @@
     "即便出现一步甚至多步陈旧（one-step stale 等情况），打破了严格 on-policy 策略梯度的理论假设，但在工程上“真的能用”。只能说是略微近似即可吧。",
     "好在还有不少东西在**分布偏移与漂移的修补工具箱**里面。",
     "但如果把视角从“配方名称与模型版本”拉回到“系统工程与算力底座”，**差距并没有因为跟上了 MOPD/OPD 就自动缩小**。",
-    "在方法上，研究 RL 的数学依然非常有价值——能从公式走到 PyTorch loss 才能真正看懂算法变化——但现实瓶颈反而更多卡在基础设施上。",
+    "从方法论上看，**研究 RL 的数学依然非常有价值**——能从公式走到 PyTorch loss 才能真正看懂算法变化——但现实瓶颈反而更多卡在基础设施上。",
     "给 RL 建立 **scaling ladder、推理效率、算力分配以及多智能体 scaling laws**，是作者眼中最值得投入的开放问题。对国内团队而言，配方跟上了只是第一步，异步系统细节与算力预算的差距何时收敛，将在 2027 年继续接受时间的检验。",
     "你觉得国产和前沿实验室在 RL infra 上差的是工程文化、算力预算，还是公开程度？欢迎留言讨论。"
   ],
-  "slots_note": "AI 侧改动（raw.md→weixin.md，2027-01-01，主流程 grill-draft）：① frontmatter date 2026-12-31→2027-01-02（排期改 1/2 20:00，目录同步改名）；② 3 处明显错字修正：RLHF 全称 on→from、On-Policy Cross-Stage Distilla。tion→Distillation、被使用用→被使用；③ 删作者 HTML 待办 `<!--insert KL is all you need link-->`，参考资料补 Alex Alemi《KL is All You Need》条目；④ 2 个 H3（`### 第三条路线：OPD 与 MOPD`、`### 瓶颈在基础设施，不在公式`；raw 对应 H2 节超 400 字，quality_check [17] 门禁要求补 H3）；⑤ `<!-- HOT_ARTICLES -->` 替换为 hot_articles.py --md --cited 输出；⑥ 话题标签行从参考资料前移至全文末尾；⑦ 新增结尾 CTA 段（点赞/收藏/关注；机器门禁 [5/16] 要求，review W4 待作者 annotation 轮追认）；⑧ 参考资料补 arXiv:2411.15124（Tülu 3）与 arXiv:2610.04272（GLM-5 二手采用者论文）条目（review W1）；⑨ slots[3] 去掉 raw 中的 HTML 待办注释行。raw 原稿保留的「偏好对其」「Tulu3」等未改动（留作者 annotation 轮）。"
+  "slots_note": "AI 侧改动（raw.md→weixin.md，2027-01-01，主流程 grill-draft）：① frontmatter date 2026-12-31→2027-01-02（排期改 1/2 20:00，目录同步改名）；② 3 处明显错字修正：RLHF 全称 on→from、On-Policy Cross-Stage Distilla。tion→Distillation、被使用用→被使用；③ 删作者 HTML 待办 `<!--insert KL is all you need link-->`，参考资料补 Alex Alemi《KL is All You Need》条目；④ 2 个 H3（`### 第三条路线：OPD 与 MOPD`、`### 瓶颈在基础设施，不在公式`；raw 对应 H2 节超 400 字，quality_check [17] 门禁要求补 H3）；⑤ `<!-- HOT_ARTICLES -->` 替换为 hot_articles.py --md --cited 输出；⑥ 话题标签行从参考资料前移至全文末尾；⑦ 新增结尾 CTA 段（点赞/收藏/关注；机器门禁 [5/16] 要求，review W4 待作者 annotation 轮追认）；⑧ 参考资料补 arXiv:2411.15124（Tülu 3）与 arXiv:2610.04272（GLM-5 二手采用者论文）条目（review W1）；⑨ slots[3] 去掉 raw 中的 HTML 待办注释行。raw 原稿保留的「偏好对其」「Tulu3」等未改动（留作者 annotation 轮）。 ⑩ slots[9] 按作者改稿更新为新文本（「在方法上，…」→「从方法论上看，**研究 RL 的数学依然非常有价值**——…」，作者直接改稿视为指令，2027-01-02 复审轮）。"
 }

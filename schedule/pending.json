@@ -1,7 +1,7 @@
 {
   "schema": "schedule/schema.json#/$defs/ledger",
   "schema_version": 1,
-  "updated": "2027-01-01T21:40:38",
+  "updated": "2027-01-02T10:02:46",
   "articles": [
     {
       "slug": "2026-12-27-agent-session-training-horizon",
@@ -28,10 +28,12 @@
       "slug": "2027-01-02-post-training-rl-paradigm-shift",
       "title": "算法公式三年未动，大模型RL仍然经历了三次范式转变",
       "series": "开源大模型技术揭秘",
-      "status": "drafting",
+      "status": "draft_saved",
       "published_date": null,
       "wechat_url": null,
-      "scheduled_publish": "2027-01-02 20:00"
+      "scheduled_publish": "2027-01-02 20:00",
+      "cover_media_id": "kOcXH4SytIYVIpYksTGfHi3XNAVl2YTmlse4htkKLj6Wf16go1gDVfwTKu-2Lzjd",
+      "draft_media_id": "kOcXH4SytIYVIpYksTGfHgYytHazbwOaoPMvKcLXDTDkE4I6qm2p_KkY1mhOzDxB"
     }
   ]
 }
